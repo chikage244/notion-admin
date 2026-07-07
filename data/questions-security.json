@@ -1,1 +1,1126 @@
-[]
+[
+  {
+    "id": "security-001",
+    "domain": "security",
+    "difficulty": 1,
+    "question": "You are the organization owner at a company on the Enterprise plan. You want to see a record of when a member's role was changed within a teamspace. Which audit log category would contain this event?",
+    "questionJa": "あなたはEnterpriseプランの組織オーナーです。あるメンバーのチームスペース内でのロール変更履歴を確認したいと考えています。この操作はどの監査ログカテゴリに記録されますか?",
+    "choices": [
+      "Teamspace events",
+      "Account events",
+      "Data source events",
+      "Custom agent events"
+    ],
+    "choicesJa": [
+      "チームスペースイベント",
+      "アカウントイベント",
+      "データソースイベント",
+      "カスタムエージェントイベント"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: 監査ログの「Teamspace events(チームスペースイベント)」カテゴリには、メンバーの追加・削除、ロール変更、チームスペースの作成・アーカイブ、権限設定の変更などが記録されます。ロール変更はこのカテゴリに該当します。\n誤答B(不正解)が誤りの理由: 類似機能の混同。Account eventsはログイン・ログアウト・パスワード変更・MFA更新など個人アカウントに関する操作を記録するもので、チームスペース内のロール変更は含まれません。\n誤答C(不正解)が誤りの理由: 類似機能の混同。Data source eventsはデータベースのレコード作成・削除・スキーマ変更・権限変更を扱うカテゴリであり、チームスペースのロール管理とは別物です。\n誤答D(不正解)が誤りの理由: 類似機能の混同。Custom agent eventsはエージェントの作成・設定変更・アクセス更新などを扱うカテゴリであり、チームスペースのメンバー管理とは無関係です。\n出典: audit-log",
+    "tags": [
+      "security",
+      "audit-log-categories",
+      "enterprise-only",
+      "difficulty-1"
+    ],
+    "ref": "audit-log"
+  },
+  {
+    "id": "security-002",
+    "domain": "security",
+    "difficulty": 1,
+    "question": "A workspace admin asks you where SAML SSO configuration changes would be logged in the audit log. Which category should you point them to?",
+    "questionJa": "ワークスペース管理者から、SAML SSOの設定変更が監査ログのどのカテゴリに記録されるか尋ねられました。どのカテゴリを案内すべきですか?",
+    "choices": [
+      "Page events",
+      "Workspace events",
+      "Account events",
+      "Data source events"
+    ],
+    "choicesJa": [
+      "ページイベント",
+      "ワークスペースイベント",
+      "アカウントイベント",
+      "データソースイベント"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: 「Workspace events(ワークスペースイベント)」には、メンバー招待、インテグレーションの追加、SAML/SSO設定、エクスポート設定の切り替え、グループ管理などが含まれます。SAML SSO設定変更はこのカテゴリに該当します。\n誤答A(不正解)が誤りの理由: 類似機能の混同。Page eventsはページの作成・編集・削除・共有・権限変更・コメントなど、個々のページに関する操作を扱うカテゴリです。\n誤答C(不正解)が誤りの理由: 類似機能の混同。Account eventsは個人アカウントのログインやパスワード変更などを扱うものであり、ワークスペース全体のSSO設定とは異なる階層です。\n誤答D(不正解)が誤りの理由: 類似機能の混同。Data source eventsはデータベースのスキーマや権限に関するイベントを扱うカテゴリであり、SSO設定とは無関係です。\n出典: audit-log",
+    "tags": [
+      "security",
+      "audit-log-categories",
+      "enterprise-only",
+      "difficulty-1"
+    ],
+    "ref": "audit-log"
+  },
+  {
+    "id": "security-003",
+    "domain": "security",
+    "difficulty": 1,
+    "question": "Which of the following is an example of a Page event recorded in the audit log?",
+    "questionJa": "監査ログに記録される「Page events(ページイベント)」の例として正しいものはどれですか?",
+    "choices": [
+      "A member changes their account password",
+      "An organization owner enables SCIM provisioning",
+      "A member downloads a file attached to a page",
+      "A teamspace is archived by its owner"
+    ],
+    "choicesJa": [
+      "メンバーがアカウントのパスワードを変更する",
+      "組織オーナーがSCIMプロビジョニングを有効化する",
+      "メンバーがページに添付されたファイルをダウンロードする",
+      "チームスペースオーナーがチームスペースをアーカイブする"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: Page eventsには、ページの作成・編集・削除・共有・権限更新に加え、ファイルのアップロード/ダウンロード、コメント、オートメーションなどが含まれます。ファイルのダウンロードはPage eventsの典型例です。\n誤答A(不正解)が誤りの理由: 類似機能の混同。パスワード変更はAccount eventsに分類される操作であり、Page eventsではありません。\n誤答B(不正解)が誤りの理由: 類似機能の混同。SCIMプロビジョニングの有効化はWorkspace eventsに該当する組織/ワークスペースレベルの設定変更です。\n誤答D(不正解)が誤りの理由: 類似機能の混同。チームスペースのアーカイブはTeamspace eventsに分類される操作です。\n出典: audit-log",
+    "tags": [
+      "security",
+      "audit-log-categories",
+      "enterprise-only",
+      "difficulty-1"
+    ],
+    "ref": "audit-log"
+  },
+  {
+    "id": "security-004",
+    "domain": "security",
+    "difficulty": 2,
+    "question": "During an investigation, an organization owner needs to check whether a specific database's schema (its properties) was modified last week. Which audit log category should they filter on first?",
+    "questionJa": "調査のため、組織オーナーは先週特定のデータベースのスキーマ(プロパティ)が変更されたかどうかを確認する必要があります。まずどの監査ログカテゴリでフィルタすべきですか?",
+    "choices": [
+      "Page events",
+      "Workspace events",
+      "Teamspace events",
+      "Data source events"
+    ],
+    "choicesJa": [
+      "ページイベント",
+      "ワークスペースイベント",
+      "チームスペースイベント",
+      "データソースイベント"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: 「Data source events(データソースイベント)」には、データベースのレコード作成・削除・復元、スキーマ(プロパティ)の変更、権限変更が記録されます。スキーマ変更の調査にはこのカテゴリが該当します。\n誤答A(不正解)が誤りの理由: 類似機能の混同。Page eventsはページ本体の作成・編集・共有などを扱うカテゴリであり、データベースのスキーマ変更という構造的な変更は別カテゴリに分類されます。\n誤答B(不正解)が誤りの理由: 類似機能の混同。Workspace eventsはメンバー招待やインテグレーション、SSO設定などワークスペース全体に関わる操作を扱うため、個々のデータベーススキーマ変更は含まれません。\n誤答C(不正解)が誤りの理由: 類似機能の混同。Teamspace eventsはチームスペースのメンバーやロール、プライバシー設定に関するイベントであり、データベースのスキーマとは別カテゴリです。\n出典: audit-log",
+    "tags": [
+      "security",
+      "audit-log-categories",
+      "enterprise-only",
+      "difficulty-2"
+    ],
+    "ref": "audit-log"
+  },
+  {
+    "id": "security-005",
+    "domain": "security",
+    "difficulty": 2,
+    "question": "A Membership Admin at an Enterprise workspace wants to confirm that a former employee's login sessions were terminated after their account was deactivated. Which audit log category records this kind of activity?",
+    "questionJa": "Enterpriseワークスペースのメンバーシップ管理者は、退職した従業員のアカウントが無効化された後にログインセッションが終了したことを確認したいと考えています。この種の活動を記録する監査ログカテゴリはどれですか?",
+    "choices": [
+      "Account events",
+      "Custom agent events",
+      "Teamspace events",
+      "Data source events"
+    ],
+    "choicesJa": [
+      "アカウントイベント",
+      "カスタムエージェントイベント",
+      "チームスペースイベント",
+      "データソースイベント"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: 「Account events(アカウントイベント)」には、ログイン・ログアウト、パスワード変更、MFA更新、メールアドレス変更、プロフィール変更などが含まれ、セッション終了の確認に適したカテゴリです。\n誤答B(不正解)が誤りの理由: 類似機能の混同。Custom agent eventsはエージェントの作成・設定変更・実行完了などを扱うカテゴリであり、個人のログインセッションとは無関係です。\n誤答C(不正解)が誤りの理由: 類似機能の混同。Teamspace eventsはチームスペース内のメンバー管理やロール変更を扱うカテゴリであり、アカウントレベルのログイン/ログアウトとは別物です。\n誤答D(不正解)が誤りの理由: 類似機能の混同。Data source eventsはデータベースのスキーマや権限に関する変更を記録するカテゴリであり、ログインセッションの終了とは無関係です。\n出典: audit-log",
+    "tags": [
+      "security",
+      "audit-log-categories",
+      "enterprise-only",
+      "difficulty-2"
+    ],
+    "ref": "audit-log"
+  },
+  {
+    "id": "security-006",
+    "domain": "security",
+    "difficulty": 2,
+    "question": "Your company recently began using a custom AI agent connected to internal tools. You want to review when the agent's access permissions were last changed. Which audit log category is designed to capture this?",
+    "questionJa": "あなたの会社は最近、社内ツールに接続されたカスタムAIエージェントの利用を開始しました。そのエージェントのアクセス権限が最後にいつ変更されたかを確認したいと考えています。これを記録するために設計された監査ログカテゴリはどれですか?",
+    "choices": [
+      "Data source events",
+      "Custom agent events",
+      "Workspace events",
+      "Page events"
+    ],
+    "choicesJa": [
+      "データソースイベント",
+      "カスタムエージェントイベント",
+      "ワークスペースイベント",
+      "ページイベント"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: 「Custom agent events(カスタムエージェントイベント)」には、エージェントの作成、設定変更、アクセス更新、実行完了、ワークスペースポリシーの変更などが記録されます。エージェントの権限変更確認にはこのカテゴリが該当します。\n誤答A(不正解)が誤りの理由: 類似機能の混同。Data source eventsはデータベースの構造や権限に関するイベントであり、エージェント自体の設定とは異なるカテゴリです。\n誤答C(不正解)が誤りの理由: 類似機能の混同。Workspace eventsはインテグレーション追加やSSO設定などワークスペース全体の設定を扱いますが、個々のエージェントの権限変更の詳細な記録はCustom agent eventsに分類されます。\n誤答D(不正解)が誤りの理由: 類似機能の混同。Page eventsはページ単位の操作を扱うカテゴリであり、AIエージェントの設定変更とは無関係です。\n出典: audit-log",
+    "tags": [
+      "security",
+      "audit-log-categories",
+      "enterprise-only",
+      "difficulty-2"
+    ],
+    "ref": "audit-log"
+  },
+  {
+    "id": "security-007",
+    "domain": "security",
+    "difficulty": 2,
+    "question": "An admin filters the audit log by the 'Data source events' category and expects to find a record of a page being moved from one teamspace to another. Is this expectation correct?",
+    "questionJa": "ある管理者が監査ログを「Data source events」カテゴリでフィルタし、あるページが1つのチームスペースから別のチームスペースへ移動された記録が見つかると期待しています。この期待は正しいですか?",
+    "choices": [
+      "Yes, because any move operation affecting content structure is always logged as a Data source event",
+      "No, because page moves between teamspaces are not logged in the audit log at all",
+      "No, moving a page between teamspaces is a page-level action and would appear under Page events, not Data source events",
+      "Yes, but only if the page contains a linked database"
+    ],
+    "choicesJa": [
+      "はい、コンテンツ構造に影響する移動操作はすべてData source eventsとして記録されるため",
+      "いいえ、チームスペース間のページ移動はそもそも監査ログに記録されません",
+      "いいえ、チームスペース間のページ移動はページレベルの操作であり、Data source eventsではなくPage eventsに記録されます",
+      "はい、ただしそのページにリンクされたデータベースが含まれる場合に限られます"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: ページの移動・共有・権限変更・作成・削除といった操作はPage eventsに分類されます。Data source eventsはデータベースのレコードやスキーマに関する変更を扱うカテゴリであり、ページの移動そのものはここには含まれません。\n誤答A(不正解)が誤りの理由: 類似機能の混同。「コンテンツ構造に影響する操作はすべてData source event」という一般化は誤りで、ページレベルの操作はPage eventsに分類されます。\n誤答B(不正解)が誤りの理由: 監査ログが記録しないことの誤解。ページの移動は監査ログの対象操作であり、記録されないというのは誤りです（分類先がPage eventsであるだけです）。\n誤答D(不正解)が誤りの理由: 条件付き正解を装った誤り。リンクデータベースの有無によってログの分類カテゴリが変わるという条件は一次情報に存在しません。\n出典: audit-log",
+    "tags": [
+      "security",
+      "audit-log-categories",
+      "enterprise-only",
+      "difficulty-2"
+    ],
+    "ref": "audit-log"
+  },
+  {
+    "id": "security-008",
+    "domain": "security",
+    "difficulty": 3,
+    "question": "You are reviewing the audit log after a security incident. You need to find every event related to a single suspicious file upload, including any related permission changes that occurred as part of the same underlying action. Which audit log filtering feature is designed for exactly this purpose?",
+    "questionJa": "セキュリティインシデント後、監査ログを確認しています。ある不審なファイルアップロードに関連するすべてのイベントを、同一の操作から発生した関連する権限変更も含めて見つける必要があります。まさにこの目的のために設計された監査ログのフィルタリング機能はどれですか?",
+    "choices": [
+      "The person/agent filter, which isolates all actions performed by a single actor regardless of the action type",
+      "The event type filter, restricted to the Page events category only",
+      "The date filter, narrowed to the exact minute of the upload",
+      "The related activity filter, which groups events that share the same underlying action"
+    ],
+    "choicesJa": [
+      "行為者の種類を問わず単一の実行者によるすべての操作を分離する人物/エージェントフィルタ",
+      "Page eventsカテゴリのみに限定したイベント種別フィルタ",
+      "アップロードの正確な分単位まで絞り込んだ日付フィルタ",
+      "同一の基底操作から発生したイベントをグループ化する「related(関連)」フィルタ"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: 監査ログには「Related activity(関連アクティビティ)」フィルタがあり、同一の基底操作から派生した一連のイベントをグループ化して表示できます。ただしこのフィルタは、関連アクティビティのメタデータを持つイベントにのみ適用可能です。\n誤答A(不正解)が誤りの理由: 類似機能の混同。人物/エージェントフィルタは特定の実行者による全操作を絞り込むものであり、「同一操作に関連する複数イベントをグループ化する」目的には直接対応しません。\n誤答B(不正解)が誤りの理由: スコープ違い。Page eventsのみに絞ると、同じ操作に関連する他カテゴリ(例: 権限変更)のイベントを見逃す可能性があります。\n誤答C(不正解)が誤りの理由: 類似機能の混同。日付フィルタは時間範囲を絞り込むものであり、関連イベントのグループ化という目的には対応していません。\n出典: audit-log",
+    "tags": [
+      "security",
+      "audit-log-categories",
+      "enterprise-only",
+      "difficulty-3"
+    ],
+    "ref": "audit-log"
+  },
+  {
+    "id": "security-009",
+    "domain": "security",
+    "difficulty": 3,
+    "question": "A compliance officer wants to build a report combining audit log events across two categories: an integration being added to the workspace (which affects workspace-level configuration) and a database's permission settings being changed on a specific data source. Which two categories should the officer combine in their filter?",
+    "questionJa": "コンプライアンス担当者は、ワークスペースへのインテグレーション追加(ワークスペースレベルの設定に影響する操作)と、特定のデータソースの権限設定変更という2つのカテゴリにまたがる監査ログイベントを組み合わせたレポートを作成したいと考えています。担当者がフィルタで組み合わせるべき2つのカテゴリはどれですか?",
+    "choices": [
+      "Workspace events and Data source events",
+      "Account events and Teamspace events",
+      "Page events and Custom agent events",
+      "Teamspace events and Workspace events"
+    ],
+    "choicesJa": [
+      "Workspace eventsとData source events",
+      "Account eventsとTeamspace events",
+      "Page eventsとCustom agent events",
+      "Teamspace eventsとWorkspace events"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: インテグレーションの追加はWorkspace eventsに、データソース(データベース)の権限変更はData source eventsに、それぞれ分類されます。この2カテゴリの組み合わせが正しい選択です。\n誤答B(不正解)が誤りの理由: 類似機能の混同。Account eventsは個人アカウントの操作、Teamspace eventsはチームスペース内のメンバー/ロール管理を扱うカテゴリであり、インテグレーション追加やデータベース権限変更のいずれにも該当しません。\n誤答C(不正解)が誤りの理由: 類似機能の混同。Page eventsはページ単位の操作、Custom agent eventsはAIエージェントの設定を扱うカテゴリであり、質問の2つの操作には該当しません。\n誤答D(不正解)が誤りの理由: 類似機能の混同。Teamspace eventsはチームスペースの管理を扱うカテゴリであり、データソースの権限変更を捕捉するカテゴリではありません(Workspace eventsは正しいが、組み合わせとして誤り)。\n出典: audit-log",
+    "tags": [
+      "security",
+      "audit-log-categories",
+      "enterprise-only",
+      "difficulty-3"
+    ],
+    "ref": "audit-log"
+  },
+  {
+    "id": "security-010",
+    "domain": "security",
+    "difficulty": 3,
+    "question": "An organization owner notices that a Custom agent event log entry shows an agent was reconfigured, but does not show the detailed reasoning or output the agent produced during its subsequent run. A colleague claims this is a bug. What is the correct assessment?",
+    "questionJa": "組織オーナーは、Custom agent eventsのログエントリにエージェントが再設定されたことは表示されているものの、その後の実行でエージェントが生成した詳細な推論や出力内容は表示されていないことに気づきました。同僚はこれをバグだと主張しています。正しい評価はどれですか?",
+    "choices": [
+      "This is a bug, because Custom agent events are documented to include the full output content of every agent run",
+      "This is expected behavior: the audit log records that an agent run completed and configuration changes, but does not record what the agent accomplished during a specific run",
+      "This is expected behavior, but only because the workspace is on the Business plan rather than Enterprise",
+      "This is expected behavior because Custom agent events are not retained for more than 30 days"
+    ],
+    "choicesJa": [
+      "これはバグである。Custom agent eventsは、すべてのエージェント実行の完全な出力内容を含むと文書化されているため",
+      "これは想定された挙動であり、監査ログはエージェントの実行完了や設定変更は記録するが、特定の実行中にエージェントが何を成し遂げたかの詳細までは記録しない",
+      "これは想定された挙動だが、それはワークスペースがEnterpriseではなくBusinessプランだからである",
+      "これは想定された挙動である。Custom agent eventsは30日を超えて保持されないため"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: 監査ログの既知の制約として、エージェントが実行中に具体的に何を達成したかの詳細は記録されないことが明記されています。設定変更や実行完了自体は記録されますが、内容の詳細までは対象外です。\n誤答A(不正解)が誤りの理由: 監査ログが記録しないことの誤解。エージェントの出力内容の詳細を記録するとは文書化されておらず、この選択肢は事実に反します。\n誤答C(不正解)が誤りの理由: プラン違い。監査ログ自体がEnterprise限定機能であり、そもそもBusinessプランでは監査ログにアクセスできないため、この理由付けは成立しません。\n誤答D(不正解)が誤りの理由: 監査ログが記録しないことの誤解。監査ログの保持期間は最大365日であり、30日という数値は誤りです。\n出典: audit-log",
+    "tags": [
+      "security",
+      "audit-log-categories",
+      "enterprise-only",
+      "difficulty-3"
+    ],
+    "ref": "audit-log"
+  },
+  {
+    "id": "security-011",
+    "domain": "security",
+    "difficulty": 1,
+    "question": "An organization owner wants to export the current audit log filter results for long-term archival outside of Notion. What export format is available?",
+    "questionJa": "組織オーナーは、現在の監査ログのフィルタ結果をNotion外で長期保管するためにエクスポートしたいと考えています。利用可能なエクスポート形式はどれですか?",
+    "choices": [
+      "PDF file",
+      "Markdown file",
+      "CSV file",
+      "JSON file"
+    ],
+    "choicesJa": [
+      "PDFファイル",
+      "Markdownファイル",
+      "CSVファイル",
+      "JSONファイル"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: 監査ログはCSV形式でエクスポート可能であり、エクスポート時に適用されていたフィルタ条件が反映されます。\n誤答A(不正解)が誤りの理由: 類似機能の混同。PDFはページのエクスポート形式(Business/Enterpriseのワークスペース全体PDFエクスポート等)として提供されるものであり、監査ログのエクスポート形式ではありません。\n誤答B(不正解)が誤りの理由: 類似機能の混同。Markdownは通常のページエクスポート形式であり、監査ログのエクスポートには使用されません。\n誤答D(不正解)が誤りの理由: 監査ログが記録しないことの誤解に近い誤り。監査ログのエクスポート形式としてJSONは文書化されていません。\n出典: audit-log",
+    "tags": [
+      "security",
+      "audit-log-retention",
+      "enterprise-only",
+      "difficulty-1"
+    ],
+    "ref": "audit-log"
+  },
+  {
+    "id": "security-012",
+    "domain": "security",
+    "difficulty": 1,
+    "question": "For how long is audit log data generally retained in an Enterprise workspace?",
+    "questionJa": "Enterpriseワークスペースにおいて、監査ログのデータは一般的にどの程度の期間保持されますか?",
+    "choices": [
+      "Up to 30 days",
+      "Up to 90 days",
+      "Indefinitely, with no limit",
+      "Up to 365 days"
+    ],
+    "choicesJa": [
+      "最大30日間",
+      "最大90日間",
+      "無期限で上限なし",
+      "最大365日間"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: 監査ログのデータは最大365日間(約1年)保持されると明記されています。\n誤答A(不正解)が誤りの理由: 数値の混同。30日はAIデータ保持期間(Business以下のプラン)など別の文脈の数値であり、監査ログの保持期間ではありません。\n誤答B(不正解)が誤りの理由: 数値の混同。90日はBusinessプランのページ履歴保持期間の数値であり、監査ログの保持期間とは異なります。\n誤答C(不正解)が誤りの理由: 監査ログが記録しないことの誤解。監査ログは無期限に保持されるわけではなく、365日という上限が明記されています。\n出典: audit-log",
+    "tags": [
+      "security",
+      "audit-log-retention",
+      "enterprise-only",
+      "difficulty-1"
+    ],
+    "ref": "audit-log"
+  },
+  {
+    "id": "security-013",
+    "domain": "security",
+    "difficulty": 2,
+    "question": "A workspace administrator wants to see only the audit log entries generated by a member who left the company three months ago. The member's account has since been removed. Will their historical actions still appear in the audit log?",
+    "questionJa": "ワークスペース管理者は、3か月前に退職したメンバーが生成した監査ログのエントリのみを確認したいと考えています。そのメンバーのアカウントはすでに削除されています。そのメンバーの過去の操作は監査ログに引き続き表示されますか?",
+    "choices": [
+      "Yes, their past actions remain in the log and the person filter will label them as removed",
+      "No, once an account is deleted, all of that person's historical audit log entries are permanently erased",
+      "Yes, but only if the administrator restores the former member's account first",
+      "No, removed members' actions are automatically reassigned to the organization owner in the log"
+    ],
+    "choicesJa": [
+      "はい、過去の操作はログに残り、人物フィルタでは「削除済み」として表示される",
+      "いいえ、アカウントが削除されると、その人物の過去の監査ログエントリはすべて完全に消去される",
+      "はい、ただし管理者が先に元メンバーのアカウントを復元した場合に限る",
+      "いいえ、削除されたメンバーの操作はログ上で自動的に組織オーナーの操作として再割り当てされる"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: 監査ログの人物/エージェントフィルタは、削除済みユーザーを含めることができ、そうしたユーザーは「Removed(削除済み)」というラベルで表示されます。過去の操作記録自体は保持期間内であれば残ります。\n誤答B(不正解)が誤りの理由: 監査ログが記録しないことの誤解。アカウント削除によって過去のログが消去されるという記述は一次情報にありません。\n誤答C(不正解)が誤りの理由: 条件付き正解を装った誤り。アカウント復元が閲覧の前提条件になるという記述はなく、削除済みユーザーのログはそのまま閲覧可能です。\n誤答D(不正解)が誤りの理由: 監査ログが記録しないことの誤解。操作記録が別の人物に再割り当てされるという仕組みは文書化されていません。\n出典: audit-log",
+    "tags": [
+      "security",
+      "audit-log-retention",
+      "enterprise-only",
+      "difficulty-2"
+    ],
+    "ref": "audit-log"
+  },
+  {
+    "id": "security-014",
+    "domain": "security",
+    "difficulty": 2,
+    "question": "You export the audit log at 3:00 PM to compile a report. A colleague asks whether the export includes an action that happened at 2:15 PM the same day. What should you tell them?",
+    "questionJa": "午後3時に監査ログをエクスポートしてレポートを作成しました。同僚から、同日午後2時15分に発生した操作がそのエクスポートに含まれているか尋ねられました。何と伝えるべきですか?",
+    "choices": [
+      "Yes, definitely — audit log exports always include every event up to the exact second of export",
+      "It's uncertain — exports may not include events from up to 2 hours before the export time, so an event 45 minutes prior might not yet appear",
+      "No, definitely not — audit log exports only ever include events older than 24 hours",
+      "It's uncertain — exports only include events from before the last SAML SSO enforcement change"
+    ],
+    "choicesJa": [
+      "確実に含まれる。監査ログのエクスポートは常にエクスポートの秒単位まで全イベントを含む",
+      "確実ではない。エクスポートはエクスポート時刻の直前2時間程度のイベントを含まない場合があるため、45分前のイベントはまだ反映されていない可能性がある",
+      "確実に含まれない。監査ログのエクスポートは24時間より前のイベントしか含まない",
+      "確実ではない。エクスポートはSAML SSOの強制設定が最後に変更される前のイベントしか含まない"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: 監査ログのエクスポートには、エクスポート時点から遡って直近2時間程度のタイムラグがあり、その間に発生したイベントは反映されない可能性があります。2時15分の操作は3時のエクスポートの2時間以内であるため、含まれない可能性があります。\n誤答A(不正解)が誤りの理由: 監査ログが記録しないことの誤解。エクスポートには最大2時間程度のタイムラグがあり、「常に秒単位まで含まれる」というのは誤りです。\n誤答C(不正解)が誤りの理由: 数値の混同。タイムラグは2時間程度であり、24時間という数値は一次情報に基づきません。\n誤答D(不正解)が誤りの理由: 類似機能の混同。SAML SSOの強制設定変更とエクスポートのタイムラグは無関係な概念です。\n出典: audit-log",
+    "tags": [
+      "security",
+      "audit-log-retention",
+      "enterprise-only",
+      "difficulty-2"
+    ],
+    "ref": "audit-log"
+  },
+  {
+    "id": "security-015",
+    "domain": "security",
+    "difficulty": 3,
+    "question": "Your organization is preparing for a compliance audit that will require records going back nearly a full year, and your legal team also wants guaranteed access to the raw event data even after the 365-day window passes. What is the recommended practice given the audit log's retention behavior?",
+    "questionJa": "あなたの組織は、ほぼ1年分の記録を必要とするコンプライアンス監査の準備をしています。法務チームは、365日の保持期間を過ぎた後もイベントデータへの確実なアクセスを求めています。監査ログの保持の仕組みを踏まえた推奨される実務はどれですか?",
+    "choices": [
+      "Do nothing, because Notion automatically retains audit log data indefinitely once the Enterprise plan is active",
+      "Ask Notion support to permanently disable the 365-day retention limit for the organization",
+      "Regularly export the audit log to CSV and archive those exports outside of Notion, since Notion itself only guarantees retention up to 365 days",
+      "Rely on Workspace Analytics instead, since it retains data beyond the audit log's 365-day window"
+    ],
+    "choicesJa": [
+      "何もしない。Enterpriseプランが有効である限り、Notionは監査ログデータを自動的に無期限保持するため",
+      "Notionサポートに依頼し、組織の365日保持上限を恒久的に解除してもらう",
+      "監査ログを定期的にCSVへエクスポートし、Notion外部でそのエクスポートを保管する。Notion自体は最大365日間の保持しか保証しないため",
+      "監査ログの365日という制限を超えてデータを保持するワークスペース分析に代わりに頼る"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: 監査ログの保持期間は最大365日であるため、それを超える長期保管が必要な場合は定期的にCSVエクスポートを行い、Notion外部で保管することが推奨される実務です。\n誤答A(不正解)が誤りの理由: 監査ログが記録しないことの誤解。監査ログは無期限に保持されるわけではなく、365日という上限があります。\n誤答B(不正解)が誤りの理由: 監査ログが記録しないことの誤解。365日という保持期間の恒久的な解除は文書化された機能ではありません。\n誤答D(不正解)が誤りの理由: 類似機能の混同。ワークスペース分析も同様に過去365日分のデータを対象としており、監査ログより長期に保持されるわけではありません。\n出典: audit-log",
+    "tags": [
+      "security",
+      "audit-log-retention",
+      "enterprise-only",
+      "difficulty-3"
+    ],
+    "ref": "audit-log"
+  },
+  {
+    "id": "security-016",
+    "domain": "security",
+    "difficulty": 2,
+    "question": "Which of the following is a valid way to narrow down audit log results before exporting them to CSV?",
+    "questionJa": "監査ログの結果をCSVへエクスポートする前に絞り込む方法として正しいものはどれですか?",
+    "choices": [
+      "Filter by the recipient's email domain only",
+      "Filter by teamspace billing tier",
+      "Filter by the workspace's page history retention setting",
+      "Filter by date range, person/agent, and event type"
+    ],
+    "choicesJa": [
+      "受信者のメールドメインのみでフィルタする",
+      "チームスペースの課金ティアでフィルタする",
+      "ワークスペースのページ履歴保持設定でフィルタする",
+      "日付範囲、人物/エージェント、イベント種別でフィルタする"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: 監査ログは日付(過去1年以内)、人物/エージェント、イベント種別、関連アクティビティでフィルタ可能です。日付・人物・イベント種別の組み合わせは文書化された正しいフィルタ方法です。\n誤答A(不正解)が誤りの理由: 監査ログが記録しないことの誤解に近い誤り。メールドメインによるフィルタは監査ログの機能として文書化されていません。\n誤答B(不正解)が誤りの理由: 類似機能の混同。「課金ティア」はチームスペースの概念ではなく、監査ログのフィルタ項目にも存在しません。\n誤答C(不正解)が誤りの理由: 類似機能の混同。ページ履歴保持設定はプランごとのページバージョン管理の話であり、監査ログのフィルタ機能とは無関係です。\n出典: audit-log",
+    "tags": [
+      "security",
+      "audit-log-retention",
+      "enterprise-only",
+      "difficulty-2"
+    ],
+    "ref": "audit-log"
+  },
+  {
+    "id": "security-017",
+    "domain": "security",
+    "difficulty": 1,
+    "question": "A newly onboarded Enterprise customer asks whether the audit log will show them everything that happened in their workspace since it was first created five years ago, even though they only upgraded to Enterprise last month. What is the correct answer?",
+    "questionJa": "新規契約したEnterprise顧客から、先月Enterpriseにアップグレードしたばかりだが、5年前にワークスペースが作成されて以来のすべての履歴が監査ログに表示されるか尋ねられました。正しい回答はどれですか?",
+    "choices": [
+      "No, the audit log only records events starting from the time of the Enterprise upgrade, not historical activity from before that",
+      "Yes, the audit log retroactively reconstructs and records all historical workspace activity since creation",
+      "Yes, but only for events related to page creation, not sharing or permissions",
+      "No, the audit log will never contain any events at all for a workspace that was created before it was Enterprise"
+    ],
+    "choicesJa": [
+      "いいえ、監査ログはEnterpriseへのアップグレード時点以降のイベントのみを記録し、それ以前の履歴は遡って記録されない",
+      "はい、監査ログはワークスペース作成以来のすべての履歴を遡って再構築し記録する",
+      "はい、ただしページ作成に関するイベントのみで、共有や権限に関するイベントは対象外である",
+      "いいえ、Enterprise以前に作成されたワークスペースでは監査ログに一切イベントが記録されることはない"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: 監査ログはEnterpriseへのアップグレード時点から記録が開始され、それ以前の履歴は遡及的に記録されません。これは頻出のひっかけポイントです。\n誤答B(不正解)が誤りの理由: 監査ログが記録しないことの誤解。監査ログは過去に遡って全履歴を再構築する機能ではありません。\n誤答C(不正解)が誤りの理由: 条件付き正解を装った誤り。アップグレード後であればページ作成以外の共有・権限変更なども記録対象になるため、この限定は誤りです。\n誤答D(不正解)が誤りの理由: 監査ログが記録しないことの誤解の逆パターン。アップグレード後は通常通りイベントが記録されるため、「一切記録されない」というのは誤りです。\n出典: audit-log",
+    "tags": [
+      "security",
+      "audit-log-limits",
+      "enterprise-only",
+      "difficulty-1"
+    ],
+    "ref": "audit-log"
+  },
+  {
+    "id": "security-018",
+    "domain": "security",
+    "difficulty": 1,
+    "question": "Can a Business plan workspace access the audit log feature?",
+    "questionJa": "Businessプランのワークスペースは監査ログ機能を利用できますか?",
+    "choices": [
+      "Yes, but with a reduced 90-day retention window instead of 365 days",
+      "No, the audit log is available only on the Enterprise plan",
+      "Yes, with full access identical to Enterprise",
+      "Yes, but only the organization owner can view it, not workspace owners"
+    ],
+    "choicesJa": [
+      "はい、ただし365日ではなく90日間の短縮された保持期間になる",
+      "いいえ、監査ログはEnterpriseプランでのみ利用可能である",
+      "はい、Enterpriseと同一の完全なアクセスが可能である",
+      "はい、ただし組織オーナーのみが閲覧でき、ワークスペースオーナーは閲覧できない"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: 監査ログはEnterpriseプラン限定の機能であり、Business以下のプランでは提供されません。\n誤答A(不正解)が誤りの理由: プラン違い。監査ログはBusinessプランでは提供自体がなく、「短縮された保持期間で使える」という前提が誤りです。\n誤答C(不正解)が誤りの理由: プラン違い。Businessプランでは監査ログに一切アクセスできません。\n誤答D(不正解)が誤りの理由: プラン違い。そもそもBusinessプランには監査ログ自体が提供されていないため、閲覧者の範囲という論点が成立しません。\n出典: audit-log, pricing",
+    "tags": [
+      "security",
+      "audit-log-limits",
+      "enterprise-only",
+      "difficulty-1"
+    ],
+    "ref": "audit-log"
+  },
+  {
+    "id": "security-019",
+    "domain": "security",
+    "difficulty": 2,
+    "question": "A member on the audit log team insists that IP addresses are always present for every single event in the audit log, without exception. Is this accurate?",
+    "questionJa": "監査ログ担当のあるメンバーは、監査ログのすべてのイベントに例外なく必ずIPアドレスが記載されると主張しています。これは正確ですか?",
+    "choices": [
+      "Yes, every audit log event always includes a verified IP address with no exceptions",
+      "No, IP addresses are never included in the audit log under any circumstances",
+      "No, IP addresses are included only where available, not for every event without exception",
+      "Yes, but only because Enterprise enforces mandatory IP logging for all workspace actions"
+    ],
+    "choicesJa": [
+      "はい、すべての監査ログイベントには例外なく検証済みのIPアドレスが必ず含まれる",
+      "いいえ、監査ログにはいかなる状況でもIPアドレスが含まれることはない",
+      "いいえ、IPアドレスは「可能な場合」に含まれるのであり、すべてのイベントに例外なく記載されるわけではない",
+      "はい、ただしEnterpriseがすべてのワークスペース操作についてIPロギングを義務付けているため"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: 監査ログにはIPアドレスが「利用可能な場合(where available)」に含まれると明記されており、すべてのイベントに例外なく含まれるわけではありません。\n誤答A(不正解)が誤りの理由: 監査ログが記録しないことの誤解。「例外なく必ず含まれる」という断定は一次情報の「where available」という限定と矛盾します。\n誤答B(不正解)が誤りの理由: 監査ログが記録しないことの誤解の逆パターン。IPアドレスが含まれる場合もあるため、「一切含まれない」というのは誤りです。\n誤答D(不正解)が誤りの理由: 監査ログが記録しないことの誤解。「義務付けられている」という一律の強制ロギングの仕組みは文書化されていません。\n出典: audit-log",
+    "tags": [
+      "security",
+      "audit-log-limits",
+      "enterprise-only",
+      "difficulty-2"
+    ],
+    "ref": "audit-log"
+  },
+  {
+    "id": "security-020",
+    "domain": "security",
+    "difficulty": 2,
+    "question": "Your organization downgrades from Enterprise back to Business plan. A colleague assumes the audit log history collected while on Enterprise will remain fully browsable in the product afterward. Given how tightly the audit log is coupled to plan tier, what is the safest assumption?",
+    "questionJa": "あなたの組織がEnterpriseからBusinessプランへダウングレードしました。同僚は、Enterprise時代に収集された監査ログの履歴がダウングレード後もそのまま製品内で閲覧できると考えています。監査ログがプラン階層と密接に結びついていることを踏まえると、最も安全な想定はどれですか?",
+    "choices": [
+      "The audit log will remain fully accessible on Business, just with a shorter 90-day retention going forward",
+      "The audit log will convert automatically into a Workspace Analytics report visible to all members",
+      "The audit log history is deleted immediately upon any plan change, Enterprise or otherwise",
+      "Since the audit log is an Enterprise-only feature, access should not be assumed to continue on Business, so historical data should be exported to CSV before downgrading"
+    ],
+    "choicesJa": [
+      "監査ログはBusinessでも引き続き完全にアクセス可能で、今後の保持期間が90日に短縮されるだけである",
+      "監査ログは自動的に全メンバーが閲覧できるワークスペース分析レポートへ変換される",
+      "監査ログの履歴は、Enterpriseかどうかを問わずプラン変更のたびに即座に削除される",
+      "監査ログはEnterprise限定機能であるため、Businessでもアクセスが継続すると想定すべきではなく、ダウングレード前にCSVへエクスポートしておくべきである"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: 監査ログはEnterprise限定機能であるため、Businessへダウングレードした場合にアクセスが継続する保証はなく、安全策としてダウングレード前にCSVエクスポートで履歴を保全しておくべきです（プラン違いのひっかけに対する保守的な実務判断）。\n誤答A(不正解)が誤りの理由: プラン違い。監査ログ自体がBusinessでは提供されない機能であり、「短縮された保持期間で使える」という前提が誤りです。\n誤答B(不正解)が誤りの理由: 類似機能の混同。監査ログとワークスペース分析は別機能であり、自動変換される仕組みは存在しません。\n誤答C(不正解)が誤りの理由: 監査ログが記録しないことの誤解を含む過度に断定的な誤り。即時削除が起こるという断定は一次情報に基づきません。安全策としてはエクスポートを推奨するにとどめるべきです。\n出典: audit-log, pricing",
+    "tags": [
+      "security",
+      "audit-log-limits",
+      "enterprise-only",
+      "difficulty-2",
+      "needs-verification"
+    ],
+    "ref": "audit-log"
+  },
+  {
+    "id": "security-021",
+    "domain": "security",
+    "difficulty": 3,
+    "question": "An organization owner argues: \"Since our organization has been on Enterprise for two years, and the audit log now shows 365 days of history, that means events from month 13 through month 24 must have been silently dropped and are unrecoverable.\" Evaluate this claim.",
+    "questionJa": "組織オーナーが次のように主張しています。「当組織はEnterpriseに2年前から加入しており、監査ログには現在365日分の履歴が表示されている。つまり13か月目から24か月目までのイベントは静かに削除されて復元不可能になっているはずだ。」この主張を評価してください。",
+    "choices": [
+      "The claim about the retention mechanism is plausible given the 365-day window, but \"unrecoverable\" is only true if the organization never exported those older events to CSV while they were still within the retention window",
+      "The claim is entirely wrong: Notion guarantees indefinite audit log retention regardless of the 365-day UI display limit",
+      "The claim is entirely wrong: the audit log only ever shows the most recent 30 days regardless of plan tenure",
+      "The claim is correct in every respect and there is no way to have preserved that older data under any circumstances"
+    ],
+    "choicesJa": [
+      "365日という保持期間の仕組み自体についての主張はもっともらしいが、「復元不可能」というのは、保持期間内にその古いイベントをCSVへエクスポートしていなかった場合にのみ正しい",
+      "主張は完全に誤りである。NotionはUI上の365日という表示制限にかかわらず、監査ログを無期限に保証して保持する",
+      "主張は完全に誤りである。プランの契約期間にかかわらず監査ログは常に直近30日分しか表示しない",
+      "主張はあらゆる点で正しく、どのような状況であってもその古いデータを保全する方法は存在しなかった"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: 監査ログの保持期間は最大365日であるため、それを超える古いイベントはNotion上では表示・保持されなくなります。ただし、保持期間内に定期的にCSVエクスポートしてNotion外部に保管していれば、そのデータは復元可能です。したがって「復元不可能」という部分だけは、エクスポートの有無に条件づけられます。\n誤答B(不正解)が誤りの理由: 監査ログが記録しないことの誤解。365日を超えて無期限に保持されるという保証は一次情報にありません。\n誤答C(不正解)が誤りの理由: 数値の混同。30日という数値は監査ログの保持期間ではなく、他の文脈(AIデータ保持等)の数値です。\n誤答D(不正解)が誤りの理由: 過度に断定的な誤り。CSVエクスポートによる外部保管という現実的な保全手段を考慮していません。\n出典: audit-log",
+    "tags": [
+      "security",
+      "audit-log-limits",
+      "enterprise-only",
+      "difficulty-3"
+    ],
+    "ref": "audit-log"
+  },
+  {
+    "id": "security-022",
+    "domain": "security",
+    "difficulty": 3,
+    "question": "A workspace owner (not the organization owner) on an Enterprise plan attempts to access the audit log and finds they cannot see it at all, while an colleague with organization owner privileges can. A third colleague argues this must be a permissions bug since \"all Enterprise admins should see the audit log equally.\" Is the colleague correct?",
+    "questionJa": "Enterpriseプランのワークスペースオーナー(組織オーナーではない)が監査ログにアクセスしようとしたところ、まったく閲覧できず、一方で組織オーナー権限を持つ同僚は閲覧できました。別の同僚は「Enterpriseの管理者は全員平等に監査ログを見られるはずだ」としてこれはバグに違いないと主張しています。この同僚の主張は正しいですか?",
+    "choices": [
+      "Yes, the colleague is correct — Notion documentation guarantees identical audit log access for every admin-level role on Enterprise",
+      "No, the audit log is designed as an organization-owner-facing feature within organization-level controls, so a workspace owner without that privilege lacking access is expected behavior, not a bug",
+      "No, but only because the workspace owner must first complete SCIM provisioning to unlock audit log access",
+      "Yes, the colleague is correct, since audit log access depends solely on plan tier and never on role"
+    ],
+    "choicesJa": [
+      "はい、同僚の主張は正しい。Notionのドキュメントは、Enterpriseにおけるすべての管理者ロールに対して監査ログへの同一のアクセスを保証している",
+      "いいえ、監査ログは組織レベルの管理内で組織オーナー向けに設計された機能であり、その権限を持たないワークスペースオーナーがアクセスできないのは想定された挙動でありバグではない",
+      "いいえ、ただしそれはワークスペースオーナーが先にSCIMプロビジョニングを完了して監査ログへのアクセスを解除する必要があるためである",
+      "はい、同僚の主張は正しい。監査ログへのアクセスはプラン階層のみに依存し、ロールには一切依存しないため"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: 監査ログはEnterpriseプランの組織オーナー向けの機能として提供されており、ロールによってアクセス可否が分かれます。ワークスペースオーナーであっても組織オーナー権限がなければアクセスできないのは想定された挙動です（ロール違いの典型例）。\n誤答A(不正解)が誤りの理由: ロール違いの誤解。「すべての管理者ロールに同一アクセスが保証される」という記述は誤りで、実際には組織オーナーに紐づく機能です。\n誤答C(不正解)が誤りの理由: 類似機能の混同。SCIMプロビジョニングはユーザー管理の自動化機能であり、監査ログへのアクセス権とは無関係です。\n誤答D(不正解)が誤りの理由: ロール違いの誤解。プラン階層だけでなくロールもアクセス可否に影響するため、「ロールには一切依存しない」というのは誤りです。\n出典: audit-log, organization-level-controls",
+    "tags": [
+      "security",
+      "audit-log-limits",
+      "enterprise-only",
+      "difficulty-3",
+      "needs-verification"
+    ],
+    "ref": "audit-log"
+  },
+  {
+    "id": "security-023",
+    "domain": "security",
+    "difficulty": 1,
+    "question": "What plan tier is required to access the full Workspace Analytics dashboard (Members, Content, AI, and Search tabs)?",
+    "questionJa": "ワークスペース分析ダッシュボード(Members、Content、AI、Searchタブ)の全体にアクセスするために必要なプランはどれですか?",
+    "choices": [
+      "Business",
+      "Plus",
+      "Enterprise",
+      "Free"
+    ],
+    "choicesJa": [
+      "Business",
+      "Plus",
+      "Enterprise",
+      "Free"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: Workspace Analytics(4タブ構成の全体)はEnterpriseプラン限定の機能です。Businessプランでは基本的なページ閲覧分析(Advanced Page Analytics)のみが提供され、Workspace Analytics全体には含まれません。\n誤答A(不正解)が誤りの理由: プラン違い。BusinessではAdvanced Page Analyticsは提供されますが、Members/Content/AI/Searchタブから成るWorkspace Analytics全体はEnterprise限定です。\n誤答B(不正解)が誤りの理由: プラン違い。Plusプランでは基本的なページ分析(閲覧数)のみが提供され、高度な分析機能は含まれません。\n誤答D(不正解)が誤りの理由: プラン違い。Freeプランでも基本的なページ分析トグルはありますが、Workspace Analyticsのような高度な機能はありません。\n出典: workspace-analytics, pricing",
+    "tags": [
+      "security",
+      "workspace-analytics",
+      "enterprise-only",
+      "difficulty-1"
+    ],
+    "ref": "workspace-analytics"
+  },
+  {
+    "id": "security-024",
+    "domain": "security",
+    "difficulty": 1,
+    "question": "Which tab in Workspace Analytics shows which search queries returned poor results, helping identify documentation gaps?",
+    "questionJa": "ワークスペース分析のどのタブが、検索結果が不十分だったクエリを表示し、ドキュメントのギャップを特定するのに役立ちますか?",
+    "choices": [
+      "Content tab",
+      "Members tab",
+      "AI tab",
+      "Search tab"
+    ],
+    "choicesJa": [
+      "Contentタブ",
+      "Membersタブ",
+      "AIタブ",
+      "Searchタブ"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: Searchタブは検索クエリ、検索頻度、クリック率を表示し、ドキュメントのギャップを特定するのに役立ちます（2人以上のユーザーによる複数回の検索のみが対象）。\n誤答A(不正解)が誤りの理由: 類似機能の混同。Contentタブは閲覧数・ユニーク閲覧者数・最終編集日などページの利用状況を扱うタブであり、検索クエリの分析は行いません。\n誤答B(不正解)が誤りの理由: 類似機能の混同。Membersタブはメンバーのアクティビティ(閲覧数、編集数、最終アクティブ日)を扱うタブであり、検索クエリとは無関係です。\n誤答C(不正解)が誤りの理由: 類似機能の混同。AIタブはAI機能の利用状況(アクティブユーザー数、AI応答に登場するページ)を扱うタブであり、検索クエリの分析対象ではありません。\n出典: workspace-analytics",
+    "tags": [
+      "security",
+      "workspace-analytics",
+      "enterprise-only",
+      "difficulty-1"
+    ],
+    "ref": "workspace-analytics"
+  },
+  {
+    "id": "security-025",
+    "domain": "security",
+    "difficulty": 2,
+    "question": "A non-owner member with edit access opens Workspace Analytics. Which tab(s) can they view?",
+    "questionJa": "オーナーではない編集権限を持つメンバーがワークスペース分析を開きました。そのメンバーが閲覧できるタブはどれですか?",
+    "choices": [
+      "Only the Content tab, and only for pages they have permission to access",
+      "All four tabs (Members, Content, AI, Search), identical to a workspace owner",
+      "Only the Members tab, showing every member's individual activity",
+      "None of the tabs — Workspace Analytics is restricted entirely to organization owners"
+    ],
+    "choicesJa": [
+      "Contentタブのみ、しかも自分がアクセス権を持つページに限られる",
+      "Members、Content、AI、Searchの4タブすべてを、ワークスペースオーナーと同様に閲覧できる",
+      "Membersタブのみで、全メンバーの個別活動を確認できる",
+      "どのタブも閲覧できない。ワークスペース分析は組織オーナーのみに完全に制限されている"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: ワークスペースオーナー以外のメンバーは、Contentタブのみを閲覧可能で、しかも自分がアクセス権を持つページに関するデータに限定されます。ワークスペースオーナーは全4タブを閲覧できます。\n誤答B(不正解)が誤りの理由: ロール違い。全4タブを閲覧できるのはワークスペースオーナーのみであり、一般メンバーは同じ範囲を閲覧できません（頻出ひっかけ#14）。\n誤答C(不正解)が誤りの理由: ロール違いおよび類似機能の混同。Membersタブは非オーナーには公開されておらず、閲覧できるのはContentタブのみです。\n誤答D(不正解)が誤りの理由: ロール違い。ワークスペースオーナー以外が完全にアクセス不可というのは誤りで、Contentタブは非オーナーにも部分的に開放されています。\n出典: workspace-analytics",
+    "tags": [
+      "security",
+      "workspace-analytics",
+      "enterprise-only",
+      "difficulty-2"
+    ],
+    "ref": "workspace-analytics"
+  },
+  {
+    "id": "security-026",
+    "domain": "security",
+    "difficulty": 2,
+    "question": "In the Members tab of Workspace Analytics, a member's name appears with a strikethrough eye icon next to their activity data. What does this indicate?",
+    "questionJa": "ワークスペース分析のMembersタブで、あるメンバーの名前の横に取り消し線の入った目のアイコンが表示されています。これは何を意味しますか?",
+    "choices": [
+      "That member's account has been suspended by the organization owner",
+      "That member has opted out of having their individual activity tracked",
+      "That member is a Restricted Member and therefore cannot be tracked",
+      "That member is a guest and guests are excluded from analytics by default"
+    ],
+    "choicesJa": [
+      "そのメンバーのアカウントは組織オーナーによって停止されている",
+      "そのメンバーは個人の活動追跡をオプトアウトしている",
+      "そのメンバーはRestricted Memberであり、そのため追跡対象にならない",
+      "そのメンバーはゲストであり、ゲストはデフォルトで分析対象から除外される"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: Membersタブでは、個人の活動追跡をオプトアウトしたメンバーに取り消し線付きの目のアイコンが表示されます。\n誤答A(不正解)が誤りの理由: 類似機能の混同。アカウント停止は別の管理操作であり、このアイコンが示す意味ではありません。\n誤答C(不正解)が誤りの理由: ロール違い。Restricted Memberという区分自体はこのアイコンの説明とは無関係です。\n誤答D(不正解)が誤りの理由: 類似機能の混同。ゲストの扱いに関するこのような除外ルールは文書化されておらず、このアイコンはオプトアウトを示すものです。\n出典: workspace-analytics",
+    "tags": [
+      "security",
+      "workspace-analytics",
+      "enterprise-only",
+      "difficulty-2"
+    ],
+    "ref": "workspace-analytics"
+  },
+  {
+    "id": "security-027",
+    "domain": "security",
+    "difficulty": 2,
+    "question": "How often does the data in the AI tab of Workspace Analytics refresh?",
+    "questionJa": "ワークスペース分析のAIタブのデータはどのくらいの頻度で更新されますか?",
+    "choices": [
+      "Weekly",
+      "In real time, continuously",
+      "Daily",
+      "Only once per month"
+    ],
+    "choicesJa": [
+      "毎週",
+      "リアルタイムで継続的に",
+      "毎日",
+      "月に1回のみ"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: AIタブのデータは毎日更新されると明記されています。\n誤答A(不正解)が誤りの理由: 数値/頻度の混同。週次という更新頻度は一次情報に記載されていません。\n誤答B(不正解)が誤りの理由: 数値/頻度の混同。リアルタイム更新であるという記述はなく、実際には日次更新です。\n誤答D(不正解)が誤りの理由: 数値/頻度の混同。月次更新という頻度も一次情報には記載されていません。\n出典: workspace-analytics",
+    "tags": [
+      "security",
+      "workspace-analytics",
+      "enterprise-only",
+      "difficulty-2"
+    ],
+    "ref": "workspace-analytics"
+  },
+  {
+    "id": "security-028",
+    "domain": "security",
+    "difficulty": 2,
+    "question": "Which feature types can the AI tab of Workspace Analytics be filtered by?",
+    "questionJa": "ワークスペース分析のAIタブは、どの機能タイプでフィルタできますか?",
+    "choices": [
+      "Page events, Data source events, and Teamspace events",
+      "Free, Plus, Business, and Enterprise plan usage",
+      "SAML, SCIM, and Domain Management",
+      "Agents, Connectors, and Meeting Notes"
+    ],
+    "choicesJa": [
+      "ページイベント、データソースイベント、チームスペースイベント",
+      "Free、Plus、Business、Enterpriseの各プラン利用状況",
+      "SAML、SCIM、ドメイン管理",
+      "エージェント、コネクタ、Meeting Notes"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: AIタブはAgents(エージェント)、Connectors(コネクタ)、Meeting Notesという機能タイプでフィルタ可能です。\n誤答A(不正解)が誤りの理由: 類似機能の混同。これらは監査ログのイベントカテゴリであり、Workspace AnalyticsのAIタブのフィルタ項目ではありません。\n誤答B(不正解)が誤りの理由: 類似機能の混同。プラン別利用状況というフィルタはAIタブの機能として文書化されていません。\n誤答C(不正解)が誤りの理由: 類似機能の混同。SAML/SCIM/ドメイン管理は認証・プロビジョニングの話であり、AIタブのフィルタ対象ではありません。\n出典: workspace-analytics",
+    "tags": [
+      "security",
+      "workspace-analytics",
+      "enterprise-only",
+      "difficulty-2"
+    ],
+    "ref": "workspace-analytics"
+  },
+  {
+    "id": "security-029",
+    "domain": "security",
+    "difficulty": 3,
+    "question": "An organization owner wants to know how many distinct people viewed a specific frequently-referenced page over the past quarter, along with when it was last edited, in order to decide whether to archive it. Which Workspace Analytics tab and metric combination should they use?",
+    "questionJa": "組織オーナーは、頻繁に参照される特定のページを過去四半期に何人が閲覧したか(ユニーク閲覧者数)と、最終編集日を確認し、アーカイブすべきか判断したいと考えています。どのワークスペース分析タブと指標の組み合わせを使うべきですか?",
+    "choices": [
+      "The Content tab, using unique viewer counts and last edit date, filtered by creation date or teamspace as needed",
+      "The Members tab, using individual member page-view rankings",
+      "The AI tab, using the top 100 pages appearing in AI responses",
+      "The Search tab, using click-through rates on search results"
+    ],
+    "choicesJa": [
+      "Contentタブで、ユニーク閲覧者数と最終編集日を使い、必要に応じて作成日やチームスペースでフィルタする",
+      "Membersタブで、個々のメンバーのページ閲覧数ランキングを使う",
+      "AIタブで、AI応答に登場するトップ100ページを使う",
+      "Searchタブで、検索結果のクリック率を使う"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: Contentタブは閲覧数、ユニーク閲覧者数、最終編集日を追跡し、ページ名検索や作成日・作成者・チームスペースでのフィルタが可能です。古いコンテンツの特定やアーカイブ判断に適した機能です。\n誤答B(不正解)が誤りの理由: 類似機能の混同。Membersタブは個々のメンバーの活動ランキングを示すものであり、特定ページの閲覧者数や編集日を追跡する目的には対応していません。\n誤答C(不正解)が誤りの理由: 類似機能の混同。AIタブはAI機能の利用状況を扱うタブであり、一般的なページ閲覧・編集履歴の分析には使用しません。\n誤答D(不正解)が誤りの理由: 類似機能の混同。Searchタブは検索クエリと成功率を扱うタブであり、特定ページの閲覧者数や編集履歴の追跡には対応していません。\n出典: workspace-analytics",
+    "tags": [
+      "security",
+      "workspace-analytics",
+      "enterprise-only",
+      "difficulty-3"
+    ],
+    "ref": "workspace-analytics"
+  },
+  {
+    "id": "security-030",
+    "domain": "security",
+    "difficulty": 3,
+    "question": "A workspace owner argues: \"Because Workspace Analytics retains data for 365 days from Enterprise enrollment, we don't need to export anything — the historical data will always be there.\" Evaluate this reasoning against recommended practice.",
+    "questionJa": "あるワークスペースオーナーが「ワークスペース分析はEnterprise加入から365日分のデータを保持するのだから、何もエクスポートする必要はない。過去データは常にそこにあり続ける」と主張しています。この考え方を推奨される実務と照らして評価してください。",
+    "choices": [
+      "This reasoning is correct: Workspace Analytics data is preserved indefinitely once collected, contradicting the need for any export",
+      "This reasoning is flawed: organizations should regularly export CSV backups since historical analytics data is not automatically preserved beyond that rolling window",
+      "This reasoning is flawed only because Workspace Analytics actually retains data for just 30 days, not 365",
+      "This reasoning is correct, and in fact even Business plan workspaces retain this data indefinitely"
+    ],
+    "choicesJa": [
+      "この考え方は正しい。ワークスペース分析のデータは一度収集されれば無期限に保存され、エクスポートの必要性という主張と矛盾する",
+      "この考え方は誤りである。過去の分析データはそのローリングウィンドウを超えて自動的に保存されるわけではないため、組織は定期的にCSVバックアップをエクスポートすべきである",
+      "この考え方が誤っているのは、実際にはワークスペース分析が365日ではなくわずか30日しかデータを保持しないためである",
+      "この考え方は正しく、実際にはBusinessプランのワークスペースでもこのデータは無期限に保持される"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: ワークスペース分析はEnterprise加入から過去365日分のデータを対象としますが、その履歴データが自動的に無期限保存されるわけではないため、定期的にCSVエクスポートしてバックアップすることが推奨されています。\n誤答A(不正解)が誤りの理由: 監査ログ/分析が記録しないことの誤解。365日という期間は「対象範囲」であって「自動永続保存の保証」ではありません。\n誤答C(不正解)が誤りの理由: 数値の混同。ワークスペース分析の対象期間は365日であり、30日という数値は誤りです。\n誤答D(不正解)が誤りの理由: プラン違い。Workspace AnalyticsはEnterprise限定機能であり、Businessプランではそもそも提供されていません。\n出典: workspace-analytics",
+    "tags": [
+      "security",
+      "workspace-analytics",
+      "enterprise-only",
+      "difficulty-3",
+      "needs-verification"
+    ],
+    "ref": "workspace-analytics"
+  },
+  {
+    "id": "security-031",
+    "domain": "security",
+    "difficulty": 1,
+    "question": "Which plan tier is required to access organization-level controls?",
+    "questionJa": "組織レベルの管理にアクセスするために必要なプランはどれですか?",
+    "choices": [
+      "Business",
+      "Plus",
+      "Enterprise",
+      "Any plan, as long as domain verification has been completed"
+    ],
+    "choicesJa": [
+      "Business",
+      "Plus",
+      "Enterprise",
+      "ドメイン確認が完了していれば、どのプランでも可"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: 組織レベルの管理(organization-level controls)はEnterpriseプラン限定の機能です。\n誤答A(不正解)が誤りの理由: プラン違い。Businessプランでは組織レベルの管理機能は提供されません。\n誤答B(不正解)が誤りの理由: プラン違い。Plusプランには組織レベルの管理機能はありません。\n誤答D(不正解)が誤りの理由: プラン違い。ドメイン確認の完了は前提条件ではなく、そもそもEnterpriseプランへの加入がなければこの機能は使えません。\n出典: organization-level-controls",
+    "tags": [
+      "security",
+      "org-level-controls",
+      "enterprise-only",
+      "difficulty-1"
+    ],
+    "ref": "organization-level-controls"
+  },
+  {
+    "id": "security-032",
+    "domain": "security",
+    "difficulty": 2,
+    "question": "Which of the following is NOT one of the tab categories found within organization-level controls?",
+    "questionJa": "組織レベルの管理に含まれるタブのカテゴリとして正しくないものはどれですか?",
+    "choices": [
+      "Security",
+      "Data & Compliance",
+      "People",
+      "Billing Disputes"
+    ],
+    "choicesJa": [
+      "Security(セキュリティ)",
+      "Data & Compliance(データとコンプライアンス)",
+      "People(メンバー)",
+      "Billing Disputes(請求紛争)"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: 組織レベルの管理には、General、People、Security、Data & Compliance、Analytics、(複数ワークスペース契約時のみ)Notion Creditsといったタブがありますが、「Billing Disputes」というタブは存在しません。\n誤答A(不正解)が誤りの理由: 類似機能の混同。Securityタブは公開/エクスポート/インテグレーション等の可否を制御する実在のタブであり、「存在しないタブ」の説明には該当しません。\n誤答B(不正解)が誤りの理由: 類似機能の混同。Data & Complianceタブは組織全体のページ検索や監査ログのフィルタリングを扱う実在のタブであり、「存在しないタブ」の説明には該当しません。\n誤答C(不正解)が誤りの理由: 類似機能の混同。Peopleタブはメンバー・ゲストの統合管理を扱う実在のタブであり、「存在しないタブ」の説明には該当しません。\n出典: organization-level-controls",
+    "tags": [
+      "security",
+      "org-level-controls",
+      "enterprise-only",
+      "difficulty-2"
+    ],
+    "ref": "organization-level-controls"
+  },
+  {
+    "id": "security-033",
+    "domain": "security",
+    "difficulty": 2,
+    "question": "What does the \"Bulk apply\" function in organization-level controls do?",
+    "questionJa": "組織レベルの管理における「Bulk apply(一括適用)」機能は何をしますか?",
+    "choices": [
+      "It lets an admin deploy the same security settings across all workspaces and teamspaces in the organization at once, instead of configuring each individually",
+      "It automatically bulk-invites every employee in a verified domain as a workspace member",
+      "It bulk-deletes audit log entries older than 365 days across all workspaces",
+      "It bulk-converts all guests in the organization into full members"
+    ],
+    "choicesJa": [
+      "管理者が、組織内のすべてのワークスペースとチームスペースに対して同じセキュリティ設定を個別設定なしに一括で展開できるようにする",
+      "検証済みドメインに属するすべての従業員を、ワークスペースメンバーとして自動で一括招待する",
+      "全ワークスペースにわたって365日を超える監査ログエントリを一括削除する",
+      "組織内のすべてのゲストを、一括で正式なメンバーへ変換する"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: 「Bulk apply」は、組織内の全ワークスペース・全チームスペースに対して同一のセキュリティ設定を一括展開できる機能であり、個別に設定する手間を省きます。\n誤答B(不正解)が誤りの理由: 類似機能の混同。許可済みドメインからの自動参加はメンバー追加の別機能であり、Bulk applyの説明ではありません。\n誤答C(不正解)が誤りの理由: 類似機能の混同。監査ログのデータ削除に関する一括操作はBulk applyの機能として文書化されていません。\n誤答D(不正解)が誤りの理由: 類似機能の混同。ゲストからメンバーへの変換は個別の操作であり、Bulk applyが扱うセキュリティ設定の一括展開とは異なります。\n出典: organization-level-controls",
+    "tags": [
+      "security",
+      "org-level-controls",
+      "enterprise-only",
+      "difficulty-2"
+    ],
+    "ref": "organization-level-controls"
+  },
+  {
+    "id": "security-034",
+    "domain": "security",
+    "difficulty": 2,
+    "question": "A workspace owner within an Enterprise organization tries to change a security setting that the organization owner has locked at the organization level. What happens?",
+    "questionJa": "Enterprise組織内のワークスペースオーナーが、組織オーナーによって組織レベルでロックされたセキュリティ設定を変更しようとしました。どうなりますか?",
+    "choices": [
+      "The workspace owner can override it, since workspace owners always outrank organization-level settings",
+      "The workspace owner is notified that the setting is managed by their organization and cannot change it",
+      "The workspace owner can change it only if they also hold Membership Admin privileges",
+      "The change silently applies only to that workspace without notifying anyone"
+    ],
+    "choicesJa": [
+      "ワークスペースオーナーは常に組織レベルの設定より優先されるため、上書きできる",
+      "そのワークスペースオーナーには、その設定は組織によって管理されている旨が通知され、変更できない",
+      "メンバーシップ管理者の権限も併せ持つ場合に限り、ワークスペースオーナーは変更できる",
+      "変更は誰にも通知されることなく、そのワークスペースにのみ静かに適用される"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: ワークスペースオーナーは組織レベルの設定を変更できず、その設定が組織によって管理されている旨の通知を受け取ります。\n誤答A(不正解)が誤りの理由: ロール違い。ワークスペースオーナーが組織レベルの設定を常に上書きできるという記述は誤りで、実際には組織オーナーの設定が優先されます。\n誤答C(不正解)が誤りの理由: ロール違い。Membership Admin権限を併せ持っていても、組織レベルの設定を変更する権限が付与されるわけではありません。\n誤答D(不正解)が誤りの理由: 監査ログ/管理機能が記録しないことの誤解に近い誤り。実際には変更できない旨が通知される仕組みであり、「静かに適用される」というのは誤りです。\n出典: organization-level-controls",
+    "tags": [
+      "security",
+      "org-level-controls",
+      "enterprise-only",
+      "difficulty-2"
+    ],
+    "ref": "organization-level-controls"
+  },
+  {
+    "id": "security-035",
+    "domain": "security",
+    "difficulty": 3,
+    "question": "At the organization level, an organization owner disables the publishing of Sites and public forms across the entire organization using Bulk apply. Later, a specific teamspace owner enables Sites publishing just for their own teamspace. Which setting takes effect for that teamspace, according to organization-level-controls' documented precedence rule?",
+    "questionJa": "組織オーナーがBulk applyを使い、組織全体でSitesと公開フォームの公開を無効化しました。その後、特定のチームスペースオーナーが自分のチームスペースに限り、Sitesの公開を有効化しました。organization-level-controlsの文書化された優先順位ルールによれば、そのチームスペースにはどちらの設定が適用されますか?",
+    "choices": [
+      "The organization-level setting always takes effect, because higher-level settings can never be overridden by lower levels",
+      "Neither setting applies, and Sites publishing reverts to the workspace's default configuration",
+      "The teamspace-level setting takes effect, because the most granular setting overrides higher-level settings",
+      "Both settings apply simultaneously, resulting in a partial or conditional publishing state"
+    ],
+    "choicesJa": [
+      "上位レベルの設定が下位レベルによって上書きされることは決してないため、組織レベルの設定が常に適用される",
+      "どちらの設定も適用されず、Sitesの公開はワークスペースのデフォルト設定に戻る",
+      "最も粒度の細かい設定が上位の設定より優先されるため、チームスペースレベルの設定が適用される",
+      "両方の設定が同時に適用され、部分的または条件付きの公開状態になる"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: organization-level-controlsの文書には「最も粒度の細かい設定が上位レベルの設定を上書きする」と明記されています。したがって、組織全体で無効化されていても、特定のチームスペースで有効化すれば、そのチームスペースでは公開が可能になります(頻出ひっかけ#10)。\n誤答A(不正解)が誤りの理由: 権限優先順位の逆転誤解そのもの。「上位レベルが常に優先される」という直感的だが誤った理解であり、実際のルールとは逆です。\n誤答B(不正解)が誤りの理由: スコープ違い。「デフォルト設定に戻る」という第三の状態は文書化されておらず、実際には粒度の細かい設定がそのまま適用されます。\n誤答D(不正解)が誤りの理由: 条件付き正解を装った誤り。「部分的・条件付きの公開状態」という曖昧な結果は文書化されておらず、実際には明確にチームスペースの設定が優先されます。\n出典: organization-level-controls",
+    "tags": [
+      "security",
+      "org-level-controls",
+      "enterprise-only",
+      "difficulty-3"
+    ],
+    "ref": "organization-level-controls"
+  },
+  {
+    "id": "security-036",
+    "domain": "security",
+    "difficulty": 1,
+    "question": "Which organization-level controls tab would an organization owner use to see organization-wide page search combined with comprehensive audit logging and filtering?",
+    "questionJa": "組織全体のページ検索と、包括的な監査ログのフィルタリングを組み合わせて確認したい場合、組織オーナーはどのタブを使うべきですか?",
+    "choices": [
+      "Analytics",
+      "People",
+      "General",
+      "Data & Compliance"
+    ],
+    "choicesJa": [
+      "Analytics",
+      "People",
+      "General",
+      "Data & Compliance"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: Data & Complianceタブは、組織全体のページ検索と包括的な監査ログ(フィルタリング機能付き)を扱うタブです。\n誤答A(不正解)が誤りの理由: 類似機能の混同。Analyticsタブはアクティブメンバー数やコンテンツの人気度、検索クエリ傾向などのエンゲージメント指標を扱うタブであり、監査ログそのものを扱うタブではありません。\n誤答B(不正解)が誤りの理由: 類似機能の混同。Peopleタブは全ワークスペース横断でのメンバー・ゲスト管理(停止、パスワードリセット等)を扱うタブであり、監査ログや全社検索の機能ではありません。\n誤答C(不正解)が誤りの理由: 類似機能の混同。Generalタブは組織概要、メンバー/ワークスペース管理、ドメイン確認、SAML SSO設定、SCIMプロビジョニング設定を扱うタブであり、監査ログのフィルタリングを扱うタブではありません。\n出典: organization-level-controls",
+    "tags": [
+      "security",
+      "org-level-controls",
+      "enterprise-only",
+      "difficulty-1"
+    ],
+    "ref": "organization-level-controls"
+  },
+  {
+    "id": "security-037",
+    "domain": "security",
+    "difficulty": 1,
+    "question": "A workspace admin wants to completely disable the ability for any member to publish Sites or forms publicly, workspace-wide. What plan is required for this specific admin control, according to workspace-settings?",
+    "questionJa": "ワークスペース管理者は、メンバーが誰であってもSitesやフォームを公開できないよう、ワークスペース全体で完全に無効化したいと考えています。workspace-settingsによれば、この特定の管理者設定にはどのプランが必要ですか?",
+    "choices": [
+      "Enterprise",
+      "Business",
+      "Plus",
+      "Free"
+    ],
+    "choicesJa": [
+      "Enterprise",
+      "Business",
+      "Plus",
+      "Free"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: workspace-settingsは、「Disable publishing sites and forms(サイトとフォームの公開を無効化する)」という管理者設定を「Enterprise Plan Only」と明記しています。\n誤答B(不正解)が誤りの理由: プラン違い。この強制的な無効化設定はBusinessプランでは提供されていません（個別ページの公開自体はBusinessでも可能ですが、それを禁止する管理者設定は別）。\n誤答C(不正解)が誤りの理由: プラン違い。Plusプランではこの種の強制的なセキュリティ設定は提供されていません。\n誤答D(不正解)が誤りの理由: プラン違い。Freeプランにはこの管理者設定は存在しません。\n出典: workspace-settings",
+    "tags": [
+      "security",
+      "security-settings",
+      "enterprise-only",
+      "difficulty-1"
+    ],
+    "ref": "workspace-settings"
+  },
+  {
+    "id": "security-038",
+    "domain": "security",
+    "difficulty": 1,
+    "question": "Which plan tier is required to enable the \"Disable member export capabilities\" setting that prevents members from exporting any content?",
+    "questionJa": "メンバーによるあらゆるコンテンツのエクスポートを禁止する「メンバーのエクスポート機能を無効化する」設定を有効にするには、どのプランが必要ですか?",
+    "choices": [
+      "Business",
+      "Enterprise",
+      "Plus",
+      "Any plan"
+    ],
+    "choicesJa": [
+      "Business",
+      "Enterprise",
+      "Plus",
+      "どのプランでも可"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: workspace-settingsは「Enterprise Plans Only: Disable member export capabilities」と明記しており、この設定はEnterprise限定です。\n誤答A(不正解)が誤りの理由: プラン違い。Businessプランではメンバーのエクスポート全体を禁止する設定は提供されていません（エクスポート機能自体は全プランで使えます）。\n誤答C(不正解)が誤りの理由: プラン違い。Plusプランにもこの禁止設定はありません。\n誤答D(不正解)が誤りの理由: プラン違い。「どのプランでも可」というのは誤りで、Enterprise限定と明記されています。\n出典: workspace-settings",
+    "tags": [
+      "security",
+      "security-settings",
+      "enterprise-only",
+      "difficulty-1",
+      "needs-verification"
+    ],
+    "ref": "workspace-settings"
+  },
+  {
+    "id": "security-039",
+    "domain": "security",
+    "difficulty": 2,
+    "question": "Which of the following security controls is available to workspaces on ALL plans, including Free, according to workspace-settings?",
+    "questionJa": "workspace-settingsによれば、Freeを含むすべてのプランのワークスペースで利用可能なセキュリティ制御はどれですか?",
+    "choices": [
+      "Disabling publishing of sites and forms organization-wide",
+      "Restricting and requiring approval for guest invitations",
+      "Allowing page access requests from non-members",
+      "Setting automatic trash deletion timelines"
+    ],
+    "choicesJa": [
+      "組織全体でサイトとフォームの公開を無効化する",
+      "ゲスト招待を制限し承認制にする",
+      "非メンバーからのページアクセスリクエストを許可する",
+      "自動ゴミ箱削除のタイムラインを設定する"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: 「非メンバーからのページアクセスリクエストを許可する」設定は、すべてのプラン(Freeを含む)で利用可能な設定として明記されています。\n誤答A(不正解)が誤りの理由: プラン違い。サイト・フォームの公開無効化はEnterprise限定の設定であり、全プランでは利用できません。\n誤答B(不正解)が誤りの理由: プラン違い。ゲスト招待の制限・承認制はEnterprise限定の設定です。\n誤答D(不正解)が誤りの理由: プラン違い。自動ゴミ箱削除のタイムライン設定もEnterprise限定の設定です。\n出典: workspace-settings",
+    "tags": [
+      "security",
+      "security-settings",
+      "free-tier",
+      "difficulty-2"
+    ],
+    "ref": "workspace-settings"
+  },
+  {
+    "id": "security-040",
+    "domain": "security",
+    "difficulty": 2,
+    "question": "An organization owner wants to search across the content of every workspace in the organization from a single, centralized admin view — not just the workspaces they are personally a member of. Which capability supports this, and what plan is it restricted to?",
+    "questionJa": "組織オーナーは、自分が個人的にメンバーになっているワークスペースだけでなく、組織内のすべてのワークスペースのコンテンツを一元化された単一の管理ビューから横断検索したいと考えています。この能力を支える機能はどれで、どのプランに限定されていますか?",
+    "choices": [
+      "The Content tab of Workspace Analytics, available starting on the Business plan",
+      "The standard in-page Notion search bar, available on every plan including Free",
+      "The SCIM API's user-listing endpoint, restricted to Enterprise",
+      "Organization-wide content search within the Data & Compliance tab of organization-level controls, restricted to Enterprise"
+    ],
+    "choicesJa": [
+      "ワークスペース分析のContentタブで、Businessプランから利用可能である",
+      "標準のページ内Notion検索バーで、Freeを含むすべてのプランで利用可能である",
+      "SCIM APIのユーザー一覧エンドポイントで、Enterprise限定である",
+      "組織レベルの管理のData & Complianceタブ内にある組織全体のコンテンツ検索機能で、Enterprise限定である"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: 組織全体を横断する管理者向けコンテンツ検索(Admin Content Search)は、組織レベルの管理のData & Complianceタブで提供される機能であり、Enterpriseプラン限定です。\n誤答A(不正解)が誤りの理由: プラン違いおよび類似機能の混同。Workspace AnalyticsのContentタブは特定ワークスペース内の閲覧・編集状況を示すものであり、組織全体を横断したコンテンツ検索ではありません。またWorkspace Analytics自体もEnterprise限定です。\n誤答B(不正解)が誤りの理由: スコープ違い。通常のNotion検索バーは自分がアクセス権を持つページ内に限定された検索であり、組織全体を横断する管理者向け検索とは異なります。\n誤答C(不正解)が誤りの理由: 類似機能の混同。SCIM APIはユーザーのプロビジョニングを扱うAPIであり、コンテンツ検索の機能ではありません。\n出典: organization-level-controls, pricing",
+    "tags": [
+      "security",
+      "compliance",
+      "enterprise-only",
+      "difficulty-2"
+    ],
+    "ref": "organization-level-controls"
+  }
+]

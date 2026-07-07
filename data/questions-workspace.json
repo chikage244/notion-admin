@@ -1,1 +1,851 @@
-[]
+[
+  {
+    "id": "workspace-001",
+    "domain": "workspace",
+    "difficulty": 1,
+    "question": "You are the workspace admin at a startup on the Free plan. A new hire signs up using their company email address, which matches your workspace's verified domain. What happens?",
+    "questionJa": "あなたはFreeプランを使うスタートアップのワークスペース管理者です。新入社員が、ワークスペースの確認済みドメインに一致する会社のメールアドレスでサインアップしました。何が起こりますか?",
+    "choices": [
+      "They must be manually invited by a Membership Admin regardless of their email domain",
+      "They are added as a guest until an owner promotes them to member",
+      "They can automatically join the workspace as a member because their email matches an allowed domain",
+      "They must wait for SCIM provisioning to create their account"
+    ],
+    "choicesJa": [
+      "メールドメインに関わらず、メンバーシップ管理者による手動招待が必要である",
+      "ゲストとして追加され、オーナーがメンバーへ昇格させるまで待つ必要がある",
+      "メールアドレスが許可済みドメインと一致するため、自動的にワークスペースへメンバーとして参加できる",
+      "SCIMプロビジョニングによってアカウントが作成されるのを待つ必要がある"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: workspace-settingsに明記の通り、許可済みドメイン(Allowed Domains)に一致する会社のメールアドレスを持つユーザーは、招待なしに自動的にワークスペースへメンバーとして参加できます。これはFreeプランを含む全プランで使える一般的な仕組みです。\n誤答A(不正解)が誤りの理由: プラン違い/スコープ違い。許可済みドメインの仕組みは手動招待を不要にするための機能であり、「常に手動招待が必要」という説明はこの機能の目的と矛盾します。\n誤答B(不正解)が誤りの理由: 類似機能の混同。許可済みドメインによる自動参加はメンバーとしての参加であり、ゲストとしての追加ではありません。\n誤答D(不正解)が誤りの理由: 類似機能の混同。SCIMはEnterprise限定のプロビジョニング機能であり、Freeプランでの許可済みドメインによる参加とは別の仕組みです。\n出典: workspace-settings",
+    "tags": [
+      "workspace",
+      "allowed-domains",
+      "free-tier",
+      "difficulty-1"
+    ],
+    "ref": "workspace-settings"
+  },
+  {
+    "id": "workspace-002",
+    "domain": "workspace",
+    "difficulty": 1,
+    "question": "As a workspace owner, where would you go to change your workspace's name and icon?",
+    "questionJa": "ワークスペースオーナーとして、ワークスペースの名前とアイコンを変更するにはどこを操作しますか?",
+    "choices": [
+      "The organization-level controls' Security tab",
+      "The general workspace settings page",
+      "The audit log export panel",
+      "Individual teamspace settings, applied once per teamspace"
+    ],
+    "choicesJa": [
+      "組織レベルの管理のSecurityタブ",
+      "ワークスペースの一般設定ページ",
+      "監査ログのエクスポートパネル",
+      "個々のチームスペース設定を、チームスペースごとに1回ずつ操作する"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: workspace-settingsによれば、ワークスペース名やアイコンの変更は一般設定(General Settings)で行う基本的な管理操作です。\n誤答A(不正解)が誤りの理由: スコープ違い。組織レベルの管理のSecurityタブはSites/フォーム/公開リンクの公開制御やエクスポート制限など、より高度なEnterprise向け設定を扱う場所であり、ワークスペース名の変更とは無関係です。\n誤答C(不正解)が誤りの理由: 類似機能の混同。監査ログはEnterprise限定のイベント記録・エクスポート機能であり、ワークスペースの基本設定とは別のセクションです。\n誤答D(不正解)が誤りの理由: スコープ違い。ワークスペース名とアイコンはワークスペース単位の設定であり、チームスペースごとに個別設定するものではありません。\n出典: workspace-settings",
+    "tags": [
+      "workspace",
+      "general-settings",
+      "free-tier",
+      "difficulty-1"
+    ],
+    "ref": "workspace-settings"
+  },
+  {
+    "id": "workspace-003",
+    "domain": "workspace",
+    "difficulty": 1,
+    "question": "Your workspace is on the Enterprise plan. You want members to be able to upload their own custom emojis for use as page icons, but only if an owner approves each one first. What is the actual capability available?",
+    "questionJa": "あなたのワークスペースはEnterpriseプランです。メンバーが独自のカスタム絵文字をページアイコンとして使えるようにしたいのですが、オーナーが1つずつ承認する形にしたいと考えています。実際に提供されている機能は何ですか?",
+    "choices": [
+      "Owners can set up a per-emoji approval workflow requiring sign-off before publishing",
+      "Custom emoji creation is always open to every member with no restriction option",
+      "Custom emoji creation requires SCIM provisioning to be enabled first",
+      "Owners can restrict custom emoji creation to themselves only, but there is no per-emoji approval queue"
+    ],
+    "choicesJa": [
+      "オーナーは絵文字ごとに承認を必要とするワークフローを設定できる",
+      "カスタム絵文字の作成は常に全メンバーに開放されており、制限するオプションはない",
+      "カスタム絵文字の作成にはまずSCIMプロビジョニングの有効化が必要である",
+      "オーナーはカスタム絵文字の作成をオーナー自身のみに制限できるが、絵文字ごとの承認キューは存在しない"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: workspace-settingsでは、カスタム絵文字の作成をオーナーのみに制限できると説明されていますが、個別承認ワークフローについての記載はありません。\n誤答A(不正解)が誤りの理由: 類似機能の混同。存在しない「絵文字ごとの承認フロー」を実在する機能として提示しており、実際の制御はオン/オフに近い作成権限の制限のみです。\n誤答B(不正解)が誤りの理由: 一見正解に見えるが実際には別の設定の話。制限オプション自体は存在するため、「制限するオプションはない」は誤りです。\n誤答C(不正解)が誤りの理由: 類似機能の混同。SCIMはユーザープロビジョニングの仕組みであり、カスタム絵文字機能の前提条件ではありません。\n出典: workspace-settings",
+    "tags": [
+      "workspace",
+      "general-settings",
+      "enterprise-only",
+      "difficulty-1"
+    ],
+    "ref": "workspace-settings"
+  },
+  {
+    "id": "workspace-004",
+    "domain": "workspace",
+    "difficulty": 2,
+    "question": "Your company's workspace has been operating on the Business plan for a year with the allowed domain \"acme.com\". Marketing later starts using a second domain, \"acmehq.io\", for new hires' email addresses. What must happen before those new hires can auto-join as members via the allowed domain mechanism?",
+    "questionJa": "あなたの会社のワークスペースはBusinessプランで「acme.com」を許可済みドメインとして1年間運用してきました。その後マーケティング部門が新入社員のメールアドレスに2つ目のドメイン「acmehq.io」を使い始めました。新入社員が許可済みドメインの仕組みで自動参加できるようになる前に、何が必要ですか?",
+    "choices": [
+      "The workspace must first upgrade to Enterprise before any second domain can be added",
+      "Someone with an \"acmehq.io\" address must first join the workspace so the new domain can be added as allowed",
+      "Nothing — any domain automatically becomes allowed once a member's email uses it",
+      "The domain must first be claimed through organization-level domain management before it can be used at all"
+    ],
+    "choicesJa": [
+      "2つ目のドメインを追加する前に、まずEnterpriseへアップグレードする必要がある",
+      "「acmehq.io」のメールアドレスを持つ誰かが先にワークスペースへ参加し、その後で新しいドメインを許可済みとして追加する必要がある",
+      "特に何も必要ない。メンバーのメールがそのドメインを使った時点で自動的に許可済みになる",
+      "組織レベルのドメイン管理でそのドメインを事前にclaimしない限り、一切利用できない"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: workspace-settingsによれば、新しいドメインを許可済みにするには、まずそのドメインのメールアドレスを持つ誰かがワークスペースに参加している必要があります。その後、管理者がそのドメインを許可済みドメインとして追加できます。\n誤答A(不正解)が誤りの理由: プラン違い。許可済みドメインの追加自体はBusinessプランでも可能であり、Enterpriseへのアップグレードは前提条件ではありません。\n誤答C(不正解)が誤りの理由: 一見正解に見えるが実際には別の設定の話。ドメインの許可は自動発生ではなく、管理者が明示的に設定を追加する操作が必要です。\n誤答D(不正解)が誤りの理由: 類似機能の混同。組織レベルのドメイン管理(claim等)はEnterprise限定の高度な機能であり、通常の許可済みドメイン設定とは別物です。\n出典: workspace-settings",
+    "tags": [
+      "workspace",
+      "allowed-domains",
+      "business-plus",
+      "difficulty-2"
+    ],
+    "ref": "workspace-settings"
+  },
+  {
+    "id": "workspace-005",
+    "domain": "workspace",
+    "difficulty": 2,
+    "question": "A workspace owner on the Business plan asks you, the admin, to disable page publishing (Notion Sites) workspace-wide so no member can publish a public page. What should you tell them?",
+    "questionJa": "Businessプランのワークスペースオーナーが、管理者であるあなたに「メンバーが誰も公開ページを作成できないよう、ワークスペース全体でページ公開(Notion Sites)を無効化してほしい」と依頼しました。どう答えるべきですか?",
+    "choices": [
+      "A workspace-wide toggle to disable publishing sites and forms is only available on the Enterprise plan",
+      "This can be done immediately from general workspace settings on any plan",
+      "This requires first enabling SCIM provisioning to unlock the security toggle",
+      "This is only possible at the individual teamspace level and cannot be applied workspace-wide on any plan"
+    ],
+    "choicesJa": [
+      "サイトやフォームの公開を無効化するワークスペース全体のトグルはEnterpriseプランでのみ利用可能である",
+      "これはどのプランでも一般設定から即座に実行できる",
+      "これにはまずSCIMプロビジョニングを有効化してセキュリティトグルを解放する必要がある",
+      "これはチームスペース単位でのみ可能であり、どのプランでもワークスペース全体には適用できない"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: workspace-settingsは「Disable publishing sites and forms」をEnterprise限定の機能として明記しています。Businessプランではこのワークスペース全体の無効化トグルは提供されません。\n誤答B(不正解)が誤りの理由: プラン違い。この設定はEnterprise限定であり、Businessを含む下位プランでは利用できません。\n誤答C(不正解)が誤りの理由: 類似機能の混同。SCIMはユーザープロビジョニングの仕組みであり、公開設定のトグルとは無関係です。\n誤答D(不正解)が誤りの理由: スコープ違い。Enterpriseでは組織/ワークスペース単位の無効化が可能であり、「チームスペース単位でしか無理」という説明は誤りです。\n出典: workspace-settings",
+    "tags": [
+      "workspace",
+      "security-settings",
+      "enterprise-only",
+      "difficulty-2"
+    ],
+    "ref": "workspace-settings"
+  },
+  {
+    "id": "workspace-006",
+    "domain": "workspace",
+    "difficulty": 2,
+    "question": "Your Enterprise workspace wants members to be able to request access to pages they don't currently have permission to view, and also request to be added to teamspaces. From what plan tier are these member request settings generally available?",
+    "questionJa": "あなたのEnterpriseワークスペースでは、メンバーが現在アクセス権のないページへのアクセスをリクエストしたり、チームスペースへの追加をリクエストしたりできるようにしたいと考えています。このようなメンバーリクエスト系の設定は、どのプラン以上で一般的に利用可能ですか?",
+    "choices": [
+      "Business plan and above only",
+      "Enterprise plan only",
+      "Free plan and above (available on every tier)",
+      "Plus plan and above"
+    ],
+    "choicesJa": [
+      "Businessプラン以上のみ",
+      "Enterpriseプランのみ",
+      "Freeプラン以上(すべてのプランで利用可能)",
+      "Plusプラン以上"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: workspace-settingsでは、メンバーからのページアクセスリクエストや追加リクエストに関する設定はPlus以上のプランから利用可能と説明されています。\n誤答A(不正解)が誤りの理由: プラン違い。Business以上に限定するのは過度に厳しい条件で、実際はPlusから利用できます。\n誤答B(不正解)が誤りの理由: プラン違い。Enterprise限定と考えるのはさらに過度に厳しい誤解です。\n誤答C(不正解)が誤りの理由: プラン違い。Freeプランでは利用できず、最低でもPlusへの加入が必要です。\n出典: workspace-settings",
+    "tags": [
+      "workspace",
+      "general-settings",
+      "plus-tier",
+      "difficulty-2"
+    ],
+    "ref": "workspace-settings"
+  },
+  {
+    "id": "workspace-007",
+    "domain": "workspace",
+    "difficulty": 3,
+    "question": "During an internal audit, a colleague claims: \"Our workspace is on the Free plan, so nobody outside our company domain can ever be added to it.\" As the admin, which correction is accurate?",
+    "questionJa": "社内監査中、同僚が「うちのワークスペースはFreeプランだから、社外ドメインの人が追加されることは絶対にない」と主張しました。管理者として、どの訂正が正確ですか?",
+    "choices": [
+      "They are correct — Free plan workspaces cannot include any external accounts under any circumstance",
+      "Guests from outside the company domain can still be invited on the Free plan, up to a limited guest cap, even though allowed-domain auto-join is restricted",
+      "External accounts can only be added on Free if SCIM provisioning is first configured",
+      "External accounts can only be added on Free after verifying the external party's domain via organization-level controls"
+    ],
+    "choicesJa": [
+      "その主張は正しい。Freeプランのワークスペースは、いかなる状況でも社外のアカウントを一切含められない",
+      "許可済みドメインによる自動参加が制限されていても、Freeプランでも上限付きでゲストとして社外の人を招待できる",
+      "Freeプランで社外アカウントを追加できるのは、まずSCIMプロビジョニングを設定した場合のみである",
+      "Freeプランで社外アカウントを追加できるのは、組織レベルの管理で相手のドメインを確認した後のみである"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: 第2章プランマトリクスの通り、ゲスト数上限はFreeプランでも10人まで用意されており、ページ単位でのゲスト招待は社外ドメインの人物にも可能です。「許可済みドメイン」の自動参加とゲスト招待は別の仕組みであり、Freeでもゲスト招待は機能します。\n誤答A(不正解)が誤りの理由: プラン違い。Freeプランでもゲスト招待という形で社外アカウントを含められるため、「一切含められない」は誤りです。\n誤答C(不正解)が誤りの理由: 類似機能の混同。SCIMはEnterprise限定のプロビジョニング機能であり、Freeプランのゲスト招待とは無関係です。\n誤答D(不正解)が誤りの理由: 類似機能の混同。組織レベルの管理はEnterprise限定機能であり、Freeプランのゲスト招待の前提条件ではありません。\n出典: workspace-settings, pricing(\"External Guest Limit\")",
+    "tags": [
+      "workspace",
+      "allowed-domains",
+      "free-tier",
+      "difficulty-3"
+    ],
+    "ref": "workspace-settings"
+  },
+  {
+    "id": "workspace-008",
+    "domain": "workspace",
+    "difficulty": 3,
+    "question": "Your Enterprise organization wants a single toggle that immediately disables page duplication to other workspaces, export, and site/form publishing for every member across the entire organization, all at once, without visiting each workspace individually. Which capability enables this?",
+    "questionJa": "あなたのEnterprise組織では、各ワークスペースを個別に回ることなく、組織全体の全メンバーに対して「他ワークスペースへのページ複製」「エクスポート」「サイト/フォーム公開」を一度にまとめて即座に無効化したいと考えています。これを可能にする機能はどれですか?",
+    "choices": [
+      "The bulk apply function in the Security tab of organization-level controls",
+      "Enabling SAML SSO enforcement across all workspaces",
+      "Configuring SCIM group sync from the identity provider",
+      "Setting each teamspace individually to Closed visibility"
+    ],
+    "choicesJa": [
+      "組織レベルの管理のSecurityタブにあるBulk apply(一括適用)機能",
+      "全ワークスペースでSAML SSOのenforcementを有効化すること",
+      "IDプロバイダーからのSCIMグループ同期を設定すること",
+      "各チームスペースを個別にClosedの可視性に設定すること"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: organization-level-controlsのSecurityタブには、公開・複製・エクスポートなどの設定を組織内の全ワークスペース/チームスペースへ一括適用できるBulk apply機能があり、まさにこの用途のために用意されています。\n誤答B(不正解)が誤りの理由: 類似機能の混同。SAML SSO enforcementは認証(ログイン方法)を強制する設定であり、公開・複製・エクスポートの無効化とは別軸の機能です。\n誤答C(不正解)が誤りの理由: 類似機能の混同。SCIMはユーザーのプロビジョニング(作成・更新・削除)を扱う仕組みであり、公開/エクスポート設定の一括制御とは無関係です。\n誤答D(不正解)が誤りの理由: スコープ違い。チームスペースを個別にClosedへ変更する作業は「個別に回らずに一括適用したい」という要件を満たしません。\n出典: organization-level-controls",
+    "tags": [
+      "workspace",
+      "organization-hierarchy",
+      "enterprise-only",
+      "difficulty-3"
+    ],
+    "ref": "organization-level-controls"
+  },
+  {
+    "id": "workspace-009",
+    "domain": "workspace",
+    "difficulty": 1,
+    "question": "Your company recently merged three previously separate Notion workspaces into a single organization. What is the top level of this new hierarchy called?",
+    "questionJa": "あなたの会社は、これまで別々だった3つのNotionワークスペースを1つの組織にまとめました。この新しい階層構造の最上位は何と呼ばれますか?",
+    "choices": [
+      "Teamspace",
+      "Membership Admin group",
+      "Organization",
+      "Default workspace"
+    ],
+    "choicesJa": [
+      "チームスペース",
+      "メンバーシップ管理者グループ",
+      "組織(Organization)",
+      "デフォルトワークスペース"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: organization-level-controlsおよびenterprise-adminsによれば、複数のワークスペースを束ねる最上位の単位は「組織(Organization)」であり、その下にワークスペース、さらにその下にチームスペース、ページという階層になります。\n誤答A(不正解)が誤りの理由: スコープ違い。チームスペースはワークスペース内の下位区分であり、複数ワークスペースを束ねる最上位単位ではありません。\n誤答B(不正解)が誤りの理由: ロール違い。メンバーシップ管理者は権限を持つ人物のロールであり、組織構造上の階層単位ではありません。\n誤答D(不正解)が誤りの理由: 類似機能の混同。デフォルトワークスペースという概念自体が存在せず、デフォルトチームスペースと混同したものです。\n出典: organization-level-controls, enterprise-admins",
+    "tags": [
+      "workspace",
+      "organization-hierarchy",
+      "enterprise-only",
+      "difficulty-1"
+    ],
+    "ref": "organization-level-controls"
+  },
+  {
+    "id": "workspace-010",
+    "domain": "workspace",
+    "difficulty": 2,
+    "question": "At the organization level, an Enterprise admin disables public site publishing for the entire organization via the Security tab. A specific teamspace owner then re-enables publishing just for their own teamspace. What is the actual effect, per Notion's settings precedence model?",
+    "questionJa": "組織レベルで、Enterprise管理者がSecurityタブから組織全体の公開サイト機能を無効化しました。その後、あるチームスペースのオーナーが自分のチームスペースだけ公開機能を再度有効にしました。Notionの設定優先順位モデルによれば、実際の効果はどうなりますか?",
+    "choices": [
+      "The organization-level setting always wins, so publishing remains disabled everywhere including that teamspace",
+      "The teamspace-level setting overrides the organization-level setting, so publishing is enabled within that teamspace",
+      "The two settings conflict and Notion falls back to the workspace-level default automatically",
+      "Teamspace owners cannot override organization settings under any circumstance, so the change silently fails without notice"
+    ],
+    "choicesJa": [
+      "組織レベルの設定が常に優先されるため、そのチームスペースを含め、どこでも公開は無効のままである",
+      "チームスペース単位の設定が組織レベルの設定を上書きし、そのチームスペース内では公開が有効になる",
+      "2つの設定が矛盾し、Notionは自動的にワークスペースレベルのデフォルトにフォールバックする",
+      "チームスペースオーナーはいかなる状況でも組織設定を上書きできないため、変更は通知なく失敗する"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: organization-level-controlsは「最も粒度の細かい設定が上位設定より優先される」と明記しており、組織 > ワークスペース > チームスペース > ページの階層において、より具体的な(下位の)設定が上位を上書きします。したがってチームスペース単位の再有効化が優先されます。\n誤答A(不正解)が誤りの理由: スコープ違い。「上位レベルが常に優先される」という直感的だが誤った理解であり、実際の優先順位はその逆です(§5トラップポイント10)。\n誤答C(不正解)が誤りの理由: 類似機能の混同。存在しない自動フォールバック動作を提示しています。実際には粒度の細かい設定がそのまま適用されます。\n誤答D(不正解)が誤りの理由: ロール違い。チームスペースオーナーは自分のチームスペース単位で設定を上書きできるため、「いかなる状況でも上書きできない」は誤りです。\n出典: organization-level-controls",
+    "tags": [
+      "workspace",
+      "organization-hierarchy",
+      "enterprise-only",
+      "difficulty-2"
+    ],
+    "ref": "organization-level-controls"
+  },
+  {
+    "id": "workspace-011",
+    "domain": "workspace",
+    "difficulty": 3,
+    "question": "An Enterprise organization owner wants to see a single deduplicated list of all members and guests across every workspace in the organization, and wants the ability to suspend a compromised user's account across all of them at once. Which organization-level controls tab provides this?",
+    "questionJa": "Enterprise組織のオーナーが、組織内の全ワークスペースをまたいだメンバー・ゲストの重複排除済み一覧を確認し、侵害されたユーザーのアカウントを全ワークスペースで一括停止できるようにしたいと考えています。組織レベルの管理のどのタブがこれを提供しますか?",
+    "choices": [
+      "The Analytics tab",
+      "The Data & Compliance tab",
+      "The General tab",
+      "The People tab"
+    ],
+    "choicesJa": [
+      "Analyticsタブ",
+      "Data & Complianceタブ",
+      "Generalタブ",
+      "Peopleタブ"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: organization-level-controlsによると、Peopleタブは組織全体のメンバー・ゲストを重複排除した形で一覧表示し、アカウントの停止(suspend)/再有効化やセッション管理を行える場所です。\n誤答A(不正解)が誤りの理由: 類似機能の混同。Analyticsタブはアクティブメンバー数やコンテンツ傾向などの分析データを見る場所であり、個別アカウントの停止操作はできません。\n誤答B(不正解)が誤りの理由: 類似機能の混同。Data & Complianceタブは組織横断の検索や監査ログへのアクセスを扱う場所であり、アカウント管理機能ではありません。\n誤答C(不正解)が誤りの理由: 類似機能の混同。Generalタブは組織名やSAML SSO/SCIMの基本設定を扱う場所であり、個々のユーザーアカウントの一覧・停止機能は提供しません。\n出典: organization-level-controls",
+    "tags": [
+      "workspace",
+      "organization-hierarchy",
+      "enterprise-only",
+      "difficulty-3"
+    ],
+    "ref": "organization-level-controls"
+  },
+  {
+    "id": "workspace-012",
+    "domain": "workspace",
+    "difficulty": 2,
+    "question": "You need to check which workspace-wide security setting values are currently \"workspace managed\" (i.e., left to individual workspace admins) versus centrally \"enabled\" or \"disabled for everyone\" across your Enterprise organization. Where do you check this?",
+    "questionJa": "Enterprise組織全体で、どのワークスペース単位のセキュリティ設定値が「workspace managed(各ワークスペース管理者に委ねられている)」で、どれが中央で「enabled」または「disabled for everyone」になっているかを確認する必要があります。どこで確認しますか?",
+    "choices": [
+      "The Security tab of organization-level controls",
+      "The Data & Compliance tab of organization-level controls",
+      "The audit log event filter",
+      "Individual teamspace member lists"
+    ],
+    "choicesJa": [
+      "組織レベルの管理のSecurityタブ",
+      "組織レベルの管理のData & Complianceタブ",
+      "監査ログのイベントフィルター",
+      "個々のチームスペースのメンバー一覧"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: organization-level-controlsは、Securityタブで公開・エクスポート・複製・統合などの設定を「workspace managed」「enabled」「disabled for everyone」の状態として一覧・制御できると説明しています。\n誤答B(不正解)が誤りの理由: 類似機能の混同。Data & Complianceタブは組織横断検索や監査ログへのアクセスを扱う場所であり、公開/エクスポート設定の状態確認には使いません。\n誤答C(不正解)が誤りの理由: 類似機能の混同。監査ログはイベントの記録・エクスポートを扱うものであり、現在の設定状態の一覧表示ではありません。\n誤答D(不正解)が誤りの理由: スコープ違い。チームスペースのメンバー一覧は人員情報であり、組織レベルのセキュリティ設定状態とは無関係です。\n出典: organization-level-controls",
+    "tags": [
+      "workspace",
+      "organization-hierarchy",
+      "enterprise-only",
+      "difficulty-2"
+    ],
+    "ref": "organization-level-controls"
+  },
+  {
+    "id": "workspace-013",
+    "domain": "workspace",
+    "difficulty": 1,
+    "question": "You are exporting a page from your workspace on the Free plan. Which export formats are available to you?",
+    "questionJa": "Freeプランのワークスペースでページをエクスポートしようとしています。どのエクスポート形式が利用可能ですか?",
+    "choices": [
+      "HTML, Markdown, CSV, and PDF",
+      "PDF only",
+      "HTML, Markdown, and CSV",
+      "No export is available on the Free plan"
+    ],
+    "choicesJa": [
+      "HTML、Markdown、CSV、PDF",
+      "PDFのみ",
+      "HTML、Markdown、CSV",
+      "Freeプランではエクスポート機能自体が利用できない"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: 第2章プランマトリクスの通り、HTML/Markdown/CSV形式のエクスポートは全プラン(Freeを含む)で提供されています。PDFエクスポートはPlus以上が必要です。\n誤答A(不正解)が誤りの理由: プラン違い。PDFエクスポートはPlus以上の機能であり、Freeプランには含まれません。\n誤答B(不正解)が誤りの理由: プラン違い。PDFのみが使えてHTML/Markdown/CSVが使えないという説明は事実と逆です。むしろFreeではPDFが使えず、他の3形式が使えます。\n誤答D(不正解)が誤りの理由: プラン違い。エクスポート機能自体はFreeプランでも提供されています。\n出典: workspace-settings, pricing",
+    "tags": [
+      "workspace",
+      "export",
+      "free-tier",
+      "difficulty-1"
+    ],
+    "ref": "workspace-settings"
+  },
+  {
+    "id": "workspace-014",
+    "domain": "workspace",
+    "difficulty": 1,
+    "question": "Your workspace is on the Plus plan. Can members export the workspace to PDF?",
+    "questionJa": "あなたのワークスペースはPlusプランです。メンバーはワークスペースをPDF形式でエクスポートできますか?",
+    "choices": [
+      "No, PDF export requires at least the Business plan",
+      "Yes, PDF export is available starting from the Plus plan",
+      "No, PDF export is Enterprise-only",
+      "Yes, but only for workspace owners, never regular members, regardless of plan"
+    ],
+    "choicesJa": [
+      "いいえ、PDFエクスポートには少なくともBusinessプランが必要である",
+      "はい、PDFエクスポートはPlusプランから利用可能である",
+      "いいえ、PDFエクスポートはEnterprise限定である",
+      "はい、ただしプランに関わらずワークスペースオーナーのみが可能で、通常メンバーは不可である"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: workspace-settingsおよびpricingの記載通り、PDFエクスポート(ワークスペース全体を1つのPDFとして書き出す機能)はBusiness以上のプランで利用可能です。Plusプランには含まれません。\n誤答B(不正解)が誤りの理由: プラン違い。PDFエクスポートの下限プランをPlusと考えるのは誤りで、pricingの比較表・workspace-settingsのいずれでもPDFエクスポートは\"Business or Enterprise Plan\"と明記されています。\n誤答C(不正解)が誤りの理由: プラン違い。Enterprise限定と考えるのも誤りで、実際にはBusinessプランから利用できます。\n誤答D(不正解)が誤りの理由: ロール違い。PDFエクスポートの可否はプランによるものであり、オーナーか通常メンバーかというロールの違いによる制限ではありません(アクセス権のあるページに限られる点は別途あります)。\n出典: workspace-settings(\"If you're on a Business or Enterprise Plan, you can also export your entire workspace to PDF\"), pricing(\"Export entire workspace as PDF\")",
+    "tags": [
+      "workspace",
+      "export",
+      "business-plus",
+      "difficulty-1"
+    ],
+    "ref": "workspace-settings"
+  },
+  {
+    "id": "workspace-015",
+    "domain": "workspace",
+    "difficulty": 2,
+    "question": "A Business-plan workspace owner wants to export the entire workspace as a single PDF backup, plus a CSV of all members with their roles and permission groups, for a compliance audit. Is this possible on their current plan?",
+    "questionJa": "Businessプランのワークスペースオーナーが、コンプライアンス監査のために、ワークスペース全体を1つのPDFとしてバックアップし、さらに全メンバーのロールと権限グループを含むCSVをエクスポートしたいと考えています。現在のプランで可能ですか?",
+    "choices": [
+      "No, whole-workspace PDF export requires Enterprise, though member CSV export works on Business",
+      "No, both features require Enterprise specifically",
+      "Yes, but only if SCIM provisioning has been configured first",
+      "Yes, whole-workspace PDF export and member CSV export are both available on Business and above"
+    ],
+    "choicesJa": [
+      "いいえ、ワークスペース全体のPDFエクスポートにはEnterpriseが必要だが、メンバーCSVエクスポートはBusinessで可能である",
+      "いいえ、両方ともEnterprise限定の機能である",
+      "はい、ただし事前にSCIMプロビジョニングを設定している場合に限る",
+      "はい、ワークスペース全体のPDFエクスポートとメンバーCSVエクスポートは両方ともBusiness以上で利用可能である"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: workspace-settingsの\"Business & Enterprise Plans\"の記載通り、ワークスペース全体のPDFエクスポートおよびメンバーCSVエクスポート(メール・氏名・ロール・権限グループ・ユーザーID含む)はBusinessプランから利用可能です。\n誤答A(不正解)が誤りの理由: プラン違い。ワークスペース全体PDFエクスポートもBusinessから利用でき、Enterprise限定ではありません。\n誤答B(不正解)が誤りの理由: プラン違い。両方ともBusinessから利用可能であり、Enterprise限定という説明は誤りです。\n誤答C(不正解)が誤りの理由: 類似機能の混同。SCIMはEnterprise限定のユーザープロビジョニング機能であり、エクスポート機能の前提条件ではありません。\n出典: workspace-settings(\"Business & Enterprise Plans\")",
+    "tags": [
+      "workspace",
+      "export",
+      "business-plus",
+      "difficulty-2"
+    ],
+    "ref": "workspace-settings"
+  },
+  {
+    "id": "workspace-016",
+    "domain": "workspace",
+    "difficulty": 2,
+    "question": "You are an Enterprise workspace admin. A regular member exports a page they have full access to, and the page contains a link to a subpage owned by another user that the exporting member cannot view. What happens to that subpage in the export?",
+    "questionJa": "あなたはEnterpriseワークスペースの管理者です。あるメンバーが、自分がフルアクセス権を持つページをエクスポートしましたが、そのページには別ユーザーが所有し、エクスポートした本人には閲覧権限のないサブページへのリンクが含まれていました。エクスポートにおいてそのサブページはどうなりますか?",
+    "choices": [
+      "It is included in the export regardless of the exporter's access, because export inherits workspace owner privileges",
+      "It is included only if the exporter is also a workspace owner",
+      "It is excluded from the export, because pages the exporter doesn't have access to are not included",
+      "It is included but redacted to a placeholder page in the exported files"
+    ],
+    "choicesJa": [
+      "エクスポートはワークスペースオーナーの権限を継承するため、エクスポート実行者のアクセス権に関わらず含まれる",
+      "エクスポート実行者がワークスペースオーナーでもある場合のみ含まれる",
+      "エクスポート実行者がアクセス権を持たないページは含まれないため、除外される",
+      "含まれるが、エクスポートファイル内ではプレースホルダーページに置き換えられる"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: workspace-settingsは「エクスポートを実行する人がアクセス権を持たないページ(他ユーザーの非公開ページ等)は、エクスポートに含まれない」と明記しています。エクスポートは実行者自身の権限の範囲でのみ行われます。\n誤答A(不正解)が誤りの理由: ロール違い。エクスポートはワークスペースオーナー権限を自動的に継承する仕組みではなく、あくまで実行者自身のアクセス権に基づきます。\n誤答B(不正解)が誤りの理由: ロール違い。ワークスペースオーナーであっても、そのページへの個別アクセス権がなければ含まれない場合があり、オーナーかどうかだけで決まるわけではありません。\n誤答D(不正解)が誤りの理由: 類似機能の混同。プレースホルダーへの置換という仕様は存在せず、単純に除外されるだけです。\n出典: workspace-settings",
+    "tags": [
+      "workspace",
+      "export",
+      "enterprise-only",
+      "difficulty-2"
+    ],
+    "ref": "workspace-settings"
+  },
+  {
+    "id": "workspace-017",
+    "domain": "workspace",
+    "difficulty": 3,
+    "question": "Your Enterprise organization owner wants to prevent any member, in any workspace, from exporting content at all, effective immediately and centrally. Which statement correctly describes how to achieve this?",
+    "questionJa": "あなたのEnterprise組織のオーナーが、どのワークスペースのどのメンバーであっても、一切のコンテンツエクスポートを即座かつ中央から禁止したいと考えています。これを実現する方法として正しい説明はどれですか?",
+    "choices": [
+      "Use the \"Disable export\" security setting, which is explicitly an Enterprise Plans Only capability",
+      "This is impossible; export can only ever be restricted on a per-teamspace basis",
+      "Downgrade all workspaces to Free, since Free plans cannot export at all",
+      "Ask each member individually to refrain from using the export menu, since no admin-side control exists"
+    ],
+    "choicesJa": [
+      "「エクスポートを無効化」するセキュリティ設定を使う。これは明確にEnterprise限定の機能である",
+      "これは不可能であり、エクスポートはチームスペース単位でしか制限できない",
+      "全ワークスペースをFreeプランにダウングレードする。Freeプランは一切エクスポートできないため",
+      "管理者側の制御手段は存在しないため、各メンバーに個別にエクスポートメニューを使わないよう依頼する"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: workspace-settingsは「Enterprise Plans Only: Disable member export capabilities」と明記しており、エクスポート全般を禁止する管理者設定はEnterprise限定で提供されています(§5トラップポイント12)。\n誤答B(不正解)が誤りの理由: スコープ違い。組織/ワークスペース単位での無効化がEnterpriseで可能であり、チームスペース単位でしか制御できないというのは誤りです。\n誤答C(不正解)が誤りの理由: プラン違い。Freeプランでも実際にはHTML/Markdown/CSVエクスポートは可能であり、「一切エクスポートできない」という前提が誤りです。\n誤答D(不正解)が誤りの理由: 一見正解に見えるが実際には別の設定の話。管理者側の一元的な無効化設定が実在するため、個別依頼に頼る必要はありません。\n出典: workspace-settings(\"Enterprise Plans Only: Disable member export capabilities\")",
+    "tags": [
+      "workspace",
+      "export",
+      "security-settings",
+      "enterprise-only",
+      "difficulty-3"
+    ],
+    "ref": "workspace-settings"
+  },
+  {
+    "id": "workspace-018",
+    "domain": "workspace",
+    "difficulty": 2,
+    "question": "A Plus-plan customer asks whether they can export their entire workspace as one consolidated PDF file for legal backup purposes. What is the correct answer?",
+    "questionJa": "Plusプランの顧客が、法務バックアップのために、ワークスペース全体を1つのPDFファイルとしてエクスポートできるか尋ねてきました。正しい答えは何ですか?",
+    "choices": [
+      "No, whole-workspace PDF export requires Business or above; Plus does not include PDF export",
+      "Yes, whole-workspace PDF export is available starting at Plus",
+      "No, whole-workspace PDF export is Enterprise-only, even above Business",
+      "Yes, but only if the workspace has fewer than 100 pages total"
+    ],
+    "choicesJa": [
+      "いいえ、ワークスペース全体のPDFエクスポートにはBusiness以上が必要であり、PlusにはPDFエクスポート機能自体が含まれない",
+      "はい、ワークスペース全体のPDFエクスポートはPlusから利用可能である",
+      "いいえ、ワークスペース全体のPDFエクスポートはBusinessでも不可で、Enterprise限定である",
+      "はい、ただしワークスペースの総ページ数が100未満の場合に限る"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: workspace-settingsは「If you're on a Business or Enterprise Plan, you can also export your entire workspace to PDF」と明記しており、ワークスペース全体をまとめた1つのPDFとしてのエクスポートはBusiness以上の機能です。Plusプランにはこの機能自体が含まれません。\n誤答B(不正解)が誤りの理由: プラン違い。ワークスペース全体PDFエクスポートはBusiness以上が必要であり、Plusには含まれません。\n誤答C(不正解)が誤りの理由: プラン違い。Businessプランでも実際に利用可能であり、Enterprise限定という説明は過度に厳しい誤解です。\n誤答D(不正解)が誤りの理由: 類似機能の混同。ページ数による制限という仕様は存在せず、プラン階層による機能差が本質です。\n出典: workspace-settings(\"If you're on a Business or Enterprise Plan, you can also export your entire workspace to PDF\")",
+    "tags": [
+      "workspace",
+      "export",
+      "business-plus",
+      "difficulty-2"
+    ],
+    "ref": "workspace-settings"
+  },
+  {
+    "id": "workspace-019",
+    "domain": "workspace",
+    "difficulty": 2,
+    "question": "Which of the following export formats has been available on every Notion plan tier, including Free, without ever requiring a paid upgrade?",
+    "questionJa": "次のエクスポート形式のうち、Freeを含むすべてのプラン階層で、有償アップグレードを一切必要とせず利用可能だったものはどれですか?",
+    "choices": [
+      "PDF",
+      "Whole-workspace PDF bundle",
+      "HTML, Markdown, and CSV",
+      "Member roster CSV with permission groups"
+    ],
+    "choicesJa": [
+      "PDF",
+      "ワークスペース全体のPDFバンドル",
+      "HTML、Markdown、CSV",
+      "権限グループを含むメンバー名簿CSV"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: 第2章プランマトリクスの通り、HTML/Markdown/CSV形式でのエクスポートは全プラン(Freeを含む)で提供されている唯一のグループです。\n誤答A(不正解)が誤りの理由: プラン違い。PDFエクスポートはPlus以上が必要であり、Freeでは利用できません。\n誤答B(不正解)が誤りの理由: プラン違い。ワークスペース全体のPDFバンドルはBusiness以上の機能です。\n誤答D(不正解)が誤りの理由: プラン違い。権限グループを含むメンバーCSVエクスポートはBusiness以上の機能であり、Freeでは提供されません。\n出典: workspace-settings, pricing",
+    "tags": [
+      "workspace",
+      "export",
+      "free-tier",
+      "difficulty-2"
+    ],
+    "ref": "workspace-settings"
+  },
+  {
+    "id": "workspace-020",
+    "domain": "workspace",
+    "difficulty": 3,
+    "question": "A Business-plan admin says: \"Since we're on Business, we already have every export-related capability except the ones explicitly reserved for Enterprise, like disabling export entirely.\" Evaluate this statement.",
+    "questionJa": "Businessプランの管理者が「うちはBusinessだから、明示的にEnterprise限定とされているもの(エクスポートの完全無効化など)を除けば、エクスポート関連の機能はすべて揃っている」と発言しました。この発言を評価してください。",
+    "choices": [
+      "Correct — Business includes whole-workspace PDF export and member CSV export, with only the Enterprise-only \"disable export\" toggle out of reach",
+      "Incorrect — Business still lacks basic HTML/Markdown/CSV export, which is Enterprise-only",
+      "Incorrect — Business cannot export to PDF at all, whole-workspace or per-page",
+      "Incorrect — member CSV export is also Enterprise-only, not available on Business"
+    ],
+    "choicesJa": [
+      "正しい。Businessではワークスペース全体のPDFエクスポートとメンバーCSVエクスポートが利用でき、Enterprise限定の「エクスポート無効化」トグルだけが手が届かない",
+      "誤り。Businessでは基本的なHTML/Markdown/CSVエクスポートすらまだ利用できず、Enterprise限定である",
+      "誤り。Businessではワークスペース全体・ページ単位を問わずPDFへのエクスポートが一切できない",
+      "誤り。メンバーCSVエクスポートもEnterprise限定であり、Businessでは利用できない"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: 第2章の通り、HTML/Markdown/CSVは全プラン、PDFはPlus以上、ワークスペース全体PDF・メンバーCSVはBusiness以上で利用可能です。Business管理者にとって唯一届かないのは「エクスポート無効化」というEnterprise限定のセキュリティ設定であり、この発言は正確です。\n誤答B(不正解)が誤りの理由: プラン違い。HTML/Markdown/CSVは最も基本的な全プラン共通機能であり、Enterprise限定ではありません。\n誤答C(不正解)が誤りの理由: プラン違い。BusinessではPDFエクスポート(ページ単位・全体とも)が可能です。\n誤答D(不正解)が誤りの理由: プラン違い。メンバーCSVエクスポートはBusiness以上の機能として明記されており、Enterprise限定ではありません。\n出典: workspace-settings, pricing",
+    "tags": [
+      "workspace",
+      "export",
+      "business-plus",
+      "enterprise-only",
+      "difficulty-3"
+    ],
+    "ref": "workspace-settings"
+  },
+  {
+    "id": "workspace-021",
+    "domain": "workspace",
+    "difficulty": 1,
+    "question": "You just became the sole workspace owner after a company reorganization. A best-practices guide recommends you avoid being the only owner. Why?",
+    "questionJa": "組織再編後、あなたが唯一のワークスペースオーナーになりました。ベストプラクティスガイドは、あなた一人だけがオーナーである状態を避けるよう推奨しています。それはなぜですか?",
+    "choices": [
+      "Best practice instead recommends limiting the number of workspace owners to a small administrative team, not relying on a single point of failure",
+      "Owners cost extra in seat billing, so having only one saves money but is discouraged for other reasons",
+      "A single owner workspace cannot enable SAML SSO",
+      "A single owner workspace is automatically downgraded to the Free plan"
+    ],
+    "choicesJa": [
+      "ベストプラクティスは、単一障害点に頼るのではなく、少人数の管理チームにワークスペースオーナーの数を絞ることを推奨している",
+      "オーナーはシート課金で追加費用がかかるため、1人だけにするとコストは節約できるが別の理由で推奨されない",
+      "オーナーが1人しかいないワークスペースではSAML SSOを有効化できない",
+      "オーナーが1人しかいないワークスペースは自動的にFreeプランへダウングレードされる"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: the-ultimate-quickstart-guide-to-notion-for-enterpriseは、監査ログ・コンテンツ検索・ID/プロビジョニングなど全設定にフルアクセスできるワークスペースオーナーの人数を、少人数の管理チームに絞ることをベストプラクティスとして推奨しています。単一オーナーは推奨自体には反しませんが、ガイドの趣旨は「絞る」ことであり、逆に1人きりだと後任不在などのリスクがあるため複数名を推奨します。\n誤答B(不正解)が誤りの理由: 類似機能の混同。オーナーであること自体に追加のシート課金は発生しません(課金はメンバーかどうかによるもの)。\n誤答C(不正解)が誤りの理由: 類似機能の混同。SAML SSOの有効化はオーナー人数とは無関係な機能です。\n誤答D(不正解)が誤りの理由: 類似機能の混同。オーナー人数によってプランが自動的に変わるという仕組みは存在しません。\n出典: the-ultimate-quickstart-guide-to-notion-for-enterprise",
+    "tags": [
+      "workspace",
+      "governance",
+      "enterprise-only",
+      "difficulty-1"
+    ],
+    "ref": "the-ultimate-quickstart-guide-to-notion-for-enterprise"
+  },
+  {
+    "id": "workspace-022",
+    "domain": "workspace",
+    "difficulty": 1,
+    "question": "You are rolling out SCIM provisioning at your Enterprise organization and plan to sync user groups from your identity provider (IdP). What does the quickstart guide recommend regarding where those groups should be created and managed?",
+    "questionJa": "あなたはEnterprise組織でSCIMプロビジョニングを導入しており、IDプロバイダー(IdP)からユーザーグループを同期する予定です。クイックスタートガイドは、それらのグループをどこで作成・管理すべきだと推奨していますか?",
+    "choices": [
+      "Create and manage the groups directly in Notion, then push them to the IdP",
+      "Create and manage the groups from the IdP, so they sync properly with Notion via SCIM",
+      "It doesn't matter which side creates the groups, since SCIM syncs bidirectionally by default",
+      "Groups should be created manually in both systems separately with no sync at all"
+    ],
+    "choicesJa": [
+      "Notion内で直接グループを作成・管理し、それをIdPへプッシュする",
+      "IdP側でグループを作成・管理することで、SCIM経由でNotionと正しく同期させる",
+      "SCIMはデフォルトで双方向同期するため、どちら側で作成しても問題ない",
+      "両システムで個別に手動作成し、同期は一切行わない"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: the-ultimate-quickstart-guide-to-notion-for-enterpriseは「SCIMを活用する場合は、グループがNotionと正しく同期するようIdP側で作成・管理することを推奨する」と明記しています。\n誤答A(不正解)が誤りの理由: スコープ違い。SCIMはIdP側の情報をNotionへプロビジョニングする一方向的な仕組みが前提であり、Notion側で作成してIdPへ逆流させる設計ではありません。\n誤答C(不正解)が誤りの理由: 類似機能の混同。一部のSCIM対応アプリケーションはグループインポートに対応していない場合があり、「双方向同期がデフォルトで保証される」という前提が誤りです。\n誤答D(不正解)が誤りの理由: 一見正解に見えるが実際には別の設定の話。SCIM導入の目的自体が同期の自動化であり、「同期を一切行わない」は導入の意義と矛盾します。\n出典: the-ultimate-quickstart-guide-to-notion-for-enterprise",
+    "tags": [
+      "workspace",
+      "governance",
+      "scim",
+      "enterprise-only",
+      "difficulty-1"
+    ],
+    "ref": "the-ultimate-quickstart-guide-to-notion-for-enterprise"
+  },
+  {
+    "id": "workspace-023",
+    "domain": "workspace",
+    "difficulty": 2,
+    "question": "Your organization is rolling out Enterprise features. What is the recommended order of operations for setting up domain verification, SAML SSO, and SCIM provisioning?",
+    "questionJa": "あなたの組織はEnterprise機能を導入しようとしています。ドメイン確認、SAML SSO、SCIMプロビジョニングを設定する際の推奨される順序は何ですか?",
+    "choices": [
+      "SCIM provisioning first, then SAML SSO, then domain verification",
+      "Verify your domain first, then enable SAML SSO, then configure SCIM before assigning members",
+      "All three should be enabled simultaneously to avoid any downtime",
+      "SAML SSO first, then SCIM, then domain verification last since it is optional"
+    ],
+    "choicesJa": [
+      "まずSCIMプロビジョニング、次にSAML SSO、最後にドメイン確認の順",
+      "まずドメインを確認し、次にSAML SSOを有効化し、メンバーを割り当てる前にSCIMを設定する",
+      "ダウンタイムを避けるため、3つすべてを同時に有効化すべきである",
+      "まずSAML SSO、次にSCIM、ドメイン確認は任意なので最後でよい"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: the-ultimate-quickstart-guide-to-notion-for-enterpriseが示す推奨順序は、(1)ドメイン確認、(2)SAML SSOの有効化とIdP設定、(3)メンバーをアプリケーションに割り当てる前にSCIMプロビジョニングを設定・有効化する、というものです。プロビジョニングされたユーザー識別子が正しく取得されるようにするためです。\n誤答A(不正解)が誤りの理由: スコープ違い。SCIMを先に設定するとドメイン確認前の状態でプロビジョニングを試みることになり、推奨順序と逆です。\n誤答C(不正解)が誤りの理由: 一見正解に見えるが実際には別の設定の話。同時有効化はガイドが推奨する段階的な順序とは異なります。\n誤答D(不正解)が誤りの理由: プラン違い/スコープ違い。ドメイン確認はSAML SSO設定の前提条件であり、「任意で最後でよい」という説明は誤りです。\n出典: the-ultimate-quickstart-guide-to-notion-for-enterprise",
+    "tags": [
+      "workspace",
+      "governance",
+      "sso",
+      "scim",
+      "enterprise-only",
+      "difficulty-2"
+    ],
+    "ref": "the-ultimate-quickstart-guide-to-notion-for-enterprise"
+  },
+  {
+    "id": "workspace-024",
+    "domain": "workspace",
+    "difficulty": 2,
+    "question": "Your organization uses both Just-in-Time (JIT) provisioning and is now also configuring SCIM. The quickstart guide warns this combination can cause a specific problem. What is it?",
+    "questionJa": "あなたの組織はJust-in-Time(JIT)プロビジョニングを使用しており、今回SCIMも追加設定しようとしています。クイックスタートガイドは、この組み合わせが特定の問題を引き起こす可能性があると警告しています。それは何ですか?",
+    "choices": [
+      "It doubles the billed seat count for every user provisioned",
+      "It can cause membership mismatches between the two provisioning mechanisms",
+      "It permanently disables SAML SSO for the workspace",
+      "It automatically converts all members into guests"
+    ],
+    "choicesJa": [
+      "プロビジョニングされるユーザーごとに課金シート数が二重にカウントされる",
+      "2つのプロビジョニングの仕組みの間でメンバーシップの不整合が生じる可能性がある",
+      "ワークスペースのSAML SSOが恒久的に無効化される",
+      "全メンバーが自動的にゲストへ変換される"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: the-ultimate-quickstart-guide-to-notion-for-enterpriseは、JITプロビジョニングとSCIMを併用すると、両方の仕組みがそれぞれ独立してユーザーを作成・管理しようとするため、メンバーシップの不整合が生じる可能性があると警告し、併用を避けるよう推奨しています。\n誤答A(不正解)が誤りの理由: 類似機能の混同。二重課金という具体的な問題はガイドに記載がなく、実際の懸念はメンバーシップの整合性です。\n誤答C(不正解)が誤りの理由: 類似機能の混同。SAML SSO自体が無効化されるわけではなく、SSOとSCIMは異なる責任範囲(認証 vs プロビジョニング)を持つ別機能です。\n誤答D(不正解)が誤りの理由: ロール違い。JIT/SCIMの併用問題はメンバーのロール変換(ゲスト化)を引き起こすものではありません。\n出典: the-ultimate-quickstart-guide-to-notion-for-enterprise",
+    "tags": [
+      "workspace",
+      "governance",
+      "scim",
+      "enterprise-only",
+      "difficulty-2"
+    ],
+    "ref": "the-ultimate-quickstart-guide-to-notion-for-enterprise"
+  },
+  {
+    "id": "workspace-025",
+    "domain": "workspace",
+    "difficulty": 2,
+    "question": "A member recently left your Enterprise organization. The quickstart guide recommends admins actively monitor a specific view for departed members. What is the risk if this is ignored?",
+    "questionJa": "あるメンバーが最近あなたのEnterprise組織を離れました。クイックスタートガイドは、管理者が離職したメンバーに関する特定のビューを積極的に監視することを推奨しています。これを怠った場合のリスクは何ですか?",
+    "choices": [
+      "The departed member's seat continues to be billed indefinitely",
+      "The workspace is automatically locked until the member is formally offboarded",
+      "Private pages owned only by that member risk being lost if not transferred to someone else",
+      "SCIM provisioning stops working for all other members"
+    ],
+    "choicesJa": [
+      "離職したメンバーのシートが無期限に課金され続ける",
+      "そのメンバーが正式にオフボードされるまで、ワークスペース全体がロックされる",
+      "そのメンバーだけが所有する非公開ページが、他者へ移譲されない限り失われるリスクがある",
+      "他の全メンバーに対してSCIMプロビジョニングが機能しなくなる"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: the-ultimate-quickstart-guide-to-notion-for-enterpriseは、「Recently Left」(最近退職した)メンバーの一覧を監視し、そのメンバーが所有する非公開ページを他者へ移譲してデータ損失を防ぐことを推奨しています。\n誤答A(不正解)が誤りの理由: 類似機能の混同。ガイドが警告しているのはデータ損失リスクであり、課金の継続についての具体的な言及ではありません。\n誤答B(不正解)が誤りの理由: 類似機能の混同。ワークスペース全体のロックという挙動は存在せず、影響を受けるのはその人物が単独所有していたページのみです。\n誤答D(不正解)が誤りの理由: 類似機能の混同。1人の退職がSCIMプロビジョニング全体を停止させることはありません。\n出典: the-ultimate-quickstart-guide-to-notion-for-enterprise",
+    "tags": [
+      "workspace",
+      "governance",
+      "enterprise-only",
+      "difficulty-2"
+    ],
+    "ref": "the-ultimate-quickstart-guide-to-notion-for-enterprise"
+  },
+  {
+    "id": "workspace-026",
+    "domain": "workspace",
+    "difficulty": 2,
+    "question": "Your organization currently relies on SCIM as the sole method of provisioning members, but an old \"allowed domain\" entry from before the SCIM rollout is still configured. What does the quickstart guide recommend?",
+    "questionJa": "あなたの組織は現在、メンバーのプロビジョニングをSCIMのみに依存していますが、SCIM導入前からの古い「許可済みドメイン」の設定がまだ残っています。クイックスタートガイドは何を推奨していますか?",
+    "choices": [
+      "Leave the allowed domain in place indefinitely, since it has no interaction with SCIM",
+      "Convert the allowed domain into a teamspace-level setting instead",
+      "Remove unneeded allowed email domains when relying solely on IdP-based (SCIM) provisioning",
+      "Disable SCIM instead, since allowed domains are the preferred long-term method"
+    ],
+    "choicesJa": [
+      "SCIMとは無関係なので、許可済みドメインの設定はそのまま無期限に残しておく",
+      "許可済みドメインをチームスペース単位の設定に変換する",
+      "IdPベース(SCIM)のプロビジョニングのみに依存する場合、不要になった許可済みメールドメインは削除する",
+      "許可済みドメインの方が長期的に推奨される方式なので、SCIMの方を無効化する"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: the-ultimate-quickstart-guide-to-notion-for-enterpriseのメンテナンス推奨事項として、IdPのみでのプロビジョニングに移行した場合は、不要になった許可済みメールドメインを削除することが挙げられています。放置すると意図しない自動参加経路が残ってしまうためです。\n誤答A(不正解)が誤りの理由: 一見正解に見えるが実際には別の設定の話。許可済みドメインは独自の自動参加経路として機能し続けるため、SCIMと無関係ではなく、削除されないと意図しないメンバー参加を許してしまう可能性があります。\n誤答B(不正解)が誤りの理由: スコープ違い。許可済みドメインはワークスペース単位の設定であり、チームスペース単位の設定に変換するという仕組みは存在しません。\n誤答D(不正解)が誤りの理由: 類似機能の混同。SCIMの方が細かい制御が可能なプロビジョニング方式であり、許可済みドメインより優先して無効化すべきとする推奨はガイドの趣旨と逆です。\n出典: the-ultimate-quickstart-guide-to-notion-for-enterprise",
+    "tags": [
+      "workspace",
+      "governance",
+      "allowed-domains",
+      "scim",
+      "enterprise-only",
+      "difficulty-2"
+    ],
+    "ref": "the-ultimate-quickstart-guide-to-notion-for-enterprise"
+  },
+  {
+    "id": "workspace-027",
+    "domain": "workspace",
+    "difficulty": 3,
+    "question": "Your Enterprise organization is planning its teamspace structure. The quickstart guide's strategic recommendation is best described as which approach?",
+    "questionJa": "あなたのEnterprise組織はチームスペース構成を計画しています。クイックスタートガイドの戦略的な推奨事項として最も適切な説明はどれですか?",
+    "choices": [
+      "Create a single company-wide teamspace and avoid department-specific teamspaces entirely to reduce admin overhead",
+      "Create one teamspace per individual member to maximize granularity",
+      "Avoid teamspaces altogether and rely solely on page-level sharing for all collaboration",
+      "Establish company-wide teamspaces alongside department- or project-specific teamspaces tailored to each team's needs"
+    ],
+    "choicesJa": [
+      "管理負荷を減らすため、全社共通のチームスペースを1つだけ作成し、部門別のチームスペースは一切作らない",
+      "粒度を最大化するため、メンバー1人につき1つのチームスペースを作成する",
+      "チームスペースは一切使わず、すべての共同作業をページ単位の共有だけに頼る",
+      "全社共通のチームスペースに加えて、各チームのニーズに合わせた部門別・プロジェクト別のチームスペースを設ける"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: the-ultimate-quickstart-guide-to-notion-for-enterpriseは、全社共通のチームスペースと、特定チーム/プロジェクトの要件に合わせてカスタマイズされた部門別チームスペースを組み合わせて構築することを推奨しています。\n誤答A(不正解)が誤りの理由: スコープ違い。部門別チームスペースを完全に排除するのはガイドの推奨(組み合わせ利用)と矛盾します。\n誤答B(不正解)が誤りの理由: スコープ違い。個人単位のチームスペース作成という推奨は存在せず、チームスペースは複数人の共同作業を想定した単位です。\n誤答C(不正解)が誤りの理由: 類似機能の混同。ページ単位の共有のみに頼る方針はガイドの推奨するチームスペース活用と正反対です。\n出典: the-ultimate-quickstart-guide-to-notion-for-enterprise",
+    "tags": [
+      "workspace",
+      "governance",
+      "difficulty-3"
+    ],
+    "ref": "the-ultimate-quickstart-guide-to-notion-for-enterprise"
+  },
+  {
+    "id": "workspace-028",
+    "domain": "workspace",
+    "difficulty": 3,
+    "question": "Your organization has a small administrative team of workspace owners, following best practice. One of them argues: \"We should also make every Membership Admin a workspace owner too, so they can do their job without asking us for anything.\" Why is this advice inconsistent with governance best practices?",
+    "questionJa": "あなたの組織にはベストプラクティスに従った少人数のワークスペースオーナー管理チームがいます。そのうちの1人が「メンバーシップ管理者全員もワークスペースオーナーにすべきだ。そうすれば私たちに頼らずに仕事ができる」と主張しました。このアドバイスがガバナンスのベストプラクティスと矛盾する理由は何ですか?",
+    "choices": [
+      "Membership Admins are legally barred from ever becoming owners, even by promotion",
+      "Membership Admins already have identical permissions to owners, so the promotion would change nothing",
+      "Workspace owner is not a real role in Notion, only Membership Admin exists",
+      "It would defeat the recommended practice of limiting full-access owners (Audit Log, Content Search, Identity & Provisioning) to a small administrative team"
+    ],
+    "choicesJa": [
+      "メンバーシップ管理者は制度上、昇格によってもオーナーになることは一切許されない",
+      "メンバーシップ管理者はすでにオーナーと同一の権限を持っているため、昇格しても何も変わらない",
+      "ワークスペースオーナーはNotionに実在するロールではなく、メンバーシップ管理者のみが実在する",
+      "監査ログ・コンテンツ検索・ID&プロビジョニングなどへのフルアクセスを持つオーナーを少人数の管理チームに絞るという推奨に反することになる"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: the-ultimate-quickstart-guide-to-notion-for-enterpriseは、監査ログ・コンテンツ検索・ID&プロビジョニングなど全設定へのフルアクセス権を持つワークスペースオーナーの人数を、小規模な管理チームに絞ることをベストプラクティスとしています。全メンバーシップ管理者をオーナーに昇格させることは、この「絞り込み」の趣旨に真っ向から反します。\n誤答A(不正解)が誤りの理由: ロール違い。メンバーシップ管理者がオーナーに昇格すること自体は制度上可能であり、禁止されているわけではありません(推奨されないだけです)。\n誤答B(不正解)が誤りの理由: ロール違い。メンバーシップ管理者はメンバーの追加・削除やグループ管理はできますが、オーナーの持つワークスペース設定全般への権限は持たず、両者の権限は同一ではありません。\n誤答C(不正解)が誤りの理由: ロール違い。ワークスペースオーナーは実在する主要ロールであり、この前提自体が誤りです。\n出典: the-ultimate-quickstart-guide-to-notion-for-enterprise, enterprise-admins",
+    "tags": [
+      "workspace",
+      "governance",
+      "membership-admin",
+      "workspace-owner",
+      "enterprise-only",
+      "difficulty-3"
+    ],
+    "ref": "the-ultimate-quickstart-guide-to-notion-for-enterprise"
+  },
+  {
+    "id": "workspace-029",
+    "domain": "workspace",
+    "difficulty": 2,
+    "question": "You are drafting an Enterprise rollout plan. Which sequencing correctly reflects the quickstart guide's guidance on preparing SCIM before assigning members to the identity provider application?",
+    "questionJa": "あなたはEnterprise導入計画を作成しています。IDプロバイダーのアプリケーションにメンバーを割り当てる前にSCIMを準備するという、クイックスタートガイドの指針を正しく反映した順序はどれですか?",
+    "choices": [
+      "Assign members to the IdP application first, then configure and enable SCIM afterward for convenience",
+      "Assign members and configure SCIM at the exact same time in a single step",
+      "Skip SCIM configuration entirely if members are already assigned in the IdP",
+      "Configure and enable SCIM provisioning prior to assigning members to the application, to ensure identifiers are captured correctly"
+    ],
+    "choicesJa": [
+      "まずIdPアプリケーションにメンバーを割り当て、その後で利便性のためにSCIMを設定・有効化する",
+      "メンバーの割り当てとSCIMの設定を単一のステップとして全く同時に行う",
+      "IdPで既にメンバーが割り当て済みの場合は、SCIM設定自体を完全に省略する",
+      "識別子が正しく取得されるよう、メンバーをアプリケーションに割り当てる前にSCIMプロビジョニングを設定・有効化する"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: the-ultimate-quickstart-guide-to-notion-for-enterpriseは「プロビジョニングされたユーザー識別子が正しく取得されるよう、メンバーをアプリケーションに割り当てる前にSCIMプロビジョニングを設定・有効化すべき」と明記しています。\n誤答A(不正解)が誤りの理由: スコープ違い。順序が逆であり、先にメンバーを割り当てると識別子の取得に問題が生じる可能性があります。\n誤答B(不正解)が誤りの理由: 一見正解に見えるが実際には別の設定の話。ガイドは明確な順序(SCIM設定が先)を推奨しており、同時実行は推奨されていません。\n誤答C(不正解)が誤りの理由: 類似機能の混同。SCIM設定を省略することはプロビジョニングの自動化という目的そのものを放棄することになり、ガイドの推奨と矛盾します。\n出典: the-ultimate-quickstart-guide-to-notion-for-enterprise",
+    "tags": [
+      "workspace",
+      "governance",
+      "scim",
+      "enterprise-only",
+      "difficulty-2"
+    ],
+    "ref": "the-ultimate-quickstart-guide-to-notion-for-enterprise"
+  },
+  {
+    "id": "workspace-030",
+    "domain": "workspace",
+    "difficulty": 3,
+    "question": "An Enterprise admin summarizes their governance plan: \"We'll limit owners to a small team, use IdP-managed groups for SCIM, and monitor recently-left members for page transfer — but we don't need to worry about allowed domains once SCIM is on, since SCIM replaces them entirely.\" Which part of this summary is wrong?",
+    "questionJa": "Enterprise管理者が自組織のガバナンス計画を次のようにまとめました。「オーナーは少人数チームに絞り、SCIM用にIdP管理グループを使い、最近退職したメンバーのページ移譲も監視する。ただしSCIMを有効にすれば許可済みドメインはSCIMに完全に置き換えられるので気にしなくてよい」。この要約のどの部分が誤りですか?",
+    "choices": [
+      "The part about limiting owners to a small team",
+      "The part about using IdP-managed groups for SCIM",
+      "The part about monitoring recently-left members",
+      "The part claiming SCIM entirely replaces allowed domains, requiring no further attention"
+    ],
+    "choicesJa": [
+      "オーナーを少人数チームに絞るという部分",
+      "SCIM用にIdP管理グループを使うという部分",
+      "最近退職したメンバーを監視するという部分",
+      "SCIMが許可済みドメインを完全に置き換えるため、気にしなくてよいと主張する部分"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: the-ultimate-quickstart-guide-to-notion-for-enterpriseは、SCIM移行後も不要になった許可済みドメインを能動的に削除することをメンテナンス推奨事項として挙げており、「気にしなくてよい」わけではありません。放置された許可済みドメインは、SCIM管理外の意図しない自動参加経路として残り続けるリスクがあります。\n誤答A(不正解)が誤りの理由: 一見正解に見えるが実際には別の設定の話。オーナーを少人数に絞る方針はガイドの推奨そのものであり、正しい記述です。\n誤答B(不正解)が誤りの理由: 一見正解に見えるが実際には別の設定の話。IdP管理グループの活用もガイドが明記する推奨事項であり、正しい記述です。\n誤答C(不正解)が誤りの理由: 一見正解に見えるが実際には別の設定の話。「Recently Left」メンバーの監視とページ移譲もガイドの推奨事項であり、正しい記述です。\n出典: the-ultimate-quickstart-guide-to-notion-for-enterprise",
+    "tags": [
+      "workspace",
+      "governance",
+      "difficulty-3"
+    ],
+    "ref": "the-ultimate-quickstart-guide-to-notion-for-enterprise"
+  }
+]

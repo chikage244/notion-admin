@@ -815,30 +815,29 @@
     "id": "sharing-030",
     "domain": "sharing",
     "difficulty": 2,
-    "question": "You are the workspace admin. Organization-level controls allow disabling public site publishing at the organization level, but a specific teamspace has explicitly re-enabled publishing for itself. Based on Notion's stated priority rules, what happens in that teamspace?",
-    "questionJa": "あなたはワークスペース管理者です。組織レベルの管理では組織全体でサイト公開を無効化できますが、特定のチームスペースがそのチームスペースについて明示的に公開を再度有効化しています。Notionが明記する優先順位ルールに基づくと、そのチームスペースではどうなりますか？",
+    "question": "You are the workspace admin. You publish a page with 'Anyone on the web can view' enabled, so that visitors do not need a Notion account to open the link. A visitor without a Notion account opens the link and tries to leave a comment on the page. What happens?",
+    "questionJa": "あなたはワークスペース管理者です。ページを『ウェブ上の全員が閲覧可能』の設定で公開したため、訪問者はNotionアカウントがなくてもリンクを開けます。Notionアカウントを持たない訪問者がそのリンクを開き、ページにコメントを残そうとしました。どうなりますか？",
     "choices": [
-      "The organization-level setting always overrides everything, so publishing remains prohibited in that teamspace too",
-      "Because the settings conflict, the teamspace itself is automatically archived by the system",
-      "Publishing is allowed in that teamspace, because the most granular (lower-level) setting takes priority over the higher-level setting",
-      "The organization-level setting and the teamspace setting are independent, and publishing is always decided purely on a per-page basis regardless of either setting"
+      "The visitor cannot comment, because viewing without an account is allowed but commenting or editing still requires the visitor to be logged into Notion",
+      "The visitor can comment freely with no login required, since the page is fully public",
+      "The visitor is automatically added to the workspace as a guest so they can comment",
+      "Commenting works without login, but only if the page owner has enabled the 'Hide in search' toggle"
     ],
     "choicesJa": [
-      "組織レベルの設定が常にすべてを上書きするため、そのチームスペースでも公開は禁止されたままになる",
-      "設定が競合するため、そのチームスペース自体がシステムによって自動的にアーカイブされる",
-      "そのチームスペースでは公開が許可される。最も粒度の細かい(下位の)設定が上位設定より優先されるため",
-      "組織レベルの設定とチームスペースの設定は独立しており、公開は常にどちらの設定にも従わず個別ページ単位でのみ判断される"
+      "コメントはできない。アカウントなしでの閲覧は可能だが、コメントや編集を行うには訪問者がNotionにログインしている必要があるため",
+      "ページは完全に公開されているため、ログインなしで自由にコメントできる",
+      "訪問者はコメントできるよう、自動的にゲストとしてワークスペースに追加される",
+      "ログインなしでコメント可能だが、ページ所有者が『検索で非表示』トグルを有効にしている場合に限られる"
     ],
-    "answer": 2,
-    "explanation": "正解根拠: organization-level-controlsの記述によれば、最も粒度の細かい設定が上位設定より優先される。例として、組織全体でSites公開を禁止していても特定チームスペースで公開を許可すればそのチームスペースでは公開可能になる、と明記されている(organization-level-controls)。\n誤答A(不正解)が誤りの理由: 類似機能の混同 — 「上位レベルの設定が常に下位を上書きする」という直感的だが誤った理解であり、実際は逆で粒度の細かい設定が優先される。\n誤答B(不正解)が誤りの理由: 類似機能の混同 — 設定の競合によってチームスペースが自動アーカイブされるという仕組みは存在しない。\n誤答D(不正解)が誤りの理由: スコープ違い — 組織レベルとチームスペースレベルの設定は独立ではなく明確な優先順位関係の中で連動する。\n出典: organization-level-controls",
+    "answer": 0,
+    "explanation": "正解根拠: sharing-and-permissionsには、公開リンクの訪問者はページを閲覧するだけならNotionアカウントは不要だが、コメントや編集を行いたい場合はNotionにログインしている必要があると明記されている。\n誤答B(不正解)が誤りの理由: 類似機能の混同 — 『閲覧』と『コメント/編集』の権限要件を混同している。閲覧はアカウント不要でも、コメント/編集にはログインが必須。\n誤答C(不正解)が誤りの理由: スコープ違い — 公開リンクを開いただけでゲストとして自動的にワークスペースへ追加される仕組みは存在しない。ゲスト招待は管理者が個別に行う必要がある。\n誤答D(不正解)が誤りの理由: 類似機能の混同 — 『Hide in search』は検索結果からページを隠す設定であり、コメント時のログイン要件とは無関係。\n出典: sharing-and-permissions",
     "tags": [
       "sharing",
       "web-publishing",
       "difficulty-2",
-      "enterprise-only",
-      "needs-verification"
+      "free-tier"
     ],
-    "ref": "organization-level-controls"
+    "ref": "sharing-and-permissions"
   },
   {
     "id": "sharing-031",

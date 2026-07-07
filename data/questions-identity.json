@@ -1,1 +1,807 @@
-[]
+[
+  {
+    "id": "identity-001",
+    "domain": "identity",
+    "difficulty": 1,
+    "question": "You are a workspace owner on the Business Plan and want to enable SAML SSO for your organization. Which plan requirement must be met first?",
+    "questionJa": "あなたはBusinessプランのワークスペースオーナーで、組織向けにSAML SSOを有効化したいと考えています。まず満たすべきプラン要件は何ですか？",
+    "choices": [
+      "The workspace must be on the Business Plan or Enterprise Plan",
+      "The workspace must be on the Plus Plan or higher",
+      "SAML SSO is available on all paid plans including Plus",
+      "SAML SSO requires only a verified domain regardless of plan"
+    ],
+    "choicesJa": [
+      "ワークスペースがBusinessプランまたはEnterpriseプランであること",
+      "ワークスペースがPlusプラン以上であること",
+      "SAML SSOはPlusを含むすべての有料プランで利用できる",
+      "SAML SSOはプランに関係なくドメイン確認さえあれば利用できる"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: SAML SSOはBusinessプランまたはEnterpriseプランのユーザーのみが利用できる機能であると公式ヘルプに明記されている。\n誤答B(Plusプラン以上)が誤りの理由: プラン違い。PlusプランではSAML SSOは提供されず、Business以上が必要。\n誤答C(全有料プランで利用可能)が誤りの理由: プラン違い。Plusは有料プランだがSAML SSO対象外であり、この記述は誤り。\n誤答D(ドメイン確認さえあれば利用可能)が誤りの理由: プラン違い/スコープ違い。ドメイン確認はSAML設定の前提条件の一つに過ぎず、それだけでプラン要件を満たすわけではない。\n出典: saml-sso-configuration",
+    "tags": ["identity", "saml-sso", "business-plus", "difficulty-1"],
+    "ref": "saml-sso-configuration"
+  },
+  {
+    "id": "identity-002",
+    "domain": "identity",
+    "difficulty": 2,
+    "question": "Your company is on the Business Plan and wants to configure SAML SSO. Who is able to access the settings screen to enable it, and what must be done beforehand?",
+    "questionJa": "あなたの会社はBusinessプランで、SAML SSOを設定したいと考えています。設定画面にアクセスして有効化できるのは誰で、事前に何をしておく必要がありますか？",
+    "choices": [
+      "Any workspace member can enable it without any domain verification",
+      "A workspace owner enables it under Settings, after verifying at least one domain",
+      "Only a Membership Admin can enable it, with no domain requirement",
+      "A guest with admin permissions can enable it after domain verification"
+    ],
+    "choicesJa": [
+      "ワークスペースの一般メンバーが、ドメイン確認なしで誰でも有効化できる",
+      "ワークスペースオーナーが、少なくとも1つのドメインを確認した上で「設定」から有効化する",
+      "メンバーシップ管理者のみが、ドメイン要件なしで有効化できる",
+      "管理者権限を持つゲストが、ドメイン確認後に有効化できる"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: Businessプランでは、ワークスペースオーナーが少なくとも1つのドメインを確認した上で、Settings→Identityから「Enable SAML SSO」をトグルして設定する。\n誤答A(一般メンバーが誰でも)が誤りの理由: ロール違い。SAML SSOの設定はワークスペースオーナーの権限であり、一般メンバーには許可されていない。\n誤答C(Membership Adminのみ)が誤りの理由: ロール違い。Membership Adminはメンバー管理を行う役割であり、SAML SSOの設定権限を持つのはワークスペースオーナーである。\n誤答D(ゲストが有効化)が誤りの理由: ロール違い。ゲストはワークスペース全体の設定を変更する権限を持たない。\n出典: saml-sso-configuration",
+    "tags": ["identity", "saml-sso", "business-plus", "difficulty-2"],
+    "ref": "saml-sso-configuration"
+  },
+  {
+    "id": "identity-003",
+    "domain": "identity",
+    "difficulty": 2,
+    "question": "An Enterprise customer with multiple workspaces wants to configure SAML SSO once for the whole organization instead of per workspace. Where should this be configured?",
+    "questionJa": "複数のワークスペースを持つEnterprise顧客が、ワークスペースごとではなく組織全体で一括してSAML SSOを設定したいと考えています。どこで設定すべきですか？",
+    "choices": [
+      "In each individual workspace's Settings → Identity screen separately",
+      "In the teamspace security settings of the default teamspace",
+      "In organization settings, where an organization owner enables SAML SSO for the whole organization",
+      "In the audit log configuration screen"
+    ],
+    "choicesJa": [
+      "個々のワークスペースの「設定→Identity」画面でそれぞれ個別に設定する",
+      "デフォルトチームスペースのセキュリティ設定画面で設定する",
+      "組織設定の画面で、組織オーナーが組織全体に対してSAML SSOを有効化する",
+      "監査ログの設定画面で設定する"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: Enterpriseプランでは組織オーナーが組織設定の画面でSAML SSOを有効化し、URLまたはメタデータXMLを選択して保存することで、組織全体に対する設定が可能になる。これがBusinessプランのワークスペース単位設定との違いである。\n誤答A(個々のワークスペースで個別に)が誤りの理由: スコープ違い。これはBusinessプランでの設定方法であり、Enterpriseの組織レベル設定とは異なるスコープ。\n誤答B(チームスペースのセキュリティ設定)が誤りの理由: スコープ違い。チームスペース単位の設定はSAML SSOとは無関係の別機能。\n誤答D(監査ログ設定画面)が誤りの理由: 類似機能の混同。監査ログはイベント記録機能であり、認証設定とは別物。\n出典: saml-sso-configuration",
+    "tags": ["identity", "saml-sso", "enterprise-only", "difficulty-2"],
+    "ref": "saml-sso-configuration"
+  },
+  {
+    "id": "identity-004",
+    "domain": "identity",
+    "difficulty": 1,
+    "question": "Which standard must your Identity Provider (IdP) support in order to configure SAML SSO with Notion?",
+    "questionJa": "NotionでSAML SSOを設定するために、あなたのID プロバイダー(IdP)がサポートしている必要がある標準規格はどれですか？",
+    "choices": [
+      "SCIM 2.0 only, with no SAML requirement",
+      "OAuth 1.0",
+      "Any proprietary authentication protocol",
+      "SAML 2.0"
+    ],
+    "choicesJa": [
+      "SAMLは不要でSCIM 2.0のみ",
+      "OAuth 1.0",
+      "任意の独自認証プロトコル",
+      "SAML 2.0"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: NotionのSAML SSOを設定するには、組織のIDプロバイダーがSAML 2.0標準をサポートしている必要がある。\n誤答A(SCIM 2.0のみでSAML不要)が誤りの理由: 類似機能の混同。SCIMはプロビジョニングの標準であり、SAML SSOの認証設定とは別の要件。SAML SSOの設定にはSAML 2.0対応が必要。\n誤答B(OAuth 1.0)が誤りの理由: プラン/機能違い。OAuthは異なる認可プロトコルであり、NotionのSAML SSO設定要件ではない。\n誤答C(任意の独自プロトコル)が誤りの理由: 事実誤り。Notionは業界標準のSAML 2.0を要件としており、独自プロトコルには対応していない。\n出典: saml-sso-configuration",
+    "tags": ["identity", "saml-sso", "business-plus", "difficulty-1"],
+    "ref": "saml-sso-configuration"
+  },
+  {
+    "id": "identity-005",
+    "domain": "identity",
+    "difficulty": 3,
+    "question": "During SAML SSO setup, the configuration modal asks for the Assertion Consumer Service (ACS) URL and Identity Provider details. What is the correct handling of the ACS URL?",
+    "questionJa": "SAML SSO設定時、設定モーダルではAssertion Consumer Service(ACS)URLとIDプロバイダーの詳細情報の入力が求められます。ACS URLの正しい取り扱いはどれですか？",
+    "choices": [
+      "The ACS URL must be generated by the IdP and pasted into Notion's settings",
+      "The ACS URL is only required for SCIM provisioning, not SAML",
+      "The ACS URL is automatically generated and does not need to be entered anywhere",
+      "The ACS URL provided by Notion is entered into the IdP portal's configuration"
+    ],
+    "choicesJa": [
+      "ACS URLはIdP側で生成し、Notionの設定画面に貼り付ける必要がある",
+      "ACS URLはSAMLではなくSCIMプロビジョニングにのみ必要である",
+      "ACS URLは自動生成されるためどこにも入力する必要はない",
+      "Notionが提供するACS URLをIdPポータルの設定に入力する"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: SAML SSO設定では、Notion側で発行されるACS URLをIdPポータル側の設定に入力する必要がある。これはSAMLアサーションの送信先をIdPに伝えるための情報である。\n誤答A(IdPが生成してNotionに貼り付け)が誤りの理由: 手順の方向が逆。ACS URLはNotionが提供しIdP側に設定するものであり、逆方向ではない。\n誤答B(SCIMにのみ必要)が誤りの理由: 類似機能の混同。ACS URLはSAML認証フローの構成要素であり、SCIMプロビジョニングとは無関係。\n誤答C(自動生成でどこにも入力不要)が誤りの理由: 事実誤り。ACS URLは手動でIdPポータルに設定する必要がある情報である。\n出典: saml-sso-configuration",
+    "tags": ["identity", "saml-sso", "business-plus", "difficulty-3"],
+    "ref": "saml-sso-configuration"
+  },
+  {
+    "id": "identity-006",
+    "domain": "identity",
+    "difficulty": 3,
+    "question": "An Enterprise organization owner is setting up SAML SSO at the organization level and must provide Identity Provider details. Which two input formats does Notion accept for this?",
+    "questionJa": "Enterprise組織のオーナーが組織レベルでSAML SSOを設定しており、IDプロバイダーの詳細情報を入力する必要があります。Notionがこのために受け付ける2つの入力形式はどれですか？",
+    "choices": [
+      "A username and password combination for the IdP",
+      "Either an IdP URL or a metadata XML file",
+      "Only a metadata XML file, URLs are not supported",
+      "A CSV export of all employee accounts"
+    ],
+    "choicesJa": [
+      "IdPのユーザー名とパスワードの組み合わせ",
+      "IdP URLまたはメタデータXMLファイルのいずれか",
+      "メタデータXMLファイルのみで、URLはサポートされない",
+      "全従業員アカウントのCSVエクスポート"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: 組織レベルのSAML SSO設定では、組織オーナーがIdP URLまたはメタデータXMLのいずれかの形式を選択して保存できる。\n誤答A(ユーザー名とパスワード)が誤りの理由: 事実誤り。SAML SSOはIdPのメタデータ/URLに基づく連携であり、個別のログイン情報を入力する仕組みではない。\n誤答C(XMLファイルのみ)が誤りの理由: 事実誤り。URL形式も選択肢として提供されており、XMLのみに限定されない。\n誤答D(CSVエクスポート)が誤りの理由: 類似機能の混同。CSVエクスポートは監査ログやメンバー一覧など別の管理機能に関連するものであり、SAML設定とは無関係。\n出典: saml-sso-configuration",
+    "tags": ["identity", "saml-sso", "enterprise-only", "difficulty-3"],
+    "ref": "saml-sso-configuration"
+  },
+  {
+    "id": "identity-007",
+    "domain": "identity",
+    "difficulty": 2,
+    "question": "A Business Plan customer asks whether they can configure SAML SSO the same way an Enterprise organization owner does, at the organization level across multiple workspaces. What is the correct answer?",
+    "questionJa": "Businessプランの顧客から、Enterprise組織オーナーと同じように、組織レベルで複数ワークスペースにまたがってSAML SSOを設定できるかと質問されました。正しい回答はどれですか？",
+    "choices": [
+      "Yes, Business Plan customers can configure SAML SSO identically at the organization level",
+      "No, Business Plan does not support SAML SSO configuration at all",
+      "Yes, but only if they first enable SCIM provisioning",
+      "No, Business Plan SAML SSO is configured per workspace by a workspace owner, not at the organization level"
+    ],
+    "choicesJa": [
+      "はい、BusinessプランでもEnterpriseと全く同じように組織レベルで設定できる",
+      "いいえ、BusinessプランではSAML SSOの設定自体がサポートされていない",
+      "はい、ただし先にSCIMプロビジョニングを有効化する必要がある",
+      "いいえ、BusinessプランのSAML SSOはワークスペースオーナーによってワークスペース単位で設定されるものであり、組織レベルではない"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: Businessプランのワークスペースオーナーはワークスペース単位でSettings→Identityから設定するのに対し、Enterpriseでは組織オーナーが組織レベルで設定できる。この違いこそが本サブトピックの核心である。\n誤答A(全く同じに組織レベルで設定可能)が誤りの理由: プラン違い。組織レベルでの一括設定はEnterprise限定機能であり、Businessではワークスペース単位に限られる。\n誤答B(Businessは全くサポートしない)が誤りの理由: 事実誤り。Businessプランでもワークスペース単位でSAML SSOは利用可能であり、「全くサポートしない」は誤り。\n誤答C(SCIMを先に有効化)が誤りの理由: 類似機能の混同。SCIMはEnterprise限定の別機能であり、SAML SSO設定の前提条件ではない。\n出典: saml-sso-configuration",
+    "tags": ["identity", "saml-sso", "business-plus", "enterprise-only", "difficulty-2"],
+    "ref": "saml-sso-configuration"
+  },
+  {
+    "id": "identity-008",
+    "domain": "identity",
+    "difficulty": 3,
+    "question": "A workspace owner on the Business Plan wants to enable SAML SSO but has not yet verified any domain. What is the correct outcome?",
+    "questionJa": "Businessプランのワークスペースオーナーが SAML SSO を有効化したいと考えていますが、まだどのドメインも確認していません。正しい結果はどれですか？",
+    "choices": [
+      "SAML SSO can be enabled immediately; domain verification is optional",
+      "Domain verification is only needed for SCIM, not for SAML SSO on Business",
+      "SAML SSO setup cannot proceed until at least one domain has been verified",
+      "The workspace owner must instead wait for an Enterprise upgrade to verify a domain"
+    ],
+    "choicesJa": [
+      "ドメイン確認は任意なのですぐにSAML SSOを有効化できる",
+      "ドメイン確認はSCIMにのみ必要で、BusinessのSAML SSOには不要である",
+      "少なくとも1つのドメインを確認するまでSAML SSOの設定は進められない",
+      "ドメインを確認するにはEnterpriseへのアップグレードを待つ必要がある"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: SAML SSOを有効化する前提条件として、ワークスペースオーナーは少なくとも1つのドメインを確認する必要があると明記されている。これはBusinessプランでも必須の要件である。\n誤答A(任意なのですぐ有効化できる)が誤りの理由: 事実誤り。ドメイン確認は前提条件として必須であり、任意ではない。\n誤答B(SCIMにのみ必要)が誤りの理由: 類似機能の混同。ドメイン確認はSAML SSO設定自体の前提条件でもある。\n誤答D(Enterpriseへのアップグレードが必要)が誤りの理由: プラン違い。ドメイン確認(基本的なもの)はBusinessプランでも実施可能であり、Enterpriseへのアップグレードは不要。\n出典: saml-sso-configuration",
+    "tags": ["identity", "saml-sso", "business-plus", "difficulty-3"],
+    "ref": "saml-sso-configuration"
+  },
+  {
+    "id": "identity-009",
+    "domain": "identity",
+    "difficulty": 1,
+    "question": "Your organization has enforced SAML as the only sign-in method (\"Only SAML SSO\"). What happens to existing workspace members who are currently logged in?",
+    "questionJa": "組織がSAMLのみをサインイン方法として強制する(「Only SAML SSO」)設定にしました。現在ログイン中の既存ワークスペースメンバーはどうなりますか？",
+    "choices": [
+      "They remain logged in indefinitely with no change",
+      "Only guests are logged out; members are unaffected",
+      "They are permanently removed from the workspace",
+      "They are logged out and must re-authenticate through SAML SSO"
+    ],
+    "choicesJa": [
+      "変更なく無期限にログイン状態が維持される",
+      "ゲストのみがログアウトされ、メンバーには影響がない",
+      "ワークスペースから完全に削除される",
+      "ログアウトされ、SAML SSO経由で再認証が必要になる"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: SAMLを唯一のサインイン方法として強制すると、ワークスペースメンバーはログアウトされ、SAML SSO経由での再認証が必要になる。\n誤答A(無期限にログイン維持)が誤りの理由: 事実誤り。enforcementが有効になるとログアウトが発生し、無変更のままではない。\n誤答B(ゲストのみログアウト)が誤りの理由: スコープ違い。enforcementの影響はゲストに限定されず、通常のメンバーにも及ぶ。\n誤答C(完全に削除される)が誤りの理由: 事実誤り。ログアウトと再認証が必要になるだけで、アカウント自体が削除されるわけではない。\n出典: saml-sso-configuration",
+    "tags": ["identity", "saml-sso", "business-plus", "difficulty-1"],
+    "ref": "saml-sso-configuration"
+  },
+  {
+    "id": "identity-010",
+    "domain": "identity",
+    "difficulty": 3,
+    "question": "Your organization enforces \"Only SAML SSO,\" and your Identity Provider unexpectedly goes down, making it impossible for anyone to authenticate via SAML. Who, if anyone, can still access the workspace to fix the configuration?",
+    "questionJa": "組織が「Only SAML SSO」を強制しており、IDプロバイダーが予期せずダウンし、誰もSAML経由で認証できなくなりました。設定を修正するためにワークスペースにアクセスできる人はいますか？",
+    "choices": [
+      "No one can access the workspace until the IdP is restored, with no exceptions",
+      "Only guests retain email login access in this scenario",
+      "Workspace owners retain the option to log in with email even when SAML is enforced",
+      "Membership Admins gain temporary SAML-bypass access automatically"
+    ],
+    "choicesJa": [
+      "IdPが復旧するまで、例外なく誰もワークスペースにアクセスできない",
+      "このシナリオではゲストのみがメールログインのアクセス権を保持する",
+      "SAMLが強制されていても、ワークスペースオーナーはメールでログインする選択肢を保持する",
+      "メンバーシップ管理者が自動的に一時的なSAMLバイパスアクセス権を得る"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: SAMLが唯一のサインイン方法として強制されていても、ワークスペースオーナーはメールでログインする選択肢を保持しており、IdP障害時に設定を修正できるようになっている。\n誤答A(例外なく誰もアクセスできない)が誤りの理由: 事実誤り。ワークスペースオーナーには例外的なbypassアクセスが用意されている。\n誤答B(ゲストのみがメールログイン可能)が誤りの理由: ロール違い。bypassアクセスが保証されているのはワークスペースオーナーであり、ゲストではない。\n誤答D(Membership Adminが自動的にバイパス権を得る)が誤りの理由: ロール違い。この特別なbypassアクセスはワークスペースオーナーに限定された仕組みである。\n出典: saml-sso-configuration",
+    "tags": ["identity", "saml-sso", "business-plus", "difficulty-3"],
+    "ref": "saml-sso-configuration"
+  },
+  {
+    "id": "identity-011",
+    "domain": "identity",
+    "difficulty": 2,
+    "question": "Why does Notion allow workspace owners to bypass SAML enforcement with email login, even when \"Only SAML SSO\" is enabled?",
+    "questionJa": "「Only SAML SSO」が有効な場合でも、Notionがワークスペースオーナーにメールログインによるバイパスを許可しているのはなぜですか？",
+    "choices": [
+      "Because SAML enforcement never actually applies to any workspace member",
+      "Because email login is required for SCIM provisioning to function",
+      "Because guests are always exempt from SAML enforcement rules",
+      "So that owners can still access and fix the configuration if the IdP becomes unavailable"
+    ],
+    "choicesJa": [
+      "SAMLの強制はそもそもどのワークスペースメンバーにも適用されないから",
+      "SCIMプロビジョニングが機能するためにメールログインが必要だから",
+      "ゲストは常にSAML強制ルールの適用対象外だから",
+      "IdPが利用できなくなった場合でも、オーナーが設定にアクセスして修正できるようにするため"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: このbypassは、IdP障害などでSAML認証が機能しなくなった際にも、ワークスペースオーナーが設定変更のためにアクセスできるようにするための安全策である。\n誤答A(誰にも適用されない)が誤りの理由: 事実誤り。SAML enforcementは通常のメンバーには実際に適用され、再認証を強制する。\n誤答B(SCIMのためにメールログインが必要)が誤りの理由: 類似機能の混同。この仕組みはSCIMプロビジョニングとは関係なく、SAML enforcementの緊急時アクセス策である。\n誤答C(ゲストは常に適用除外)が誤りの理由: ロール違い。bypassの対象はワークスペースオーナーであり、ゲストの扱いに関する規定ではない。\n出典: saml-sso-configuration",
+    "tags": ["identity", "saml-sso", "business-plus", "difficulty-2"],
+    "ref": "saml-sso-configuration"
+  },
+  {
+    "id": "identity-012",
+    "domain": "identity",
+    "difficulty": 2,
+    "question": "A workspace admin is comparing SAML enforcement modes and wants to allow members to choose either SAML or a regular email/password login, rather than forcing SAML exclusively. Which type of setting should they look for?",
+    "questionJa": "ワークスペース管理者がSAML強制モードを比較検討しており、SAMLのみを強制するのではなく、メンバーがSAMLか通常のメール/パスワードログインのどちらかを選べるようにしたいと考えています。どの種類の設定を探すべきですか？",
+    "choices": [
+      "SCIM provisioning's active attribute, which controls login method choice",
+      "An enforcement setting that permits SAML alongside other sign-in methods, rather than \"Only SAML SSO\"",
+      "The audit log retention setting, which determines allowed login methods",
+      "The default teamspace setting, which governs sign-in enforcement"
+    ],
+    "choicesJa": [
+      "ログイン方法の選択を制御する、SCIMプロビジョニングのactive属性",
+      "「Only SAML SSO」ではなく、SAMLと他のサインイン方法の併用を許可する強制設定",
+      "許可されるログイン方法を決定する、監査ログの保持期間設定",
+      "サインイン強制を管理する、デフォルトチームスペースの設定"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: enforcementには「Only SAML SSO」のようにSAMLのみを強制する設定と、SAMLと他の方法を併用可能にする設定がある。後者を選ぶことで、メンバーはSAMLか通常ログインかを選択できるようになる。\n誤答A(SCIMのactive属性)が誤りの理由: 類似機能の混同。active属性はSCIMでユーザーの有効/無効を制御するものであり、ログイン方法の選択とは無関係。\n誤答C(監査ログの保持期間設定)が誤りの理由: 類似機能の混同。監査ログはイベント記録の保持に関する設定であり、認証方法の強制とは無関係。\n誤答D(デフォルトチームスペース設定)が誤りの理由: スコープ違い。デフォルトチームスペースはメンバーの自動参加に関する設定であり、認証方法とは無関係。\n出典: saml-sso-configuration",
+    "tags": ["identity", "saml-sso", "business-plus", "difficulty-2"],
+    "ref": "saml-sso-configuration"
+  },
+  {
+    "id": "identity-013",
+    "domain": "identity",
+    "difficulty": 2,
+    "question": "Your organization has set the enforcement mode to \"Only SAML SSO.\" Which group of users is affected by this enforcement, according to Notion's documentation?",
+    "questionJa": "あなたの組織は強制モードを「Only SAML SSO」に設定しました。Notionのドキュメントによると、この強制の影響を受けるのはどのユーザー群ですか？",
+    "choices": [
+      "All guests across every workspace in the organization, regardless of email domain",
+      "Only members who use your verified domain for their Notion account email",
+      "Every Notion user worldwide, including those outside your organization",
+      "Only workspace owners, since regular members are exempt from enforcement"
+    ],
+    "choicesJa": [
+      "組織内のすべてのワークスペースの、メールドメインに関わらないすべてのゲスト",
+      "確認済みドメインをNotionアカウントのメールアドレスとして使用しているメンバーのみ",
+      "組織外のユーザーも含む、世界中のすべてのNotionユーザー",
+      "通常のメンバーは強制の対象外であるため、ワークスペースオーナーのみ"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: 公式ヘルプには、SAML enforcementは「members who use your verified domain(確認済みドメインを使用するメンバー)」に適用されると明記されている。確認済みドメイン外のメールアドレスを持つメンバーやゲストはこの強制の対象外である。\n誤答A(すべてのゲスト)が誤りの理由: スコープ違い。enforcementは確認済みドメインを使うメンバーに適用される仕組みであり、ゲスト全般を対象とする規定ではない。\n誤答C(世界中のすべてのユーザー)が誤りの理由: スコープ違い。enforcementは自組織の確認済みドメインを使うメンバーに限定され、組織外のユーザーには影響しない。\n誤答D(ワークスペースオーナーのみ)が誤りの理由: ロール違い。実際には逆で、ワークスペースオーナーはメールログインのbypassを保持できる例外的立場であり、enforcementの主な適用対象は確認済みドメインを使う一般メンバーである。\n出典: saml-sso-configuration",
+    "tags": ["identity", "saml-sso", "business-plus", "difficulty-2"],
+    "ref": "saml-sso-configuration"
+  },
+  {
+    "id": "identity-014",
+    "domain": "identity",
+    "difficulty": 1,
+    "question": "What is the basic purpose of SAML SSO enforcement settings in a Notion workspace?",
+    "questionJa": "Notionワークスペースにおける SAML SSO 強制設定の基本的な目的は何ですか？",
+    "choices": [
+      "To control which teamspaces a member can join",
+      "To control how long audit log data is retained",
+      "To control the number of guests allowed per page",
+      "To control how members are required to authenticate (e.g., SAML only vs. SAML plus other methods)"
+    ],
+    "choicesJa": [
+      "メンバーがどのチームスペースに参加できるかを制御すること",
+      "監査ログデータの保持期間を制御すること",
+      "ページごとに許可されるゲスト数を制御すること",
+      "メンバーがどのように認証を求められるか(SAMLのみか、SAMLと他の方法の併用か)を制御すること"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: SAML enforcement設定は、メンバーがSAMLのみで認証しなければならないか、あるいは他の認証方法も併用できるかを制御するための機能である。\n誤答A(チームスペース参加の制御)が誤りの理由: スコープ違い。チームスペースへの参加制御は権限・招待の話であり、認証方法の強制とは別。\n誤答B(監査ログ保持期間の制御)が誤りの理由: 類似機能の混同。監査ログの保持期間は別の設定項目であり、SAML enforcementとは無関係。\n誤答C(ゲスト数の制御)が誤りの理由: 類似機能の混同。ゲスト数上限はプランごとの制限事項であり、SAML enforcementとは無関係。\n出典: saml-sso-configuration",
+    "tags": ["identity", "saml-sso", "business-plus", "difficulty-1"],
+    "ref": "saml-sso-configuration"
+  },
+  {
+    "id": "identity-015",
+    "domain": "identity",
+    "difficulty": 2,
+    "question": "A workspace owner disables the SAML enforcement setting entirely (turns off SAML requirement). What is the immediate effect on members who previously logged in only via SAML?",
+    "questionJa": "ワークスペースオーナーがSAML強制設定を完全に無効化しました(SAML要件をオフにしました)。これまでSAML経由でのみログインしていたメンバーへの直接的な影響はどれですか？",
+    "choices": [
+      "All members are immediately and permanently removed from the workspace",
+      "Members are no longer required to use SAML and may be able to authenticate via other enabled sign-in methods",
+      "SCIM provisioning is automatically disabled as a side effect",
+      "Domain verification is automatically revoked"
+    ],
+    "choicesJa": [
+      "すべてのメンバーが即座かつ恒久的にワークスペースから削除される",
+      "メンバーはSAMLの使用を強制されなくなり、有効な他のサインイン方法で認証できるようになる場合がある",
+      "副作用としてSCIMプロビジョニングが自動的に無効化される",
+      "ドメイン確認が自動的に取り消される"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: SAML enforcementを無効化すると、メンバーはSAMLの使用を強制されなくなり、他に有効な認証方法があればそれを使ってログインできるようになる。\n誤答A(全メンバー削除)が誤りの理由: 事実誤り。enforcement設定の変更はログイン方法の要件を変えるだけで、メンバーの削除を引き起こさない。\n誤答C(SCIMが自動的に無効化)が誤りの理由: 類似機能の混同。SCIMプロビジョニングはSAML enforcementとは独立した別設定であり、連動して無効化されない。\n誤答D(ドメイン確認が自動的に取り消される)が誤りの理由: 類似機能の混同。ドメイン確認は別の管理プロセスであり、SAML enforcement設定の変更によって自動的に取り消されることはない。\n出典: saml-sso-configuration",
+    "tags": ["identity", "saml-sso", "business-plus", "difficulty-2"],
+    "ref": "saml-sso-configuration"
+  },
+  {
+    "id": "identity-016",
+    "domain": "identity",
+    "difficulty": 2,
+    "question": "Your organization has enabled JIT (Just-in-Time) provisioning alongside SAML SSO. A new employee with an email on your verified domain signs in via the IdP for the first time. What happens?",
+    "questionJa": "組織がSAML SSOと併せてJIT(Just-in-Time)プロビジョニングを有効化しています。確認済みドメインのメールアドレスを持つ新入社員がIdP経由で初めてサインインしました。何が起こりますか？",
+    "choices": [
+      "A Notion workspace account is automatically created for the user upon their first SAML sign-in",
+      "The user must first be manually invited by a Membership Admin before signing in",
+      "Nothing happens; JIT only works together with SCIM, never with SAML alone",
+      "The user is automatically added as a guest instead of a member"
+    ],
+    "choicesJa": [
+      "ユーザーが初めてSAMLでサインインした時点で、Notionワークスペースアカウントが自動的に作成される",
+      "サインインする前に、メンバーシップ管理者が手動で招待する必要がある",
+      "何も起こらない。JITはSAML単体では機能せず、常にSCIMと併用が必要である",
+      "ユーザーはメンバーではなくゲストとして自動的に追加される"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: JIT(Just-in-Time)プロビジョニングは、Identity設定で「Automatic account creation」が有効な場合、SAML SSO経由でサインインしたユーザーのワークスペースアカウントを自動的に作成する機能である。\n誤答B(手動招待が必要)が誤りの理由: 事実誤り。JITの目的はまさに手動招待を不要にすることであり、本選択肢はJITの定義と矛盾する。\n誤答C(SCIMと併用が必須)が誤りの理由: 類似機能の混同。JITはSAML SSO単体でも機能する仕組みであり、SCIMとの併用は必須ではない(むしろ併用は非推奨とされる)。\n誤答D(ゲストとして追加)が誤りの理由: ロール違い。JITで自動作成されるのは通常のワークスペースメンバーアカウントであり、ゲストではない。\n出典: saml-sso-configuration",
+    "tags": ["identity", "jit-provisioning", "business-plus", "difficulty-2"],
+    "ref": "saml-sso-configuration"
+  },
+  {
+    "id": "identity-017",
+    "domain": "identity",
+    "difficulty": 2,
+    "question": "Your Enterprise organization uses both SCIM provisioning and SAML SSO. A consultant recommends also enabling JIT provisioning to be extra safe. What is the correct guidance from Notion's best-practice documentation?",
+    "questionJa": "あなたのEnterprise組織はSCIMプロビジョニングとSAML SSOの両方を使用しています。念のためJITプロビジョニングも有効化することをコンサルタントから勧められました。Notionのベストプラクティス文書に基づく正しい助言はどれですか？",
+    "choices": [
+      "Enabling JIT alongside SCIM is recommended because it adds redundancy with no downside",
+      "It is not recommended to enable JIT provisioning if you are already using SCIM, due to potential mismatches between IdP and Notion membership",
+      "JIT and SCIM cannot technically coexist and Notion blocks this combination automatically",
+      "JIT should replace SCIM entirely once enabled, and SCIM should be disabled"
+    ],
+    "choicesJa": [
+      "JITをSCIMと併用することは、デメリットなく冗長性を高めるため推奨される",
+      "IdPとNotionのメンバーシップに不整合が生じる可能性があるため、既にSCIMを使用している場合はJITプロビジョニングの有効化は推奨されない",
+      "JITとSCIMは技術的に共存できず、Notionが自動的にこの組み合わせをブロックする",
+      "JITを有効化したら、SCIMは完全に置き換えられ無効化すべきである"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: Notionのエンタープライズ向けガイドでは、「SCIMを使用している場合、JITプロビジョニングを有効化することは推奨しない。IdPとNotionのメンバーシップに不整合が生じる可能性があるため」と明記されている。\n誤答A(デメリットなく推奨)が誤りの理由: 事実誤り。公式ガイドは明確にこの組み合わせを非推奨としている。\n誤答C(自動的にブロックされる)が誤りの理由: 事実誤り。技術的な強制ブロックがあるとは記載されておらず、あくまで運用上の推奨事項として非推奨とされている。\n誤答D(JITがSCIMを置き換える)が誤りの理由: 類似機能の混同。JITとSCIMは役割が異なり、片方が他方を置き換えるという関係ではない。\n出典: the-ultimate-quickstart-guide-to-notion-for-enterprise, saml-sso-configuration",
+    "tags": ["identity", "jit-provisioning", "enterprise-only", "difficulty-2"],
+    "ref": "the-ultimate-quickstart-guide-to-notion-for-enterprise"
+  },
+  {
+    "id": "identity-018",
+    "domain": "identity",
+    "difficulty": 1,
+    "question": "A workspace owner wants to allow JIT provisioning for new SAML sign-ins. Which underlying prerequisite must already be true, given that JIT relies on matching an email domain to the workspace?",
+    "questionJa": "ワークスペースオーナーが、新規のSAMLサインインに対してJITプロビジョニングを許可したいと考えています。JITがメールドメインとワークスペースの一致に依存していることを踏まえると、あらかじめ満たされている必要がある前提条件は何ですか？",
+    "choices": [
+      "The workspace must already have SCIM fully configured",
+      "At least one domain must already be verified for the workspace",
+      "The workspace must be on the Free Plan",
+      "All members must already be added as guests first"
+    ],
+    "choicesJa": [
+      "ワークスペースで既にSCIMが完全に設定済みであること",
+      "ワークスペースに対して少なくとも1つのドメインが既に確認済みであること",
+      "ワークスペースがFreeプランであること",
+      "すべてのメンバーが先にゲストとして追加済みであること"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: SAML SSO自体がドメイン確認を前提条件としており、JITプロビジョニングもそのSAML設定の一部として機能するため、少なくとも1つの確認済みドメインが必要になる。\n誤答A(SCIMが完全に設定済み)が誤りの理由: 類似機能の混同。JITはSCIMなしでもSAML単体で機能する仕組みであり、SCIMの設定は前提条件ではない。\n誤答C(Freeプラン)が誤りの理由: プラン違い。SAML SSOおよびJITはBusiness/Enterpriseプラン限定機能であり、Freeプランでは利用できない。\n誤答D(全メンバーがゲストとして追加済み)が誤りの理由: ロール違い/事実誤り。JITは新規メンバーアカウントを自動作成する仕組みであり、事前にゲストとして追加しておく必要はない。\n出典: saml-sso-configuration",
+    "tags": ["identity", "jit-provisioning", "business-plus", "difficulty-1"],
+    "ref": "saml-sso-configuration"
+  },
+  {
+    "id": "identity-019",
+    "domain": "identity",
+    "difficulty": 2,
+    "question": "An employee's email address uses a domain that has NOT been verified by your organization, but SAML SSO with JIT provisioning is enabled. The employee attempts to sign in via the IdP. What is the expected outcome?",
+    "questionJa": "ある従業員のメールアドレスは、あなたの組織が確認していないドメインを使用していますが、SAML SSOとJITプロビジョニングは有効化されています。その従業員がIdP経由でサインインを試みました。想定される結果はどれですか？",
+    "choices": [
+      "JIT provisioning is tied to verified domains, so an unverified domain would not be expected to trigger automatic account creation in the same trusted way",
+      "The account is created automatically regardless of domain verification status",
+      "The employee is automatically promoted to workspace owner",
+      "SCIM automatically takes over provisioning in this case"
+    ],
+    "choicesJa": [
+      "JITプロビジョニングは確認済みドメインと結び付いているため、未確認のドメインでは同様に信頼された形で自動アカウント作成が発生するとは想定されない",
+      "ドメイン確認の状況に関わらず、アカウントは自動的に作成される",
+      "その従業員は自動的にワークスペースオーナーに昇格する",
+      "このケースではSCIMが自動的にプロビジョニングを引き継ぐ"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: JITプロビジョニングはドメイン確認と組み合わさった仕組みであり、許可済み(確認済み)ドメインのユーザーに対して自動アカウント作成が行われる設計になっている。未確認ドメインではこの信頼関係が成立しない。\n誤答B(ドメイン確認に関わらず自動作成)が誤りの理由: 事実誤り。JITは確認済みドメインとの関連付けを前提とした機能である。\n誤答C(自動的にオーナーに昇格)が誤りの理由: ロール違い。JITで作成されるのは通常メンバーアカウントであり、オーナー権限が自動付与されることはない。\n誤答D(SCIMが自動的に引き継ぐ)が誤りの理由: 類似機能の混同。SCIMとJITは別々に設定される機能であり、片方が自動的に他方に切り替わることはない。\n出典: saml-sso-configuration, the-ultimate-quickstart-guide-to-notion-for-enterprise",
+    "tags": ["identity", "jit-provisioning", "business-plus", "difficulty-2"],
+    "ref": "saml-sso-configuration"
+  },
+  {
+    "id": "identity-020",
+    "domain": "identity",
+    "difficulty": 1,
+    "question": "In simple terms, what problem does JIT (Just-in-Time) provisioning solve for a workspace admin rolling out SAML SSO?",
+    "questionJa": "簡単に言うと、SAML SSOを展開するワークスペース管理者にとって、JIT(Just-in-Time)プロビジョニングはどのような問題を解決しますか？",
+    "choices": [
+      "It replaces the need for any Identity Provider entirely",
+      "It automatically writes audit log entries for compliance",
+      "It avoids the need to manually create a Notion account for every new employee before their first sign-in",
+      "It manages guest invitations to individual pages"
+    ],
+    "choicesJa": [
+      "IDプロバイダー自体を完全に不要にする",
+      "コンプライアンスのために監査ログのエントリを自動的に記録する",
+      "初回サインイン前にすべての新入社員のNotionアカウントを手動で作成する必要をなくす",
+      "個別ページへのゲスト招待を管理する"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: JITプロビジョニングは、SAML経由での初回サインイン時にワークスペースアカウントを自動作成することで、管理者が事前に手動でアカウントを作成する手間を省く仕組みである。\n誤答A(IdP自体が不要になる)が誤りの理由: 事実誤り。JITはSAML SSO(すなわちIdPとの連携)を前提とした機能であり、IdPを不要にするものではない。\n誤答B(監査ログへの自動記録)が誤りの理由: 類似機能の混同。監査ログはEnterprise限定の別機能であり、JITプロビジョニングとは無関係。\n誤答D(ゲスト招待の管理)が誤りの理由: スコープ違い。JITはワークスペースメンバーのアカウント作成に関する機能であり、ページ単位のゲスト招待とは別のスコープ。\n出典: saml-sso-configuration",
+    "tags": ["identity", "jit-provisioning", "business-plus", "difficulty-1"],
+    "ref": "saml-sso-configuration"
+  },
+  {
+    "id": "identity-021",
+    "domain": "identity",
+    "difficulty": 1,
+    "question": "Your company is on the Enterprise Plan and wants to use SCIM to automatically provision and deprovision members from Notion. Which statement about the plan requirement is correct?",
+    "questionJa": "あなたの会社はEnterpriseプランで、SCIMを使ってNotionのメンバーを自動的にプロビジョニング・デプロビジョニングしたいと考えています。プラン要件に関する正しい記述はどれですか？",
+    "choices": [
+      "SCIM provisioning is available starting on the Business Plan",
+      "SCIM provisioning is exclusively available to Enterprise Plan customers",
+      "SCIM provisioning is available on all plans, including Free",
+      "SCIM provisioning requires a separate add-on purchase on top of Enterprise"
+    ],
+    "choicesJa": [
+      "SCIMプロビジョニングはBusinessプランから利用できる",
+      "SCIMプロビジョニングはEnterpriseプランの顧客専用である",
+      "SCIMプロビジョニングはFreeを含むすべてのプランで利用できる",
+      "SCIMプロビジョニングはEnterpriseに加えて別途アドオン購入が必要である"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: SCIMプロビジョニングはEnterpriseプランの顧客専用機能であると公式ヘルプに明記されている。\n誤答A(Businessプランから利用可能)が誤りの理由: プラン違い。BusinessプランではSAML SSOは利用できるが、SCIMはEnterprise限定である。\n誤答C(全プランで利用可能)が誤りの理由: プラン違い。Free/Plus/BusinessではSCIMは提供されない。\n誤答D(別途アドオン購入が必要)が誤りの理由: 事実誤り。Enterpriseプランに含まれる機能であり、追加のアドオン購入は不要。\n出典: provision-users-and-groups-with-scim, pricing",
+    "tags": ["identity", "scim", "enterprise-only", "difficulty-1"],
+    "ref": "provision-users-and-groups-with-scim"
+  },
+  {
+    "id": "identity-022",
+    "domain": "identity",
+    "difficulty": 2,
+    "question": "Your Enterprise organization uses SCIM. An employee leaves the company and is deactivated in the IdP. How does SCIM typically reflect this change in Notion?",
+    "questionJa": "あなたのEnterprise組織はSCIMを使用しています。ある従業員が退職し、IdP上で無効化されました。この変更はNotion上でSCIMによってどのように反映されますか？",
+    "choices": [
+      "SCIM can deactivate the corresponding member by setting the \"active\" attribute to false",
+      "SCIM has no way to represent deactivation; only full manual deletion is possible",
+      "SCIM automatically converts the member into a guest instead of deactivating them",
+      "SCIM deactivation only works for Workspace Owners, not regular members"
+    ],
+    "choicesJa": [
+      "SCIMは「active」属性をfalseに設定することで、対応するメンバーを無効化できる",
+      "SCIMには無効化を表す方法がなく、完全な手動削除しかできない",
+      "SCIMは無効化する代わりに、そのメンバーを自動的にゲストに変換する",
+      "SCIMの無効化はワークスペースオーナーにのみ機能し、通常のメンバーには機能しない"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: SCIMはユーザーの「active」属性をfalseに設定することでメンバーを無効化(deactivate)できる仕組みを持っている。\n誤答B(手動削除しかできない)が誤りの理由: 事実誤り。SCIMはactive属性による無効化という自動化されたプロビジョニング機能を提供している。\n誤答C(ゲストに自動変換)が誤りの理由: ロール違い/事実誤り。無効化はメンバーの状態を無効にするものであり、ロールをゲストに変換する機能ではない。\n誤答D(ワークスペースオーナーにのみ機能)が誤りの理由: ロール違い。SCIMの無効化はメンバー全般に適用される仕組みであり、特定ロールに限定されない。\n出典: provision-users-and-groups-with-scim",
+    "tags": ["identity", "scim", "enterprise-only", "difficulty-2"],
+    "ref": "provision-users-and-groups-with-scim"
+  },
+  {
+    "id": "identity-023",
+    "domain": "identity",
+    "difficulty": 2,
+    "question": "Your IT team wants to manage both regular members and guest accounts through SCIM automation. What is the correct limitation to be aware of?",
+    "questionJa": "あなたのIT部門は、通常のメンバーとゲストアカウントの両方をSCIM自動化で管理したいと考えています。認識しておくべき正しい制約はどれですか？",
+    "choices": [
+      "SCIM manages guest accounts but not regular members",
+      "Guest accounts cannot be managed through SCIM; it is limited to regular members and groups",
+      "SCIM manages both equally with no distinction",
+      "SCIM can only manage guests, and members must be added manually"
+    ],
+    "choicesJa": [
+      "SCIMはゲストアカウントを管理するが、通常のメンバーは管理しない",
+      "ゲストアカウントはSCIMで管理できない。SCIMは通常のメンバーとグループに限定される",
+      "SCIMは両方を区別なく同様に管理する",
+      "SCIMはゲストのみを管理でき、メンバーは手動で追加する必要がある"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: SCIMはメンバーの作成・削除・更新やグループ管理を行うが、ゲストアカウントはSCIMの管理対象外であると明記されている。\n誤答A(ゲストのみ管理)が誤りの理由: 事実誤り。SCIMが管理するのは通常のメンバーとグループであり、ゲストではない。全く逆の記述。\n誤答C(両方を区別なく管理)が誤りの理由: 事実誤り。ゲストとメンバーは明確に区別され、ゲストはSCIMの対象外である。\n誤答D(ゲストのみ管理しメンバーは手動)が誤りの理由: 事実誤り。実際はメンバーがSCIMの管理対象であり、ゲストが対象外である。本選択肢は逆の内容。\n出典: provision-users-and-groups-with-scim",
+    "tags": ["identity", "scim", "enterprise-only", "difficulty-2"],
+    "ref": "provision-users-and-groups-with-scim"
+  },
+  {
+    "id": "identity-024",
+    "domain": "identity",
+    "difficulty": 1,
+    "question": "Your organization's IdP is Okta, and you want to set up SCIM provisioning with Notion. Which of the following is officially supported by Notion for SCIM?",
+    "questionJa": "あなたの組織のIdPはOktaで、NotionとのSCIMプロビジョニングを設定したいと考えています。以下のうちNotionがSCIMで公式にサポートしているものはどれですか？",
+    "choices": [
+      "Okta",
+      "A completely unsupported and unlisted proprietary IdP with no custom SCIM option",
+      "Only IdPs that also support SAML 1.0",
+      "None; Notion does not officially support any specific IdP for SCIM"
+    ],
+    "choicesJa": [
+      "Okta",
+      "サポート対象外かつ一覧にない、カスタムSCIMオプションを持たない独自IdP",
+      "SAML 1.0にも対応しているIdPのみ",
+      "該当なし。NotionはSCIMについて特定のIdPを公式にサポートしていない"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: NotionのSCIMプロビジョニングはOkta、OneLogin、Rippling、およびカスタムSCIMアプリケーションを公式にサポートしている。\n誤答B(カスタムSCIMオプションを持たない独自IdP)が誤りの理由: 事実誤り。Notionはカスタムアプリケーション経由でのSCIM連携もサポートしており、この選択肢はNotionのサポート範囲を過度に狭めた誤った記述である。\n誤答C(SAML 1.0対応のIdPのみ)が誤りの理由: 事実誤り。NotionのSAML要件はSAML 2.0であり、SAML 1.0という条件は存在しない。\n誤答D(特定のIdPを公式サポートしない)が誤りの理由: 事実誤り。Okta、OneLogin、Ripplingなど具体的なIdPが公式にサポートされている。\n出典: provision-users-and-groups-with-scim",
+    "tags": ["identity", "scim", "enterprise-only", "difficulty-1"],
+    "ref": "provision-users-and-groups-with-scim"
+  },
+  {
+    "id": "identity-025",
+    "domain": "identity",
+    "difficulty": 3,
+    "question": "An organization owner is setting up SCIM for the first time. Where do they go to generate the SCIM API token, and what is required beforehand?",
+    "questionJa": "組織オーナーが初めてSCIMを設定しています。SCIM APIトークンを生成するにはどこに行けばよく、事前に何が必要ですか？",
+    "choices": [
+      "Any workspace member can generate the token from their personal settings with no prerequisites",
+      "The token is generated automatically by the IdP without any Notion-side action",
+      "They must first disable SAML SSO before SCIM tokens can be generated",
+      "They go to the workspace switcher → Manage organization → General tab, and a verified domain plus Enterprise Plan is required"
+    ],
+    "choicesJa": [
+      "どのワークスペースメンバーでも、前提条件なしに個人設定からトークンを生成できる",
+      "トークンはNotion側での操作なしにIdP側で自動的に生成される",
+      "SCIMトークンを生成する前に、まずSAML SSOを無効化する必要がある",
+      "ワークスペース切替メニュー→組織を管理→「General」タブに行く。事前に確認済みドメインとEnterpriseプランが必要"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: 組織オーナーはワークスペース切替メニューから「Manage organization」→「General」タブに進み、SCIM provisioningのトークンを生成する。SCIM自体がEnterprise限定であり、ドメイン確認も前提条件となる。\n誤答A(誰でも個人設定から生成可能)が誤りの理由: ロール違い。SCIM APIトークンの生成・閲覧は組織オーナーに限定される権限である。\n誤答B(IdP側で自動生成)が誤りの理由: 事実誤り。トークンはNotion側の組織設定画面で組織オーナーが生成するものである。\n誤答C(SAML SSOを無効化する必要がある)が誤りの理由: 事実誤り。SCIMはSAML 2.0対応のIdPを前提とする関係にあり、SAML SSOを無効化する必要はない。\n出典: provision-users-and-groups-with-scim",
+    "tags": ["identity", "scim", "enterprise-only", "difficulty-3"],
+    "ref": "provision-users-and-groups-with-scim"
+  },
+  {
+    "id": "identity-026",
+    "domain": "identity",
+    "difficulty": 2,
+    "question": "A workspace owner who generated a SCIM API token later leaves the organization and their role changes. What happens to the SCIM token they created?",
+    "questionJa": "SCIM APIトークンを生成したワークスペースオーナーが、その後組織を離れロールが変更されました。そのオーナーが作成したSCIMトークンはどうなりますか？",
+    "choices": [
+      "Tokens are revoked when the workspace owner who created them departs or changes roles",
+      "The token remains fully active forever regardless of the creator's role changes",
+      "The token is automatically transferred to a random remaining member",
+      "The token converts into a permanent read-only audit log key"
+    ],
+    "choicesJa": [
+      "トークンを作成したワークスペースオーナーが離脱したりロールが変更されたりすると、トークンは失効する",
+      "作成者のロール変更に関わらず、トークンは永久に完全に有効なままである",
+      "トークンは自動的に残っている無作為のメンバーに引き継がれる",
+      "トークンは恒久的な読み取り専用の監査ログキーに変換される"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: SCIM APIトークンは、それを作成したワークスペースオーナーが組織を離れたりロールを変更したりすると失効する仕組みになっている。\n誤答B(永久に有効)が誤りの理由: 事実誤り。作成者の離脱・ロール変更によりトークンは失効するため、永久に有効ではない。\n誤答C(無作為のメンバーに自動的に引き継がれる)が誤りの理由: 事実誤り。そのような自動引き継ぎの仕組みは存在せず、トークンは単に失効する。\n誤答D(監査ログキーに変換される)が誤りの理由: 類似機能の混同。SCIMトークンと監査ログは別々の機能であり、変換されるという仕組みはない。\n出典: provision-users-and-groups-with-scim",
+    "tags": ["identity", "scim", "enterprise-only", "difficulty-2"],
+    "ref": "provision-users-and-groups-with-scim"
+  },
+  {
+    "id": "identity-027",
+    "domain": "identity",
+    "difficulty": 3,
+    "question": "Your IT team is using SCIM to manage groups and wants to delete a group that no longer has any full-access administrators assigned. What is the expected behavior?",
+    "questionJa": "あなたのIT部門はSCIMを使ってグループを管理しており、フルアクセス管理者が誰も割り当てられていないグループを削除したいと考えています。想定される挙動はどれですか？",
+    "choices": [
+      "The group is deleted immediately with no restrictions of any kind",
+      "Only Membership Admins, never SCIM, can ever delete any group",
+      "SCIM includes a safeguard that prevents deleting a group lacking a full-access administrator",
+      "SCIM merges the group automatically into the default teamspace instead of deleting it"
+    ],
+    "choicesJa": [
+      "グループは一切の制限なく即座に削除される",
+      "グループはメンバーシップ管理者のみが削除でき、SCIM経由での削除は一切できない",
+      "SCIMには、フルアクセス管理者を欠くグループの削除を防ぐ安全策が組み込まれている",
+      "SCIMは削除する代わりに、そのグループを自動的にデフォルトチームスペースへ統合する"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: SCIMには、フルアクセス管理者を持たないグループの削除を防ぐ安全策(safeguard)が組み込まれている。\n誤答A(無制限に即座に削除)が誤りの理由: 事実誤り。安全策により、条件を満たさないグループの削除は制限される。\n誤答B(Membership Adminのみが削除可能)が誤りの理由: 事実誤り。SCIM経由でのグループの作成・更新・削除自体は可能であり、「SCIM経由では一切できない」という記述は誤り。\n誤答D(デフォルトチームスペースへ統合)が誤りの理由: 事実誤り。そのような自動統合の仕組みは存在せず、削除が安全策によって妨げられるだけである。\n出典: provision-users-and-groups-with-scim",
+    "tags": ["identity", "scim", "enterprise-only", "difficulty-3"],
+    "ref": "provision-users-and-groups-with-scim"
+  },
+  {
+    "id": "identity-028",
+    "domain": "identity",
+    "difficulty": 2,
+    "question": "Your organization is rolling out SCIM and does not want new members to receive Notion's standard invitation email, preferring a silent provisioning process. What option addresses this?",
+    "questionJa": "あなたの組織はSCIMを展開しており、新規メンバーがNotionの標準的な招待メールを受け取らないようにし、静かなプロビジョニングプロセスを希望しています。これに対応するオプションはどれですか？",
+    "choices": [
+      "An email suppression toggle that can be enabled to prevent invitation emails during SCIM provisioning",
+      "There is no way to suppress invitation emails under SCIM; all new members always receive one",
+      "Disabling SAML SSO entirely stops all invitation emails",
+      "Switching all new members to guest status suppresses emails"
+    ],
+    "choicesJa": [
+      "SCIMプロビジョニング中に招待メールを防ぐために有効化できる、メール抑制トグル",
+      "SCIMでは招待メールを抑制する方法はなく、すべての新規メンバーが必ず受け取る",
+      "SAML SSOを完全に無効化するとすべての招待メールが止まる",
+      "すべての新規メンバーをゲストステータスに切り替えるとメールが抑制される"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: SCIMプロビジョニングには、招待メールの送信を防ぐためのメール抑制(email suppression)トグルオプションが用意されている。\n誤答B(抑制する方法がない)が誤りの理由: 事実誤り。実際にはメール抑制トグルが提供されている。\n誤答C(SAML SSOを無効化すれば止まる)が誤りの理由: 類似機能の混同。招待メールの抑制はSCIM固有のオプションであり、SAML SSOの有効/無効とは無関係。\n誤答D(ゲストステータスに切り替える)が誤りの理由: ロール違い。ロールの変更は招待メール抑制のための正しい手段ではない。\n出典: provision-users-and-groups-with-scim",
+    "tags": ["identity", "scim", "enterprise-only", "difficulty-2"],
+    "ref": "provision-users-and-groups-with-scim"
+  },
+  {
+    "id": "identity-029",
+    "domain": "identity",
+    "difficulty": 2,
+    "question": "Your organization wants to use SCIM to provision some members as Restricted Members instead of regular Members. How is this typically accomplished?",
+    "questionJa": "あなたの組織は、一部のメンバーを通常のメンバーではなく制限付きメンバー(Restricted Member)としてSCIMでプロビジョニングしたいと考えています。これは通常どのように実現されますか？",
+    "choices": [
+      "Restricted Member provisioning is not supported by SCIM under any circumstance",
+      "By inviting them manually as guests first, then upgrading via SCIM",
+      "By configuring this exclusively through the SAML enforcement screen",
+      "By setting the role attribute to \"restricted_member\" in the SCIM provisioning request"
+    ],
+    "choicesJa": [
+      "制限付きメンバーのプロビジョニングは、いかなる状況でもSCIMではサポートされていない",
+      "まずゲストとして手動で招待し、その後SCIM経由でアップグレードする",
+      "SAML強制設定の画面でのみこれを設定できる",
+      "SCIMプロビジョニングのリクエストでrole属性を「restricted_member」に設定することで実現する"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: SCIMプロビジョニングでは、role属性を「restricted_member」に設定することで、Restricted Memberとしてメンバーをプロビジョニングできる機能が用意されている。\n誤答A(いかなる状況でもサポートされない)が誤りの理由: 事実誤り。実際にはrole属性による指定でサポートされている。\n誤答B(ゲストとして招待後アップグレード)が誤りの理由: 事実誤り/ロール違い。ゲストはSCIMの管理対象外であり、この手順は実際の仕組みと異なる。\n誤答C(SAML強制設定画面で設定)が誤りの理由: 類似機能の混同。Restricted Memberの割り当てはSCIMのrole属性によるものであり、SAML enforcement画面とは無関係。\n出典: provision-users-and-groups-with-scim",
+    "tags": ["identity", "scim", "enterprise-only", "difficulty-2"],
+    "ref": "provision-users-and-groups-with-scim"
+  },
+  {
+    "id": "identity-030",
+    "domain": "identity",
+    "difficulty": 2,
+    "question": "Before configuring SCIM, your organization must ensure certain prerequisites are met. Which of the following is one of the documented prerequisites?",
+    "questionJa": "SCIMを設定する前に、あなたの組織はいくつかの前提条件を満たす必要があります。以下のうち、文書化されている前提条件の1つはどれですか？",
+    "choices": [
+      "Your Identity Provider must be SAML 2.0 compliant",
+      "Your workspace must have zero existing members before SCIM setup begins",
+      "Your organization must first disable domain verification",
+      "Your organization must be on the Business Plan, not Enterprise"
+    ],
+    "choicesJa": [
+      "IDプロバイダーがSAML 2.0に準拠していること",
+      "SCIM設定を開始する前に、ワークスペースに既存メンバーが一人もいないこと",
+      "組織はまずドメイン確認を無効化しなければならない",
+      "組織はEnterpriseではなくBusinessプランであること"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: SCIM設定の前提条件の一つとして、IDプロバイダーがSAML 2.0に準拠している必要があると明記されている(SCIMはSAML SSOとの連携を前提とするため)。\n誤答B(既存メンバーが一人もいない)が誤りの理由: 事実誤り。そのような前提条件は存在せず、既存メンバーがいる状態でもSCIM設定は可能である。\n誤答C(ドメイン確認を無効化)が誤りの理由: 事実誤り。逆にドメイン確認はSCIM設定の前提条件として必要とされており、無効化する必要はない。\n誤答D(Enterpriseではなくbusiness)が誤りの理由: プラン違い。SCIMはEnterpriseプラン限定機能であり、この選択肢は正反対の記述をしている。\n出典: provision-users-and-groups-with-scim",
+    "tags": ["identity", "scim", "enterprise-only", "difficulty-2"],
+    "ref": "provision-users-and-groups-with-scim"
+  },
+  {
+    "id": "identity-031",
+    "domain": "identity",
+    "difficulty": 1,
+    "question": "Your company wants to use organization-level Domain Management features, such as claiming unmanaged workspaces created on your company's domain. Which plan is required?",
+    "questionJa": "あなたの会社が、自社ドメインで作成された未管理のワークスペースをclaim(接収)するなど、組織レベルのドメイン管理機能を使いたいと考えています。必要なプランはどれですか？",
+    "choices": [
+      "Plus Plan",
+      "Business Plan",
+      "Enterprise Plan",
+      "Free Plan with a verified domain"
+    ],
+    "choicesJa": [
+      "Plusプラン",
+      "Businessプラン",
+      "Enterpriseプラン",
+      "ドメイン確認済みのFreeプラン"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: 組織レベルのドメイン管理(Domain Management、未管理ワークスペースのclaimや組織全体のドメイン統制を含む)はEnterpriseプラン限定の機能であると公式ヘルプに明記されている。\n誤答A(Plusプラン)が誤りの理由: プラン違い。Plusではドメイン管理はおろか、SAML SSOすら提供されない。\n誤答B(Businessプラン)が誤りの理由: プラン違い。Businessプランでは基本的なドメイン確認(SAML設定目的)は可能だが、組織レベルのドメイン管理(claim等)はEnterprise限定である。これはドメイン確認とドメイン管理の混同を狙ったひっかけ。\n誤答D(Free+ドメイン確認)が誤りの理由: プラン違い。Freeプランではそもそもドメイン確認自体が提供されない。\n出典: domain-management, pricing",
+    "tags": ["identity", "domain-management", "enterprise-only", "difficulty-1"],
+    "ref": "domain-management"
+  },
+  {
+    "id": "identity-032",
+    "domain": "identity",
+    "difficulty": 2,
+    "question": "An Enterprise organization owner verifies a new domain for the first time. According to the notification/waiting period rules, what restriction applies during the following 14 days?",
+    "questionJa": "Enterprise組織のオーナーが初めて新しいドメインを確認しました。通知・待機期間のルールによると、その後の14日間にはどのような制限が適用されますか？",
+    "choices": [
+      "There is no restriction at all; every workspace on that domain can be claimed immediately",
+      "Only single-member workspace ownership transfers are allowed; deletion and multi-member workspace claims are restricted",
+      "The organization owner is immediately locked out of the admin console for 14 days",
+      "SAML SSO is automatically disabled for 14 days as a security precaution"
+    ],
+    "choicesJa": [
+      "制限は一切なく、そのドメイン上のすべてのワークスペースを即座にclaimできる",
+      "単一メンバーのワークスペースの所有権移転のみが許可され、削除や複数メンバーワークスペースのclaimは制限される",
+      "組織オーナーは14日間、管理コンソールから即座にロックアウトされる",
+      "セキュリティ上の予防措置として、14日間SAML SSOが自動的に無効化される"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: ドメインが初めて確認されると、既存のワークスペースオーナーに自動通知メールが送られ、その後14日間は単一メンバーワークスペースの所有権移転のみが許可され、削除や複数メンバーワークスペースのclaimは制限される。\n誤答A(制限は一切なくすぐにclaim可能)が誤りの理由: 事実誤り。14日間の通知・待機期間があり、その間はclaimや削除に制限がかかる。\n誤答C(管理コンソールからロックアウト)が誤りの理由: 事実誤り。組織オーナー自身のアクセスが制限されるわけではなく、制限の対象は既存ワークスペースへのclaim/削除操作である。\n誤答D(SAML SSOが自動的に無効化)が誤りの理由: 類似機能の混同。この14日間の制限はドメイン管理・claimに関するものであり、SAML SSOの有効/無効とは無関係。\n出典: domain-management",
+    "tags": ["identity", "domain-management", "enterprise-only", "difficulty-2"],
+    "ref": "domain-management"
+  },
+  {
+    "id": "identity-033",
+    "domain": "identity",
+    "difficulty": 2,
+    "question": "Your Enterprise organization owner wants to claim an existing multi-member workspace that was independently created using your company's now-verified domain. Which condition must be met, beyond the 14-day verification period?",
+    "questionJa": "あなたのEnterprise組織のオーナーが、自社の確認済みドメインを使って独立して作成された既存の複数メンバーワークスペースをclaimしたいと考えています。14日間の確認期間に加えて、どの条件が満たされる必要がありますか？",
+    "choices": [
+      "No additional condition; the 14-day period alone is always sufficient for any workspace",
+      "The workspace must first be converted into a single-member workspace",
+      "At least one current owner of that workspace must use an email address belonging to the verified domain",
+      "The workspace must already be using SCIM provisioning"
+    ],
+    "choicesJa": [
+      "追加条件はなく、複数メンバーワークスペースであっても14日間の期間だけで常に十分である",
+      "そのワークスペースはまず単一メンバーワークスペースに変換される必要がある",
+      "そのワークスペースの現オーナーのうち少なくとも1人が、確認済みドメインに属するメールアドレスを使用している必要がある",
+      "そのワークスペースは既にSCIMプロビジョニングを使用している必要がある"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: 複数メンバーワークスペースをclaimするには、14日間の確認期間に加え、作成者のメールアドレスがそのドメインに属していること、かつ現オーナーの少なくとも1人がそのドメインのメールアドレスを使用していることが条件となる。\n誤答A(14日間だけで常に十分)が誤りの理由: 事実誤り。複数メンバーワークスペースの場合は14日間の経過に加えて追加のオーナー条件が必要である。\n誤答B(単一メンバーワークスペースに変換が必要)が誤りの理由: 事実誤り。変換の必要はなく、複数メンバーワークスペースのまま特定のオーナー条件を満たせばclaim可能である。\n誤答D(SCIMを使用している必要がある)が誤りの理由: 類似機能の混同。SCIMの利用有無はドメインclaimの条件とは無関係。\n出典: domain-management",
+    "tags": ["identity", "domain-management", "enterprise-only", "difficulty-2"],
+    "ref": "domain-management"
+  },
+  {
+    "id": "identity-034",
+    "domain": "identity",
+    "difficulty": 2,
+    "question": "A Business Plan admin verifies a domain purely to enable SAML SSO for their single workspace. Can they also use this to claim other unmanaged workspaces across the organization the way an Enterprise organization owner would?",
+    "questionJa": "Businessプランの管理者が、自分の単一ワークスペースでSAML SSOを有効化する目的だけでドメインを確認しました。この管理者は、Enterprise組織オーナーと同じように、組織全体の他の未管理ワークスペースをclaimすることもできますか？",
+    "choices": [
+      "Yes, basic domain verification for SAML automatically grants organization-wide claim rights",
+      "Yes, but only for workspaces created in the last 30 days",
+      "No, that broader organization-level domain management capability (including claiming) is exclusive to Enterprise",
+      "No, because Business Plan workspaces cannot verify any domain at all"
+    ],
+    "choicesJa": [
+      "はい、SAML用の基本的なドメイン確認により、組織全体のclaim権限が自動的に付与される",
+      "はい、ただし過去30日以内に作成されたワークスペースに限られる",
+      "いいえ、claimを含む組織レベルの広範なドメイン管理機能はEnterprise限定である",
+      "いいえ、Businessプランのワークスペースはそもそもいかなるドメインも確認できないため"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: BusinessプランでのSAML用の基本的なドメイン確認と、組織レベルの高度なドメイン管理(未管理ワークスペースのclaim等)は別物であり、後者はEnterprise限定機能である。\n誤答A(自動的に組織全体のclaim権限が付与)が誤りの理由: プラン違い。SAML用の基本的なドメイン確認だけでは組織レベルのclaim機能は付与されない。\n誤答B(過去30日以内のワークスペースに限り)が誤りの理由: 事実誤り。そのような期間限定の例外は文書化されておらず、根本的にBusinessプランではこの機能自体が利用できない。\n誤答D(Businessはドメイン確認自体ができない)が誤りの理由: 事実誤り。BusinessプランでもSAML設定目的の基本的なドメイン確認は可能であり、「いかなるドメインも確認できない」は誤り。\n出典: domain-management, saml-sso-configuration, pricing",
+    "tags": ["identity", "domain-management", "business-plus", "enterprise-only", "difficulty-2"],
+    "ref": "domain-management"
+  },
+  {
+    "id": "identity-035",
+    "domain": "identity",
+    "difficulty": 1,
+    "question": "Your Enterprise organization owner mentions the \"Managed Users\" dashboard as a way to view and manage users across your verified domain. Which plan provides this dashboard?",
+    "questionJa": "あなたのEnterprise組織のオーナーが、確認済みドメイン全体のユーザーを閲覧・管理する手段として「Managed Users(管理対象ユーザー)」ダッシュボードについて言及しました。このダッシュボードを提供するのはどのプランですか？",
+    "choices": [
+      "Business Plan",
+      "Plus Plan",
+      "Enterprise Plan",
+      "Free Plan"
+    ],
+    "choicesJa": [
+      "Businessプラン",
+      "Plusプラン",
+      "Enterpriseプラン",
+      "Freeプラン"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: Managed Users(管理対象ユーザー)ダッシュボードはEnterpriseプラン限定の機能であり、確認済みドメイン内のユーザー情報の閲覧や変更が可能になる。\n誤答A(Businessプラン)が誤りの理由: プラン違い。Businessプランでは基本的なドメイン確認は可能だが、Managed Usersダッシュボードのような組織レベルの管理機能は提供されない。\n誤答B(Plusプラン)が誤りの理由: プラン違い。PlusプランではSAML SSOすら提供されず、Managed Usersのような高度な管理機能はなおさら対象外。\n誤答D(Freeプラン)が誤りの理由: プラン違い。Freeプランではドメイン確認自体が利用できず、Managed Usersダッシュボードとは無縁である。\n出典: domain-management, pricing",
+    "tags": ["identity", "domain-management", "managed-users", "enterprise-only", "difficulty-1"],
+    "ref": "domain-management"
+  }
+]

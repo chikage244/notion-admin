@@ -1,1 +1,347 @@
-[]
+[
+  {
+    "id": "plans-001",
+    "domain": "plans",
+    "difficulty": 1,
+    "question": "A small startup on the Free plan wants to invite outside contractors as guests to review a project page. How many external guests can they add before needing to upgrade?",
+    "questionJa": "Freeプランを利用しているスタートアップが、外部の業務委託先をゲストとしてプロジェクトページに招待したいと考えています。アップグレードなしで招待できる外部ゲストの人数上限はいくつですか？",
+    "choices": [
+      "Up to 10 guests",
+      "Up to 50 guests",
+      "Unlimited guests",
+      "Guests are not allowed on the Free plan"
+    ],
+    "choicesJa": [
+      "最大10人まで",
+      "最大50人まで",
+      "無制限",
+      "Freeプランではゲストを招待できない"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: pricingページの機能比較表によると、Freeプランの外部ゲスト数上限(External Guest Limit)は10人であり、Plus以上では無制限になる。\n誤答B(不正解)が誤りの理由: プラン違い。50人という上限はどのプランにも存在しない架空の数値。\n誤答C(不正解)が誤りの理由: プラン違い。無制限になるのはPlus以上のプランであり、Freeではない。\n誤答D(不正解)が誤りの理由: プラン違い。Freeプランでもゲスト招待自体は可能で、上限が10人あるだけである。\n出典: pricing (\"External Guest Limit\")",
+    "tags": ["plans", "free-tier", "difficulty-1"],
+    "ref": "pricing"
+  },
+  {
+    "id": "plans-002",
+    "domain": "plans",
+    "difficulty": 1,
+    "question": "Your company is currently on the Business plan and wants to enable SAML single sign-on (SSO) for all members. Is this possible without upgrading?",
+    "questionJa": "貴社は現在Businessプランを利用しており、全メンバーに対してSAMLシングルサインオン(SSO)を有効化したいと考えています。アップグレードせずに実現できますか？",
+    "choices": [
+      "No, SAML SSO requires the Enterprise plan only",
+      "Yes, SAML SSO is available starting on the Business plan",
+      "No, SAML SSO requires a separate paid add-on regardless of plan",
+      "Yes, but only for guests, not full members"
+    ],
+    "choicesJa": [
+      "いいえ、SAML SSOはEnterpriseプラン限定である",
+      "はい、SAML SSOはBusinessプラン以上で利用できる",
+      "いいえ、プランに関わらずSAML SSOには別途有償アドオンが必要である",
+      "はい、ただしゲストのみが対象でフルメンバーは対象外である"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: pricingページとsaml-sso-configurationの両方で、SAML SSOはBusinessプラン以上で利用可能と明記されている。\n誤答A(不正解)が誤りの理由: プラン違い。SCIMプロビジョニングはEnterprise限定だが、SAML SSO自体はBusinessから利用できる点を混同している。\n誤答C(不正解)が誤りの理由: 類似機能の混同。SAML SSOは対象プランに含まれる機能であり、追加の有償アドオンという事実はない。\n誤答D(不正解)が誤りの理由: スコープ違い。SSOはゲストではなくメンバー(フルアクセスを持つワークスペースのユーザー)のログイン認証を扱う仕組みである。\n出典: pricing, saml-sso-configuration",
+    "tags": ["plans", "business-plus", "difficulty-1"],
+    "ref": "pricing"
+  },
+  {
+    "id": "plans-003",
+    "domain": "plans",
+    "difficulty": 1,
+    "question": "An Enterprise admin wants to know which plan first introduces the ability to export a workspace as a PDF. Which is the correct minimum plan?",
+    "questionJa": "Enterprise管理者が、ワークスペースをPDFとしてエクスポートできる機能が最初に導入される最低プランを知りたいと考えています。正しい最低プランはどれですか？",
+    "choices": [
+      "Free",
+      "Business",
+      "Plus",
+      "Enterprise"
+    ],
+    "choicesJa": [
+      "Free",
+      "Business",
+      "Plus",
+      "Enterprise"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: pricingページの比較表によれば、PDFエクスポートはPlusプラン以上で提供され、Freeプランでは提供されない。\n誤答A(不正解)が誤りの理由: プラン違い。FreeプランではPDFエクスポートを含む有償エクスポート機能は提供されない。\n誤答B(不正解)が誤りの理由: プラン違い。Businessは条件を満たすが「最初に導入される」最低プランではなく、Plusから既に利用可能である。\n誤答D(不正解)が誤りの理由: プラン違い。Enterpriseも利用可能だが最低プランではない。\n出典: pricing",
+    "tags": ["plans", "plus-tier", "difficulty-1"],
+    "ref": "pricing"
+  },
+  {
+    "id": "plans-004",
+    "domain": "plans",
+    "difficulty": 2,
+    "question": "You are comparing plans for a mid-sized company that needs permission groups to manage access by department, plus granular database-level permissions. Which is the minimum plan that provides both features?",
+    "questionJa": "部署ごとのアクセス管理に権限グループを使い、さらに粒度の高いデータベースレベルの権限も必要とする中規模企業向けにプランを比較しています。この両方の機能を提供する最低プランはどれですか？",
+    "choices": [
+      "Plus",
+      "Enterprise",
+      "Free with an add-on purchase",
+      "Business"
+    ],
+    "choicesJa": [
+      "Plus",
+      "Enterprise",
+      "Freeにアドオンを追加購入したプラン",
+      "Business"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: pricingページの比較表で、Permission GroupsとGranular database permissionsはいずれもBusinessプラン以上で提供されると明記されている。\n誤答A(不正解)が誤りの理由: プラン違い。Plusでは権限グループも粒度の高いDB権限も提供されない。\n誤答B(不正解)が誤りの理由: プラン違い。Enterpriseでも利用できるが、Businessから既に提供されているため最低プランではない。\n誤答C(不正解)が誤りの理由: プラン違い。Notionにはそのようなアドオン購入によるFreeプラン拡張の仕組みは存在しない。\n出典: pricing",
+    "tags": ["plans", "business-plus", "difficulty-2"],
+    "ref": "pricing"
+  },
+  {
+    "id": "plans-005",
+    "domain": "plans",
+    "difficulty": 2,
+    "question": "A workspace owner on the Business plan wants to enable SCIM-based automatic user provisioning with their identity provider. What should you tell them?",
+    "questionJa": "Businessプランのワークスペースオーナーが、IDプロバイダーと連携したSCIMによる自動ユーザープロビジョニングを有効化したいと相談してきました。どう伝えるべきですか？",
+    "choices": [
+      "SCIM provisioning requires upgrading to the Enterprise plan",
+      "SCIM provisioning is available on Business as long as SAML SSO is already configured",
+      "SCIM provisioning is available on Business but requires a separate SCIM license purchase",
+      "SCIM provisioning is available on all paid plans including Plus"
+    ],
+    "choicesJa": [
+      "SCIMプロビジョニングの利用にはEnterpriseプランへのアップグレードが必要である",
+      "SAML SSOが設定済みであればBusinessプランでもSCIMプロビジョニングを利用できる",
+      "BusinessプランでもSCIMプロビジョニングは利用できるが、別途SCIMライセンスの購入が必要である",
+      "Plusを含む全ての有料プランでSCIMプロビジョニングを利用できる"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: pricingページとprovision-users-and-groups-with-scimの両方で、SCIMプロビジョニングはEnterpriseプラン限定の機能と明記されている。\n誤答B(不正解)が誤りの理由: プラン違い。SAML SSOの設定有無に関わらず、SCIMはEnterprise限定であり、Businessでは利用できない。SAMLとSCIMの役割を混同したひっかけ。\n誤答C(不正解)が誤りの理由: 類似機能の混同。SCIMはBusinessプランでは機能自体が提供されておらず、ライセンス追加購入で解決する話ではない。\n誤答D(不正解)が誤りの理由: プラン違い。Plusを含む下位プランではSCIMは一切提供されない。\n出典: pricing, provision-users-and-groups-with-scim",
+    "tags": ["plans", "enterprise-only", "difficulty-2"],
+    "ref": "pricing"
+  },
+  {
+    "id": "plans-006",
+    "domain": "plans",
+    "difficulty": 2,
+    "question": "Your company wants Workspace Analytics with separate Members, Content, AI, and Search tabs to understand adoption across the organization. Which plan is required?",
+    "questionJa": "貴社では、組織全体での利用状況を把握するためにMembers/Content/AI/Searchの各タブを備えたWorkspace Analyticsを利用したいと考えています。必要なプランはどれですか？",
+    "choices": [
+      "Business, since basic analytics are already included there",
+      "Enterprise, since full Workspace Analytics is an Enterprise-only feature",
+      "Plus, since page analytics upgrade automatically as the team grows",
+      "Any plan, since analytics tabs are unlocked per-member, not per-workspace"
+    ],
+    "choicesJa": [
+      "Businessでも基本的な分析機能は含まれているため、Businessで十分である",
+      "Enterprise。フルのWorkspace AnalyticsはEnterprise限定の機能である",
+      "Plus。ページ分析はチームの成長に応じて自動的にアップグレードされる",
+      "分析タブはワークスペース単位ではなくメンバー単位で解放されるため、どのプランでもよい"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: workspace-analyticsおよびpricingページの記載により、Members/Content/AI/Searchタブを含む完全なWorkspace AnalyticsはEnterprise限定の機能である。\n誤答A(不正解)が誤りの理由: プラン違い。Businessには基本的なページ閲覧分析(Advanced Page Analytics含む)はあるが、Workspace Analytics全体は含まれない。\n誤答C(不正解)が誤りの理由: プラン違い。Plusのようなプランでプランが自動的にアップグレードされる仕組みは存在しない。\n誤答D(不正解)が誤りの理由: スコープ違い。Workspace Analyticsはプラン(ワークスペース)単位で提供の可否が決まる機能であり、メンバー単位で個別に解放されるものではない。\n出典: workspace-analytics, pricing",
+    "tags": ["plans", "enterprise-only", "difficulty-2"],
+    "ref": "pricing"
+  },
+  {
+    "id": "plans-007",
+    "domain": "plans",
+    "difficulty": 2,
+    "question": "A Business plan admin wants Notion AI to have zero data retention for LLM processing, matching what they've heard about the Enterprise plan. What should they be told?",
+    "questionJa": "Businessプランの管理者が、Enterpriseプランで実現できると聞いたNotion AIのLLM処理におけるゼロデータ保持を、自社でも実現したいと相談してきました。どう伝えるべきですか？",
+    "choices": [
+      "Business already provides zero data retention, same as Enterprise",
+      "Data retention settings only apply to Free and Plus, not Business or Enterprise",
+      "Zero data retention requires upgrading to Enterprise; Business retains AI data for 30 days",
+      "Zero data retention can be enabled on Business via a workspace security setting"
+    ],
+    "choicesJa": [
+      "BusinessでもEnterpriseと同様に既にゼロデータ保持が提供されている",
+      "データ保持設定はFreeとPlusにのみ適用され、BusinessとEnterpriseには適用されない",
+      "ゼロデータ保持にはEnterpriseへのアップグレードが必要であり、Businessでは30日間のデータ保持となる",
+      "ワークスペースのセキュリティ設定を変更すればBusinessでもゼロデータ保持を有効化できる"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: pricingページのAIデータ保持(LLM)の比較によれば、Free/Plus/Businessはいずれも30日保持であり、ゼロ保持はEnterpriseのみで提供される。\n誤答A(不正解)が誤りの理由: プラン違い。ゼロデータ保持はEnterprise限定であり、Businessは30日保持のままである。\n誤答B(不正解)が誤りの理由: プラン違い。データ保持設定は全プランに適用される概念であり、Business・Enterpriseにも明確な数値(30日/ゼロ)が設定されている。\n誤答D(不正解)が誤りの理由: プラン違い。単なる設定変更でプランの制限を超えることはできず、ゼロ保持はEnterprise契約自体に紐づく機能である。\n出典: pricing",
+    "tags": ["plans", "enterprise-only", "difficulty-2"],
+    "ref": "pricing"
+  },
+  {
+    "id": "plans-008",
+    "domain": "plans",
+    "difficulty": 3,
+    "question": "A prospective customer says: \"We just need audit logs and admin content search, but we want to stay on Business to save costs. We'll add Enterprise-only Security & Compliance connections like SIEM later if needed.\" Which statement correctly evaluates this plan?",
+    "questionJa": "見込み顧客が「監査ログと管理者コンテンツ検索さえあればよく、コスト削減のためBusinessプランのままにしたい。SIEMのようなEnterprise限定のセキュリティ&コンプライアンス連携は必要になったら後で追加する」と言っています。この計画を正しく評価する記述はどれですか？",
+    "choices": [
+      "The plan works: audit logs, admin content search, and SIEM connections can all be added to Business later as paid add-ons",
+      "The plan partially works: audit logs are available on Business, but admin content search and SIEM require Enterprise",
+      "The plan works for audit logs and admin content search, since those are available starting on Business, but SIEM connections do require Enterprise",
+      "The plan fails: audit logs, admin content search, and Security & Compliance connections (SIEM/DLP) are all Enterprise-only features, so Business cannot provide any of them"
+    ],
+    "choicesJa": [
+      "その計画は成立する。監査ログ・管理者コンテンツ検索・SIEM連携はいずれも後からBusinessに有償アドオンとして追加できる",
+      "部分的に成立する。監査ログはBusinessで利用できるが、管理者コンテンツ検索とSIEMにはEnterpriseが必要である",
+      "監査ログと管理者コンテンツ検索についてはBusinessから利用できるため計画は成立するが、SIEM連携のみEnterpriseが必要である",
+      "その計画は成立しない。監査ログ・管理者コンテンツ検索・セキュリティ&コンプライアンス連携(SIEM/DLP)はいずれもEnterprise限定機能であり、Businessではどれも提供されない"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: pricingページの比較表により、Audit log・Admin content search・Security & Compliance connections(DLP, SIEM等)はいずれもEnterprise限定であり、Businessでは3つとも提供されない。\n誤答A(不正解)が誤りの理由: プラン違い。Notionにはこれらの機能をBusinessに後付けする有償アドオンの仕組みは存在しない。いずれもEnterprise契約自体が必要。\n誤答B(不正解)が誤りの理由: プラン違い。監査ログもBusinessでは提供されず、Enterprise限定である。\n誤答C(不正解)が誤りの理由: プラン違い。監査ログと管理者コンテンツ検索もEnterprise限定機能であり、Businessから利用できるという前提が誤り。\n出典: pricing",
+    "tags": ["plans", "enterprise-only", "difficulty-3"],
+    "ref": "pricing"
+  },
+  {
+    "id": "plans-009",
+    "domain": "plans",
+    "difficulty": 2,
+    "question": "You are auditing how long deleted page content remains recoverable via page history on each plan tier. Which pairing of plan and retention period is correct?",
+    "questionJa": "各プランでページ履歴によって削除されたコンテンツをどのくらいの期間復元できるかを監査しています。プランと保持期間の組み合わせとして正しいものはどれですか？",
+    "choices": [
+      "Free: 7 days, Plus: 30 days, Business: 90 days, Enterprise: Unlimited",
+      "Free: 30 days, Plus: 7 days, Business: 90 days, Enterprise: Unlimited",
+      "Free: 7 days, Plus: 90 days, Business: 30 days, Enterprise: Unlimited",
+      "Free: 7 days, Plus: 30 days, Business: Unlimited, Enterprise: Unlimited"
+    ],
+    "choicesJa": [
+      "Free: 7日、Plus: 30日、Business: 90日、Enterprise: 無制限",
+      "Free: 30日、Plus: 7日、Business: 90日、Enterprise: 無制限",
+      "Free: 7日、Plus: 90日、Business: 30日、Enterprise: 無制限",
+      "Free: 7日、Plus: 30日、Business: 無制限、Enterprise: 無制限"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: pricingページのPage History項目により、Free 7日/Plus 30日/Business 90日/Enterprise 無制限という段階的な数値が明記されている。\n誤答B(不正解)が誤りの理由: プラン違い(数値の入れ替え)。FreeとPlusの日数が逆になっている。\n誤答C(不正解)が誤りの理由: プラン違い(数値の入れ替え)。PlusとBusinessの日数が逆になっている。\n誤答D(不正解)が誤りの理由: プラン違い。無制限保持が提供されるのはEnterpriseのみであり、Businessは90日間という有限の保持期間である。\n出典: pricing (\"Page History\")",
+    "tags": ["plans", "free-tier", "difficulty-2"],
+    "ref": "pricing"
+  },
+  {
+    "id": "plans-010",
+    "domain": "plans",
+    "difficulty": 1,
+    "question": "A Free plan workspace has grown and now needs an unlimited number of external guests on shared pages. Which is the minimum plan that removes the guest cap?",
+    "questionJa": "Freeプランで運用していたワークスペースが成長し、共有ページに無制限の外部ゲストを追加できるようにしたいと考えています。ゲスト上限を撤廃できる最低プランはどれですか？",
+    "choices": [
+      "Business",
+      "Plus",
+      "Enterprise",
+      "Free plan already allows unlimited guests once verified"
+    ],
+    "choicesJa": [
+      "Business",
+      "Plus",
+      "Enterprise",
+      "Free プランでも本人確認さえ済ませれば無制限にゲストを招待できる"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: pricingページのExternal Guest Limitにより、Freeは10人までだがPlus以上では無制限になると明記されている。\n誤答A(不正解)が誤りの理由: プラン違い。Businessも無制限だが、その条件を満たす最低プランはPlusであり、Businessではない。\n誤答C(不正解)が誤りの理由: プラン違い。Enterpriseも無制限だが最低プランではない。\n誤答D(不正解)が誤りの理由: プラン違い。Freeプランには本人確認による上限撤廃という仕組みはなく、常に10人が上限である。\n出典: pricing (\"External Guest Limit\")",
+    "tags": ["plans", "plus-tier", "difficulty-1"],
+    "ref": "pricing"
+  },
+  {
+    "id": "plans-011",
+    "domain": "plans",
+    "difficulty": 2,
+    "question": "An admin is deciding between Business and Enterprise and asks whether private teamspaces are available on Business. What is the correct answer?",
+    "questionJa": "管理者がBusinessとEnterpriseのどちらを選ぶか検討しており、非公開(Private)チームスペースがBusinessプランで利用できるかを質問してきました。正しい答えはどれですか？",
+    "choices": [
+      "No, private teamspaces are Enterprise-only",
+      "No, only Open and Closed teamspaces exist regardless of plan",
+      "Yes, private teamspaces are available starting on the Business plan",
+      "Yes, but only for the default teamspace, not additional ones"
+    ],
+    "choicesJa": [
+      "いいえ、非公開チームスペースはEnterprise限定である",
+      "いいえ、プランに関わらずOpenとClosedの2種類しか存在しない",
+      "はい、非公開チームスペースはBusinessプラン以上で利用できる",
+      "はい、ただしデフォルトチームスペースに限られ、追加のチームスペースでは使えない"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: pricingページとintro-to-teamspacesの記載により、Private teamspacesはBusinessプラン以上で利用可能な機能である。\n誤答A(不正解)が誤りの理由: プラン違い。Private teamspacesはEnterprise限定ではなく、Businessから既に利用できる。\n誤答B(不正解)が誤りの理由: 類似機能の混同。Open/Closedに加えてPrivateという第三の可視性レベルがBusiness以上で存在する。\n誤答D(不正解)が誤りの理由: スコープ違い。Private設定はデフォルトチームスペースに限定されず、任意のチームスペースに適用できる。\n出典: pricing, intro-to-teamspaces",
+    "tags": ["plans", "business-plus", "difficulty-2"],
+    "ref": "pricing"
+  },
+  {
+    "id": "plans-012",
+    "domain": "plans",
+    "difficulty": 1,
+    "question": "A workspace owner invites a freelance designer as a temporary member for a 3-month project. How does this affect the workspace's paid seat count?",
+    "questionJa": "ワークスペースオーナーが、3か月のプロジェクトのためにフリーランスのデザイナーを一時メンバー(Temporary Member)として招待しました。これはワークスペースの有料シート数にどう影響しますか？",
+    "choices": [
+      "It adds one paid seat, the same as a regular member",
+      "It consumes half a paid seat, prorated by duration",
+      "It consumes a paid seat only if the project lasts longer than 30 days",
+      "It does not consume a paid seat"
+    ],
+    "choicesJa": [
+      "通常メンバーと同様に有料シートが1つ追加される",
+      "期間に応じて有料シートの半分が消費される",
+      "プロジェクトが30日を超える場合のみ有料シートが消費される",
+      "有料シートは消費されない"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: add-members-admins-guests-and-groupsおよびwhos-who-in-a-workspaceにより、一時メンバー(Temporary Member)は最大1年間の期限付きアクセスを付与されるが有料シートを消費しないと明記されている。\n誤答A(不正解)が誤りの理由: 類似機能の混同。通常メンバーは有料シートを消費するが、一時メンバーはRestricted Memberとは異なりシート課金の対象外である。\n誤答B(不正解)が誤りの理由: プラン(課金方式)違い。Notionの請求は日割りのシート消費という仕組みではなく、一時メンバーは単純にシート非対象である。\n誤答C(不正解)が誤りの理由: プラン(課金方式)違い。期間の長さ(30日等)によってシート課金の有無が変わるという条件付きの仕組みは存在しない。\n出典: add-members-admins-guests-and-groups, whos-who-in-a-workspace",
+    "tags": ["plans", "difficulty-1"],
+    "ref": "add-members-admins-guests-and-groups"
+  },
+  {
+    "id": "plans-013",
+    "domain": "plans",
+    "difficulty": 1,
+    "question": "An Enterprise workspace has both regular Members and Restricted Members. How does a Restricted Member's presence affect billing compared to a regular Member?",
+    "questionJa": "Enterpriseワークスペースには通常のメンバーとRestricted Member(制限付きメンバー)の両方が存在します。Restricted Memberの存在は通常メンバーと比べて課金にどう影響しますか？",
+    "choices": [
+      "Restricted Members are billed the same as a regular paid seat",
+      "Restricted Members never count toward billing, like guests",
+      "Restricted Members are billed at half the rate of a regular member",
+      "Restricted Members are billed only if they join more than 3 teamspaces"
+    ],
+    "choicesJa": [
+      "Restricted Memberは通常の有料シートと同様に課金される",
+      "Restricted Memberはゲストと同様に課金対象に一切ならない",
+      "Restricted Memberは通常メンバーの半額で課金される",
+      "Restricted Memberは3つ以上のチームスペースに参加した場合のみ課金される"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: whos-who-in-a-workspaceにより、Restricted Memberは「通常メンバーの追加と同様に課金に影響する」、つまり有料シートとして扱われると明記されている。\n誤答B(不正解)が誤りの理由: ロール違い。Restricted Memberはゲストとは異なるロールであり、ゲストが無償である一方Restricted Memberは有料シートとして課金される。\n誤答C(不正解)が誤りの理由: プラン(課金方式)違い。半額課金のような特別料金体系は存在せず、通常メンバーと同額の扱いである。\n誤答D(不正解)が誤りの理由: プラン(課金方式)違い。参加チームスペース数によって課金が発生するかどうかが変わる仕組みは存在しない。\n出典: whos-who-in-a-workspace",
+    "tags": ["plans", "enterprise-only", "difficulty-1"],
+    "ref": "whos-who-in-a-workspace"
+  },
+  {
+    "id": "plans-014",
+    "domain": "plans",
+    "difficulty": 2,
+    "question": "A finance team is reconciling the monthly bill and notices guests, temporary members, and Restricted Members all listed in the workspace's people list. Which of these correctly reflects who consumes a paid seat?",
+    "questionJa": "経理チームが月次請求を確認しており、ワークスペースの人物一覧にゲスト・一時メンバー・Restricted Memberがすべて表示されているのに気づきました。誰が有料シートを消費するかを正しく反映しているのはどれですか？",
+    "choices": [
+      "Only guests consume a paid seat; temporary members and Restricted Members do not",
+      "Restricted Members consume a paid seat; guests and temporary members do not",
+      "Guests and temporary members consume a paid seat; Restricted Members do not",
+      "All three consume a paid seat because they all appear in the people list"
+    ],
+    "choicesJa": [
+      "ゲストのみが有料シートを消費し、一時メンバーとRestricted Memberは消費しない",
+      "Restricted Memberが有料シートを消費し、ゲストと一時メンバーは消費しない",
+      "ゲストと一時メンバーが有料シートを消費し、Restricted Memberは消費しない",
+      "3者とも人物一覧に表示されるため、すべて有料シートを消費する"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: add-members-admins-guests-and-groupsとwhos-who-in-a-workspaceにより、ゲストは無償・一時メンバーは有料シート非消費だが、Restricted Memberは通常メンバーと同様に有料シートを消費すると明記されている。\n誤答A(不正解)が誤りの理由: ロール違い。ゲストは課金対象ではなく、逆にRestricted Memberは課金対象であるという関係を取り違えている。\n誤答C(不正解)が誤りの理由: ロール違い。ゲストと一時メンバーはいずれも無償であり、有料シートを消費するのはRestricted Memberの方である。\n誤答D(不正解)が誤りの理由: スコープ違い。人物一覧に表示されることと課金対象になることは別の概念であり、すべてが課金対象という前提が誤り。\n出典: add-members-admins-guests-and-groups, whos-who-in-a-workspace",
+    "tags": ["plans", "enterprise-only", "difficulty-2"],
+    "ref": "whos-who-in-a-workspace"
+  },
+  {
+    "id": "plans-015",
+    "domain": "plans",
+    "difficulty": 3,
+    "question": "A workspace owner argues: \"Since guests, temporary members, and Restricted Members are all 'non-standard' member types, none of them should count toward our monthly bill.\" Which correction is accurate?",
+    "questionJa": "あるワークスペースオーナーが「ゲスト・一時メンバー・Restricted Memberはいずれも『標準ではないメンバー種別』なので、月額請求には一切カウントされないはずだ」と主張しています。正しい訂正はどれですか？",
+    "choices": [
+      "The owner is correct: none of the three types are billed under any plan",
+      "The owner is partially wrong: only temporary members are not billed; guests and Restricted Members are billed",
+      "The owner is partially wrong: guests and temporary members are not billed, but Restricted Members are billed the same as regular members",
+      "The owner is completely wrong: all three types are billed identically to regular members"
+    ],
+    "choicesJa": [
+      "オーナーの主張は正しい。3種別ともどのプランでも課金対象にならない",
+      "オーナーの主張は一部誤り。一時メンバーのみ課金対象にならず、ゲストとRestricted Memberは課金対象である",
+      "オーナーの主張は一部誤り。ゲストと一時メンバーは課金対象にならないが、Restricted Memberは通常メンバーと同様に課金対象である",
+      "オーナーの主張は完全に誤り。3種別とも通常メンバーと同様に課金対象である"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: add-members-admins-guests-and-groups(ゲストは無償、一時メンバーは有料シート非消費)とwhos-who-in-a-workspace(Restricted Memberは通常メンバーと同様に課金対象)を突き合わせると、Restricted Memberだけが例外的に課金対象になる。\n誤答A(不正解)が誤りの理由: ロール違い。Restricted Memberは「非標準」に見えても実際には通常メンバーと同じ課金ルールが適用される点を見落としている。\n誤答B(不正解)が誤りの理由: ロール違い。ゲストは無償であり、課金対象という前提が誤り。課金対象になるのはRestricted Memberである。\n誤答D(不正解)が誤りの理由: ロール違い。ゲストと一時メンバーはいずれも無償のロールであり、「全員が課金対象」という一般化は誤り。\n出典: add-members-admins-guests-and-groups, whos-who-in-a-workspace",
+    "tags": ["plans", "enterprise-only", "difficulty-3", "needs-verification"],
+    "ref": "whos-who-in-a-workspace"
+  }
+]

@@ -1,1 +1,347 @@
-[]
+[
+  {
+    "id": "integrations-001",
+    "domain": "integrations",
+    "difficulty": 1,
+    "question": "You are a regular Member (not a Workspace Owner) in a Notion workspace on the Business plan. A teammate asks whether you are allowed to add a new connection to the workspace under Settings → Connections. What is the correct answer?",
+    "questionJa": "あなたはBusinessプランのワークスペースで、Workspace Ownerではない通常のMemberです。同僚から「設定 → 連携(Connections)から新しい連携をワークスペースに追加できるか」と聞かれました。正しい回答はどれですか？",
+    "choices": [
+      "Yes — both Members and Workspace owners can add connections to a workspace",
+      "No — only Workspace Owners can ever add a connection, regardless of plan",
+      "No — adding connections requires Membership Admin privileges specifically",
+      "Yes, but only if the workspace is on the Enterprise plan"
+    ],
+    "choicesJa": [
+      "できる。MemberとWorkspace Ownerの両方がワークスペースに連携を追加できる",
+      "できない。プランに関わらず、連携の追加は常にWorkspace Ownerのみ可能",
+      "できない。連携の追加にはMembership Adminの権限が必要",
+      "できるが、それはワークスペースがEnterpriseプランの場合のみ"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: 公式ヘルプは「Both Members and Workspace owners can add connections to a workspace in Settings → Connections」と明記しており、通常のMemberも連携の追加が可能。プランによって「追加できるかどうか」自体は制限されない。\n誤答B(不正解)が誤りの理由: ロール違い。Workspace Owner限定という誤解は、後述する「承認済みリスト化」「ページ単位のオーナー限定管理」というEnterprise限定の「制御」機能と、基本的な「追加」操作を混同している。\n誤答C(不正解)が誤りの理由: ロール違い。Membership Adminという特別な権限区分は連携追加の要件になっていない。\n誤答D(不正解)が誤りの理由: プラン違い。連携の追加自体は全プランのMember/Ownerに開放されており、Enterprise限定ではない。\n出典: add-and-manage-connections-with-the-api",
+    "tags": ["integrations", "connections", "roles", "free-tier", "difficulty-1"],
+    "ref": "add-and-manage-connections-with-the-api"
+  },
+  {
+    "id": "integrations-002",
+    "domain": "integrations",
+    "difficulty": 2,
+    "question": "A workspace owner at a Business-plan company has configured a specific connection so that 'Who can manage page access' is set to 'Workspace owners' only. A regular Member then tries to disconnect that connection from a page using the ••• menu. What happens?",
+    "questionJa": "Businessプランの企業で、あるWorkspace Ownerが特定の連携について「ページアクセスを管理できるユーザー」を「Workspace owners」のみに設定しました。通常のMemberがそのページで•••メニューからその連携を切断しようとすると、どうなりますか？",
+    "choices": [
+      "The Member can still disconnect it, because disconnecting is always allowed for any Member",
+      "The Member cannot connect or disconnect it from the page — only workspace owners can take that action",
+      "The Member can disconnect it only if they are also in a permission group with edit access",
+      "The Member can disconnect it, but only during a 24-hour grace period after the restriction is set"
+    ],
+    "choicesJa": [
+      "常にどのMemberでも切断操作は許可されているため、そのMemberは切断できる",
+      "そのMemberはページから連携を接続も切断もできない。その操作ができるのはWorkspace ownerのみ",
+      "編集権限を持つ権限グループに所属している場合に限り切断できる",
+      "切断はできるが、制限設定後24時間の猶予期間内に限られる"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: 公式ヘルプは「When only workspace owners are permitted to manage access, members won't be able to take this action(connect or disconnect)」と明記している。ページ単位の管理権限をオーナー限定にすると、Memberは接続・切断いずれの操作もできなくなる。\n誤答A(不正解)が誤りの理由: ロール違い。「常に許可される」という前提が誤りで、オーナー限定設定がされている場合はMemberの操作は明確にブロックされる。\n誤答C(不正解)が誤りの理由: 類似機能の混同。権限グループへの所属は、この連携アクセス管理の可否とは無関係であり、そのような例外規定は存在しない。\n誤答D(不正接)が誤りの理由: 数値の創作。「24時間の猶予期間」という概念は出典に存在しない。\n出典: add-and-manage-connections-with-the-api",
+    "tags": ["integrations", "connections", "enterprise-only", "roles", "difficulty-2"],
+    "ref": "add-and-manage-connections-with-the-api"
+  },
+  {
+    "id": "integrations-003",
+    "domain": "integrations",
+    "difficulty": 3,
+    "question": "Your workspace has a public connection already added workspace-wide, but it has not yet been given access to any pages. A Member opens a project page and wants the connection's automation to read that page's content. What must happen first, according to Notion's connection permission model?",
+    "questionJa": "あなたのワークスペースには、すでにワークスペース全体に追加済みの公開連携(public connection)がありますが、まだどのページへのアクセスも許可していません。Memberがプロジェクトページを開き、その連携の自動化にページ内容を読み取らせたいと考えています。Notionの連携権限モデルに従うと、まず何が必要ですか？",
+    "choices": [
+      "Nothing — a workspace-wide connection automatically has access to every existing and future page",
+      "The connection must be individually added to that specific page via the page's ••• menu before it can act there",
+      "The workspace owner must re-invite the connection as a new integration from the Notion API dashboard",
+      "The page must first be moved into a teamspace that the connection is scoped to at creation time"
+    ],
+    "choicesJa": [
+      "何も不要。ワークスペース全体に追加された連携は、既存・将来のすべてのページへ自動的にアクセスできる",
+      "そのページの•••メニューから、連携を個別にそのページへ追加する必要がある。それをして初めてそのページで動作できる",
+      "Workspace OwnerがNotion APIダッシュボードから連携を新規インテグレーションとして再招待する必要がある",
+      "ページは、作成時点でその連携のスコープに含まれるチームスペースへ先に移動する必要がある"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: 連携はワークスペースに追加されただけでは各ページを操作できず、「Connections follow a sharing-based permission system」であり、実際に使うにはページの•••メニューから個別にそのページへ追加(activate)する必要がある。これはシェアリング権限と同様、ページ単位の明示的な許可が必要という設計。\n誤答A(不正解)が誤りの理由: スコープ違い。ワークスペースへの追加とページへのアクセス許可は別の操作であり、自動的に全ページへ波及するわけではない。\n誤答C(不正解)が誤りの理由: 類似機能の混同。既存の連携をページで使うのに、APIダッシュボードでの再招待という追加ステップは不要。\n誤答D(不正解)が誤りの理由: スコープ違い。連携のアクセスはページ単位で個別に許可するものであり、「作成時点のチームスペーススコープ」という仕組みは存在しない。\n出典: add-and-manage-connections-with-the-api",
+    "tags": ["integrations", "connections", "free-tier", "difficulty-3"],
+    "ref": "add-and-manage-connections-with-the-api"
+  },
+  {
+    "id": "integrations-004",
+    "domain": "integrations",
+    "difficulty": 2,
+    "question": "A Workspace Owner wants to see, in one place, all connections currently added to the workspace and control them centrally. Where should they go?",
+    "questionJa": "Workspace Ownerが、現在ワークスペースに追加されているすべての連携を一箇所で確認し、一元的に管理したいと考えています。どこを見ればよいですか？",
+    "choices": [
+      "The Audit Log, under the 'Integrations' event category",
+      "Workspace Analytics, under the 'Content' tab",
+      "Organization-level controls, under the 'Security' tab",
+      "Settings → Connections"
+    ],
+    "choicesJa": [
+      "監査ログの「連携(Integrations)」イベントカテゴリ",
+      "ワークスペース分析の「Content」タブ",
+      "組織レベルの管理の「Security」タブ",
+      "設定(Settings) → 連携(Connections)"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: 連携の追加・管理は「Settings → Connections」で行うと公式ヘルプに明記されている。ワークスペースオーナーはここで全ての連携を確認・管理できる。\n誤答A(不正解)が誤りの理由: 類似機能の混同。監査ログはイベントの記録を扱うものであり、連携の一覧管理画面ではない。\n誤答B(不正解)が誤りの理由: 類似機能の混同。Workspace AnalyticsのContentタブはページ閲覧等のコンテンツ分析用であり、連携管理の場所ではない。\n誤答C(不正解)が誤りの理由: スコープ違い。組織レベルの管理はEnterpriseの全社的なポリシー設定を扱うものであり、個別ワークスペースの連携一覧はSettings→Connectionsで行う。\n出典: add-and-manage-connections-with-the-api",
+    "tags": ["integrations", "connections", "free-tier", "difficulty-2"],
+    "ref": "add-and-manage-connections-with-the-api"
+  },
+  {
+    "id": "integrations-005",
+    "domain": "integrations",
+    "difficulty": 3,
+    "question": "In a workspace where the 'approved list of connections' restriction has NOT been enabled, a Member who is not a Workspace Owner wants to disconnect an internal connection from a page they can edit. Assuming no per-page 'workspace owners only' restriction has been set either, what is true?",
+    "questionJa": "「承認済みリスト」制限が有効化されておらず、かつページ単位の「Workspace owners限定」設定もされていないワークスペースで、Workspace OwnerではないMemberが、自分が編集可能なページから内部連携(internal connection)を切断したいと考えています。正しい記述はどれですか？",
+    "choices": [
+      "The Member cannot disconnect it because only Enterprise Workspace Owners can ever remove internal connections",
+      "The Member can hover over the connection's name on the page and press Disconnect",
+      "The Member must first ask an Owner to demote the connection from 'internal' to 'public' before disconnecting",
+      "Disconnecting is only possible from the Notion API developer dashboard, never from within a page"
+    ],
+    "choicesJa": [
+      "内部連携を削除できるのはEnterpriseのWorkspace Ownerのみであるため、そのMemberは切断できない",
+      "そのMemberはページ上で連携名にカーソルを合わせ、「Disconnect」を押せばよい",
+      "切断の前に、まずOwnerに連携を「internal」から「public」へ変更してもらう必要がある",
+      "切断はNotion APIの開発者ダッシュボードからのみ可能で、ページ内からは行えない"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: 制御(承認済みリスト化・オーナー限定化)が有効化されていない通常状態では、公式ヘルプの手順通り「hover over its name and then press Disconnect」でページから連携を切断できる。この操作にはEnterpriseや特別な権限は不要。\n誤答A(不正解)が誤りの理由: プラン違い/ロール違い。オーナー限定化はEnterpriseで「設定した場合のみ」適用される制御であり、デフォルトではMemberも切断できる。この設問はデフォルト状態を問うている点に注意。\n誤答C(不正解)が誤りの理由: 類似機能の混同。internal/publicという連携の種別変更は切断操作の前提条件ではない。\n誤答D(不正解)が誤りの理由: スコープ違い。切断はページの•••メニュー相当のUIから行うものであり、開発者ダッシュボード限定ではない。\n出典: add-and-manage-connections-with-the-api",
+    "tags": ["integrations", "connections", "free-tier", "difficulty-3"],
+    "ref": "add-and-manage-connections-with-the-api"
+  },
+  {
+    "id": "integrations-006",
+    "domain": "integrations",
+    "difficulty": 1,
+    "question": "Which of the following best describes the general permission philosophy behind Notion's API connections, according to Notion's documentation?",
+    "questionJa": "Notionの公式ドキュメントによると、NotionのAPI連携における一般的な権限の考え方を最もよく表しているのはどれですか？",
+    "choices": [
+      "Connections operate entirely outside of Notion's sharing model and can access any page by default",
+      "Connections always inherit full workspace-owner-level access once installed",
+      "Connections follow a permission system similar to Notion's page sharing permissions",
+      "Connections can only ever be added by the person who created the Notion workspace"
+    ],
+    "choicesJa": [
+      "連携はNotionの共有モデルの外側で完全に独立して動作し、デフォルトで任意のページにアクセスできる",
+      "連携はインストールされると常にWorkspace Owner相当のフルアクセス権を自動的に持つ",
+      "連携はNotionのページ共有権限と似た権限システムに従う",
+      "連携はワークスペースを作成した本人しか追加できない"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: 公式ヘルプは「Connections built with the API follow a similar permission system to the sharing permissions」と明記しており、連携はページ単位の明示的な許可を必要とするシェアリング権限と同様の設計である。\n誤答A(不正解)が誤りの理由: 類似機能の混同。連携はシェアリング権限モデルに従うのであり、モデルの外側で無制限アクセスを持つわけではない。\n誤答B(不正解)が誤りの理由: ロール違い。連携のアクセス範囲はページ単位で許可されたものに限られ、Workspace Owner相当の権限を自動的に得るわけではない。\n誤答D(不正解)が誤りの理由: ロール違い。連携の追加はワークスペース作成者に限らず、MemberとWorkspace Ownerの両方が行える。\n出典: add-and-manage-connections-with-the-api",
+    "tags": ["integrations", "connections", "free-tier", "difficulty-1"],
+    "ref": "add-and-manage-connections-with-the-api"
+  },
+  {
+    "id": "integrations-007",
+    "domain": "integrations",
+    "difficulty": 1,
+    "question": "Which plan is required to restrict a workspace's connections to an approved list, so that only pre-approved connections can be used at all?",
+    "questionJa": "ワークスペースの連携を「承認済みリスト」に制限し、事前に承認された連携しか使えないようにするには、どのプランが必要ですか？",
+    "choices": [
+      "Business",
+      "Plus",
+      "Enterprise",
+      "Any plan, as long as the requester is a Workspace Owner"
+    ],
+    "choicesJa": [
+      "Business",
+      "Plus",
+      "Enterprise",
+      "Workspace Ownerであればどのプランでも可能"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: 公式ヘルプに「Only Enterprise Workspace Owners can limit connection access to an approved list of connections」と明記されており、承認済みリスト化はEnterpriseプラン限定の機能である。\n誤答A(不正解)が誤りの理由: プラン違い。Businessでは連携の基本的な追加・削除は可能だが、承認済みリストへの制限機能はEnterprise限定であり、Businessでは提供されない。\n誤答B(不正解)が誤りの理由: プラン違い。PlusはWebhooksなどが使えるようになる段階だが、連携の承認制御機能は含まれない。\n誤答D(不正解)が誤りの理由: プラン違い。ロールがWorkspace Ownerであっても、ワークスペース自体がEnterpriseプランでなければこの制御機能は利用できない。\n出典: add-and-manage-connections-with-the-api",
+    "tags": ["integrations", "enterprise-only", "difficulty-1", "needs-verification"],
+    "ref": "add-and-manage-connections-with-the-api"
+  },
+  {
+    "id": "integrations-008",
+    "domain": "integrations",
+    "difficulty": 2,
+    "question": "An Enterprise Workspace Owner goes to Settings → Connections → Members tab, clicks the ••• menu next to a specific connection, and selects 'Manage page access.' What is this feature specifically used for?",
+    "questionJa": "Enterprise WorkspaceのOwnerが設定 → 連携 → Membersタブを開き、特定の連携の横にある•••メニューから「Manage page access」を選びました。この機能は具体的に何のためのものですか？",
+    "choices": [
+      "It lets the owner set an expiration date after which the connection is automatically deleted workspace-wide",
+      "It lets the owner convert the connection from a public connection into an internal connection",
+      "It lets the owner choose whether all members or only workspace owners can manage that connection's access on pages",
+      "It lets the owner view the audit log entries generated specifically by that connection"
+    ],
+    "choicesJa": [
+      "その連携をワークスペース全体で自動的に削除する有効期限を設定できる",
+      "その連携を公開連携(public)から内部連携(internal)へ変換できる",
+      "その連携のページアクセスを、全メンバーが管理できるようにするか、Workspace Ownerのみに限定するかを選択できる",
+      "その連携によって生成された監査ログのエントリを専用に閲覧できる"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: 公式ヘルプの手順では「Manage page access」から「Who can manage page access」というドロップダウンで「Workspace owners」を選ぶことで、ページ単位のアクセス管理をオーナー限定にできると説明されている。すなわちこの機能は「誰がその連携のページアクセスを管理できるか」を制御するものである。\n誤答A(不正解)が誤りの理由: 類似機能の混同。この機能に有効期限による自動削除という概念は存在しない。\n誤答B(不正解)が誤りの理由: 類似機能の混同。public/internalという連携種別の変換は、この「Manage page access」機能の役割ではない。\n誤答D(不正解)が誤りの理由: 類似機能の混同。監査ログの閲覧は別のEnterprise機能(audit-log)であり、Manage page accessとは無関係。\n出典: add-and-manage-connections-with-the-api",
+    "tags": ["integrations", "enterprise-only", "difficulty-2"],
+    "ref": "add-and-manage-connections-with-the-api"
+  },
+  {
+    "id": "integrations-009",
+    "domain": "integrations",
+    "difficulty": 3,
+    "question": "A Business-plan customer asks whether they can restrict their workspace so that members are blocked from ever connecting or disconnecting any integration from any page, with only owners allowed. Based on the verified documentation, what should you tell them?",
+    "questionJa": "Businessプランの顧客から、「メンバーがどのページでもどの連携も接続・切断できないようにし、Ownerだけに許可するよう制限したい」という相談を受けました。検証済みの公式情報に基づくと、どう回答すべきですか？",
+    "choices": [
+      "This is possible on Business today by enabling 'restricted connections' in workspace settings",
+      "This is not possible on any plan, including Enterprise, because Notion never allows restricting member actions on connections",
+      "This exact owner-only page-access control is documented as an Enterprise Plan feature, so they would need to upgrade",
+      "This is only possible if the workspace disables Webhooks entirely, which is a Plus-and-above feature"
+    ],
+    "choicesJa": [
+      "ワークスペース設定で「restricted connections」を有効にすれば、Businessプランの現時点でも可能",
+      "Enterpriseを含むどのプランでも不可能。Notionは連携に関するメンバーの操作を制限する仕組みを一切提供していない",
+      "このオーナー限定のページアクセス制御は、公式にEnterpriseプランの機能として明記されているため、アップグレードが必要",
+      "Webhooksを完全に無効化した場合のみ可能。WebhooksはPlus以上の機能である"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: 公式ヘルプは「Manage page access」でオーナー限定に設定できる機能について「This feature is only available to users on the Enterprise Plan」と明記している。したがってBusinessでは不可能で、Enterpriseへのアップグレードが必要という案内が正しい。\n誤答A(不正解)が誤りの理由: プラン違い。「restricted connections」という設定名でBusinessに存在するという記述は出典になく、この制御はEnterprise限定である。\n誤答B(不正解)が誤りの理由: 事実誤認。Enterpriseでは実際にオーナー限定のページアクセス管理が提供されており、「一切不可能」という記述は誤り。\n誤答D(不正解)が誤りの理由: 類似機能の混同。Webhooksの有効/無効はこのページアクセス制御とは無関係の別機能であり、両者を結びつける根拠はない。\n出典: add-and-manage-connections-with-the-api",
+    "tags": ["integrations", "enterprise-only", "business-plus", "difficulty-3", "needs-verification"],
+    "ref": "add-and-manage-connections-with-the-api"
+  },
+  {
+    "id": "integrations-010",
+    "domain": "integrations",
+    "difficulty": 1,
+    "question": "A developer setting up a partner integration is asked to retrieve an internal API token and paste an installation access token into a configuration field. What are these tokens primarily used for?",
+    "questionJa": "パートナー連携を設定している開発者が、内部APIトークンを取得し、インストールアクセストークンを設定フィールドに貼り付けるよう求められました。これらのトークンは主に何のために使われますか？",
+    "choices": [
+      "Authenticating the integration so it can interact with the workspace through the API",
+      "Encrypting page content so that only guests can read it",
+      "Replacing the need for a Workspace Owner to approve any connection",
+      "Extending a temporary member's access period beyond one year"
+    ],
+    "choicesJa": [
+      "その連携がAPIを通じてワークスペースとやり取りできるよう認証するため",
+      "ページ内容を暗号化し、ゲストのみが読めるようにするため",
+      "Workspace Ownerによる連携の承認を不要にするため",
+      "一時メンバーのアクセス期間を1年を超えて延長するため"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: 公式ヘルプでは連携設定の過程で「internal API token」の取得や「installation access token」の入力といった手順が説明されており、これらは連携がAPI経由でワークスペースを操作するための認証情報として機能する。\n誤答B(不正解)が誤りの理由: 類似機能の混同。トークンはページ内容の暗号化やゲスト限定公開のための仕組みではない。\n誤答C(不正解)が誤りの理由: スコープ違い。トークンは認証手段であり、承認済みリスト化などのオーナーによる制御プロセスを代替するものではない。\n誤答D(不正解)が誤りの理由: 類似機能の混同。一時メンバーのアクセス期間(最大1年)はメンバー管理の話であり、APIトークンとは無関係。\n出典: add-and-manage-connections-with-the-api",
+    "tags": ["integrations", "api-tokens", "difficulty-1"],
+    "ref": "add-and-manage-connections-with-the-api"
+  },
+  {
+    "id": "integrations-011",
+    "domain": "integrations",
+    "difficulty": 2,
+    "question": "When a connection requests authentication to a workspace, what does Notion's documentation say happens regarding the connection's capabilities?",
+    "questionJa": "連携がワークスペースへの認証をリクエストする際、その連携が持つ能力(capabilities)についてNotionの公式ドキュメントはどう説明していますか？",
+    "choices": [
+      "The workspace owner must manually write custom code to define the connection's capabilities",
+      "All connections are automatically granted identical, fixed capabilities regardless of their purpose",
+      "Capabilities can only be defined after the connection has already been added to at least one page",
+      "The access levels required by the connection are specified as part of that authentication process"
+    ],
+    "choicesJa": [
+      "Workspace Ownerが連携の能力を定義するカスタムコードを手動で書かなければならない",
+      "すべての連携は、その用途に関わらず自動的に同一の固定された能力を付与される",
+      "能力は、連携が少なくとも1つのページに追加された後でなければ定義できない",
+      "その連携が必要とするアクセスレベルは、認証プロセスの一部として指定される"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: 公式ヘルプでは、連携の認証時に「access levels required by the connection will be specified」と説明されており、連携が必要とするアクセスレベル(能力)は認証の過程で明示される。\n誤答A(不正解)が誤りの理由: 類似機能の混同。ワークスペースオーナーがカスタムコードを書く必要があるという記述は出典にない。\n誤答B(不正解)が誤りの理由: 事実誤認。連携ごとに必要なアクセスレベルは異なり、すべてが同一の固定的な能力を持つわけではない。\n誤答C(不正解)が誤りの理由: スコープ違い。アクセスレベルの指定は認証プロセスの一部であり、ページへの追加が前提条件になっているわけではない。\n出典: add-and-manage-connections-with-the-api",
+    "tags": ["integrations", "api-tokens", "difficulty-2"],
+    "ref": "add-and-manage-connections-with-the-api"
+  },
+  {
+    "id": "integrations-012",
+    "domain": "integrations",
+    "difficulty": 1,
+    "question": "A workspace is currently on the Free plan. One teammate says Webhooks require at least a Business plan, while another says 1-way database syncs with tools like Jira, GitHub, and Asana require at least a Business plan. Based on the plan-tier feature matrix, who is right?",
+    "questionJa": "あるワークスペースは現在Freeプランです。同僚の1人は「Webhooksを使うには最低でもBusinessプランが必要だ」と言い、別の同僚は「Jira・GitHub・Asanaとの1-way database syncsを使うには最低でもBusinessプランが必要だ」と言っています。プラン階層マトリクスに基づくと、正しいのはどちらですか？",
+    "choices": [
+      "Only the second teammate is right — Webhooks are available on Free, but 1-way database syncs require Business",
+      "Only the first teammate is right — Webhooks require Business, but 1-way database syncs are available on Free",
+      "Both teammates are right — both features require at least Business",
+      "Neither teammate is right — both features are available on Free"
+    ],
+    "choicesJa": [
+      "2人目の同僚のみ正しい。WebhooksはFreeプランでも利用できるが、1-way database syncsにはBusinessプランが必要",
+      "1人目の同僚のみ正しい。WebhooksにはBusinessプランが必要だが、1-way database syncsはFreeプランでも利用できる",
+      "2人とも正しい。どちらの機能も最低でもBusinessプランが必要",
+      "2人とも正しくない。どちらの機能もFreeプランで利用できる"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: Notion公式の料金ページ(pricing)の機能マトリクスを直接確認すると、「Webhooks」の行はFree/Plus/Business/Enterpriseの4プランすべてにチェックが入っており、Freeプランから利用可能である。一方「1-way database syncs」(Jira/GitHub/Asana等との同期)の行はFree/Plusが空欄でBusiness/Enterpriseのみチェックが入っており、Business以上が必要という制約が正しく残る。したがって2人目の同僚のみ正しい。\n誤答B(不正解)が誤りの理由: プラン違い。Webhooksは実際にはFreeプランでも提供されており、Business以上限定という前提が誤り。\n誤答C(不正解)が誤りの理由: プラン違い。Webhooksについては「Businessが必要」という前提自体が誤りであるため、両方正しいとはならない。\n誤答D(不正解)が誤りの理由: プラン違い。1-way database syncsはFree/Plusでは利用できず、Business以上が必要な機能である。\n出典: pricing",
+    "tags": ["integrations", "webhooks", "free-tier", "difficulty-1"],
+    "ref": "pricing"
+  },
+  {
+    "id": "integrations-013",
+    "domain": "integrations",
+    "difficulty": 1,
+    "question": "A Business-plan admin mentions that their team is experimenting with 'connection webhooks' to monitor real-time changes in the workspace. What is the primary purpose of connection webhooks, according to Notion's documentation?",
+    "questionJa": "Businessプランの管理者が、チームで「connection webhooks」を使ってワークスペースのリアルタイムの変化を監視する実験をしていると話しています。Notionの公式ドキュメントによると、connection webhooksの主な目的は何ですか？",
+    "choices": [
+      "To monitor and respond to real-time changes within the workspace",
+      "To automatically upgrade the workspace's plan when usage thresholds are exceeded",
+      "To replace the need for setting up any connection permissions on pages",
+      "To generate the workspace's page history retention settings automatically"
+    ],
+    "choicesJa": [
+      "ワークスペース内のリアルタイムな変化を監視し、それに応じて対応するため",
+      "利用量が閾値を超えた際にワークスペースのプランを自動的にアップグレードするため",
+      "ページ上で連携の権限を設定する必要性自体をなくすため",
+      "ワークスペースのページ履歴保持設定を自動的に生成するため"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: 公式ヘルプは「connection webhooks」について「monitor and respond to real-time changes」するための機能であると説明している。\n誤答B(不正解)が誤りの理由: 事実誤認。webhookはプランの自動アップグレードとは無関係の機能である。\n誤答C(不正解)が誤りの理由: 類似機能の混同。webhookはリアルタイム通知の仕組みであり、ページ単位の連携権限設定(sharing的な許可)を代替するものではない。\n誤答D(不正解)が誤りの理由: 類似機能の混同。ページ履歴保持期間はプランごとに定められた別の機能であり、webhookとは関係がない。\n出典: add-and-manage-connections-with-the-api",
+    "tags": ["integrations", "webhooks", "free-tier", "difficulty-1"],
+    "ref": "add-and-manage-connections-with-the-api"
+  },
+  {
+    "id": "integrations-014",
+    "domain": "integrations",
+    "difficulty": 2,
+    "question": "A guest who has been invited to a single project page asks if they can add a brand-new connection to the workspace via Settings → Connections. What is the most defensible answer based on the verified documentation and Notion's guest model?",
+    "questionJa": "1つのプロジェクトページに招待されているゲストが、設定 → 連携から新しい連携をワークスペースに追加できるか尋ねています。検証済みの公式ドキュメントとNotionのゲストモデルに基づくと、最も妥当な回答はどれですか？",
+    "choices": [
+      "Guests can add connections exactly like Members can, since the documentation states 'Both Members and Workspace owners' without excluding guests explicitly",
+      "Guests can add connections only if they are also part of a permission group",
+      "Guests can add connections only after being converted into Temporary Members",
+      "Guests, who lack workspace-wide access and are limited to individually shared pages, would not be expected to reach a workspace-wide Settings → Connections screen used to add connections"
+    ],
+    "choicesJa": [
+      "「MemberとWorkspace owner」という記述はゲストを明示的に除外していないため、ゲストもMemberと全く同様に連携を追加できる",
+      "ゲストは権限グループにも所属している場合に限り連携を追加できる",
+      "ゲストは一時メンバーに変換された後でなければ連携を追加できない",
+      "ゲストはワークスペース全体へのアクセス権を持たず、個別に共有されたページに限定されるため、連携追加に使うワークスペース全体の設定 → 連携画面には本来アクセスできない"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: 公式ヘルプは連携追加者を「Members and Workspace owners」と明記しており、ゲストへの言及はない。ゲストはワークスペース全体設定にアクセスできずページ単位の共有に限定されるという既知のゲストモデル(sharing-and-permissions, whos-who-in-a-workspace)から、ワークスペース全体のSettings→Connections画面へアクセスできる立場ではないと合理的に判断できる。\n誤答A(不正解)が誤りの理由: 事実誤認。「明示的に除外されていないから含まれる」という拡大解釈は誤りで、ゲストはそもそもワークスペース全体設定にアクセスできない立場にある。\n誤答B(不正解)が誤りの理由: 類似機能の混同。ゲストは権限グループに参加できないとされており(ひっかけ集参照)、この選択肢はその原則にも反する。\n誤答C(不正解)が誤りの理由: ロール違い。一時メンバーへの変換は連携追加の要件として文書化されていない。\n出典: add-and-manage-connections-with-the-api, whos-who-in-a-workspace",
+    "tags": ["integrations", "connections", "roles", "difficulty-2"],
+    "ref": "add-and-manage-connections-with-the-api"
+  },
+  {
+    "id": "integrations-015",
+    "domain": "integrations",
+    "difficulty": 2,
+    "question": "Your Enterprise workspace has enabled the approved-list restriction for connections, and separately set 'Manage page access' to 'Workspace owners' for one specific connection. A Member tries to add a brand-new, non-approved connection to the workspace, and also tries to add the specific restricted connection to a page they own. What is the correct outcome?",
+    "questionJa": "あなたのEnterpriseワークスペースでは連携の承認済みリスト制限を有効化しており、さらに特定の連携1件について「Manage page access」を「Workspace owners」に設定しています。あるMemberが、未承認の新しい連携をワークスペースに追加しようとし、また自分がオーナーであるページにその特定の制限付き連携を追加しようとしました。正しい結果はどれですか？",
+    "choices": [
+      "Both actions succeed, because owning the page overrides any workspace-level connection restriction",
+      "The Member cannot add the non-approved connection to the workspace at all, and separately cannot manage that specific connection's page access since only workspace owners may do so",
+      "The Member can add the non-approved connection but cannot manage the restricted connection's page access",
+      "Neither restriction applies to Members at all — both restrictions only affect Guests"
+    ],
+    "choicesJa": [
+      "ページのオーナーであることがワークスペースレベルの連携制限に優先するため、両方とも成功する",
+      "未承認の連携はワークスペースに追加できず、また特定の制限付き連携についてはWorkspace owner限定の設定がされているため、そのMemberはページアクセスを管理できない。両方ともできない",
+      "未承認の連携は追加できるが、制限付き連携のページアクセス管理はできない",
+      "どちらの制限もMemberには一切適用されない。両方ともゲストのみに影響する"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: 承認済みリスト制限が有効な場合、リスト外の連携はそもそもワークスペースで使用できない。加えて「Manage page access」がWorkspace owners限定にされている連携については、公式ヘルプの通り「members won't be able to take this action」であるため、ページのオーナーであっても例外なく操作できない。したがって両方の試みが失敗する。\n誤答A(不正解)が誤りの理由: スコープ違い。ページ個別のオーナーシップは、ワークスペースレベル・連携レベルで設定された制御を上書きしない。\n誤答C(不正解)が誤りの理由: 事実誤認。承認済みリストにない連携はそもそもワークスペースに追加できないため、「追加はできる」という前半部分が誤り。\n誤答D(不正解)が誤りの理由: ロール違い。これらの制限はまさにMemberの操作を制限するために設計された機能であり、「Memberには適用されない」という説明は本末転倒。\n出典: add-and-manage-connections-with-the-api",
+    "tags": ["integrations", "enterprise-only", "roles", "difficulty-2", "needs-verification"],
+    "ref": "add-and-manage-connections-with-the-api"
+  }
+]

@@ -254,5 +254,389 @@
     "termJa": "高度なチームスペース権限",
     "definition": "チームスペース全体の既定権限に対して、特定の人物やグループ単位で例外的にアクセスレベルを上書きできる機能。Business/Enterpriseプラン以上で提供され、Free/Plusでは利用できない。",
     "tags": ["teamspaces", "business-plus", "difficulty-2"]
+  },
+  {
+    "id": "fc-identity-001",
+    "domain": "identity",
+    "term": "SAML SSO",
+    "termJa": "SAML SSO（シングルサインオン）",
+    "definition": "IdP（IDプロバイダー）を用いて認証（誰がログインできるか）を扱う仕組み。Business/Enterpriseプラン以上で利用可能。設定にはドメイン確認が必須で、Businessでは設定画面（Settings→Identity）から、Enterpriseでは組織設定からIdPを1つ設定する。",
+    "tags": ["identity", "business-plus", "difficulty-1"]
+  },
+  {
+    "id": "fc-identity-002",
+    "domain": "identity",
+    "term": "SAML SSO enforcement",
+    "termJa": "SAML SSO の強制（Enforcement）",
+    "definition": "SSOを任意設定から強制設定に切り替えると、ワークスペースの全ユーザーは一度ログアウトされ、SAML SSO経由での再ログインが必須になる。強制後は非SAML方式でのログインができなくなる。",
+    "tags": ["identity", "business-plus", "difficulty-2"]
+  },
+  {
+    "id": "fc-identity-003",
+    "domain": "identity",
+    "term": "Bypass access（緊急アクセス）",
+    "termJa": "バイパスアクセス（緊急時アクセス）",
+    "definition": "IdP障害時などSAML経由でログインできない場合に備え、組織レベルで設定していれば組織オーナー、ワークスペースレベルで設定していればワークスペースオーナーが、SAMLを経由せず緊急にログインできる仕組み。",
+    "tags": ["identity", "business-plus", "difficulty-3"]
+  },
+  {
+    "id": "fc-identity-004",
+    "domain": "identity",
+    "term": "JIT provisioning",
+    "termJa": "JITプロビジョニング（Just-In-Time）",
+    "definition": "SAML SSOでログインしたユーザーを、初回ログイン時に自動的にワークスペースのメンバーとして作成する仕組み。SCIMと同時に使うと同期の競合が起こり得るため、公式には併用が推奨されていない。",
+    "tags": ["identity", "business-plus", "difficulty-2"]
+  },
+  {
+    "id": "fc-identity-005",
+    "domain": "identity",
+    "term": "SCIM provisioning",
+    "termJa": "SCIMプロビジョニング",
+    "definition": "IdPと連携し、メンバー・グループの作成/更新/削除（プロビジョニング）を自動化する仕組み。Enterpriseプラン限定。対応IdPはOkta、OneLogin、Rippling、およびカスタムSCIMアプリケーション。ゲストアカウントはSCIMの管理対象外。",
+    "tags": ["identity", "enterprise-only", "difficulty-1"]
+  },
+  {
+    "id": "fc-identity-006",
+    "domain": "identity",
+    "term": "SAML vs SCIM の役割分担",
+    "termJa": "SAML SSO と SCIM の役割の違い",
+    "definition": "SAML SSOは「認証」（誰がログインできるか）を扱い、SCIMは「プロビジョニング」（誰がユーザーとして自動的に作成・更新・削除されるか）を扱う。SCIMだけでSAMLなしに自動プロビジョニングを行うことはできない。",
+    "tags": ["identity", "enterprise-only", "difficulty-3"]
+  },
+  {
+    "id": "fc-identity-007",
+    "domain": "identity",
+    "term": "SCIMによるメール/氏名変更とドメイン確認",
+    "termJa": "SCIM経由の氏名・メールアドレス変更とドメイン確認",
+    "definition": "SCIMを使ってメンバーの氏名やメールアドレスを変更するには、そのメールドメインの所有権が確認済みである必要がある。ドメイン確認はSAML設定の前提条件でもあり、SCIMもこの確認を前提とする。",
+    "tags": ["identity", "enterprise-only", "difficulty-2"]
+  },
+  {
+    "id": "fc-identity-008",
+    "domain": "identity",
+    "term": "Domain verification（ドメイン確認）",
+    "termJa": "ドメイン確認",
+    "definition": "SAML SSO設定など特定の目的のために、自分がそのメールドメインの所有者であることを検証する基本的な手続き。Businessプラン以上で利用可能。組織レベルの高度な機能（ドメイン管理）とは区別される。",
+    "tags": ["identity", "business-plus", "difficulty-2"]
+  },
+  {
+    "id": "fc-identity-009",
+    "domain": "identity",
+    "term": "Domain management（ドメイン管理）",
+    "termJa": "ドメイン管理（組織レベル）",
+    "definition": "未管理のワークスペースをclaim（組織傘下に取り込む）したり、そのドメインでのワークスペース新規作成権限を組織レベルで一括制御したりする高度な機能。Enterpriseプラン限定で、ドメイン確認とは異なりBusinessプランでは利用できない。",
+    "tags": ["identity", "enterprise-only", "needs-verification", "difficulty-3"]
+  },
+  {
+    "id": "fc-identity-010",
+    "domain": "identity",
+    "term": "Managed users（管理対象ユーザー）",
+    "termJa": "管理対象ユーザー（Managed Users）",
+    "definition": "組織が確認済みドメインを通じて一元的に把握・管理するメンバーのアカウント群を指す概念。関連するダッシュボードはEnterpriseプラン限定で提供される。",
+    "tags": ["identity", "enterprise-only", "difficulty-2"]
+  },
+  {
+    "id": "fc-identity-011",
+    "domain": "identity",
+    "term": "許可済みドメイン（Allowlisted domain）とJIT/招待",
+    "termJa": "許可済みドメインとJITプロビジョニング/招待リンク",
+    "definition": "組織が指定したメールドメインを持つユーザーは、招待リンクの利用やJITプロビジョニングを通じて自動的にワークスペースへ参加できる。SAML未設定でも許可済みドメイン自体は設定可能だが、自動プロビジョニングの主な仕組みはJITまたはSCIMが担う。",
+    "tags": ["identity", "business-plus", "difficulty-2"]
+  },
+  {
+    "id": "fc-identity-012",
+    "domain": "identity",
+    "term": "IdP管理グループとの連携",
+    "termJa": "IdP管理グループとNotionグループの連携（ベストプラクティス）",
+    "definition": "SCIMのグループ同期機能を使うと、IdP側で管理しているグループ構成をNotionの権限グループへ自動反映できる。大規模組織の展開では、IdP側でグループを一元管理し手動でのグループ管理を減らすことが推奨されるベストプラクティス。",
+    "tags": ["identity", "enterprise-only", "difficulty-2"]
+  },
+  {
+    "id": "fc-security-001",
+    "domain": "security",
+    "term": "Audit log（監査ログ）",
+    "termJa": "監査ログ",
+    "definition": "組織内で発生したイベントを記録する機能。Enterpriseプランの組織オーナーのみが利用可能。ページ、データソース、チームスペース、ワークスペース、アカウント、カスタムエージェントの6カテゴリのイベントを記録する。",
+    "tags": ["security", "enterprise-only", "difficulty-1"]
+  },
+  {
+    "id": "fc-security-002",
+    "domain": "security",
+    "term": "監査ログの保持期間",
+    "termJa": "監査ログの保持期間",
+    "definition": "監査ログの履歴は最大365日間保持される。365日を超える履歴を残したい場合は、定期的にCSV形式でエクスポートして外部に保存する必要がある。",
+    "tags": ["security", "enterprise-only", "difficulty-1"]
+  },
+  {
+    "id": "fc-security-003",
+    "domain": "security",
+    "term": "監査ログのエクスポート制限（タイムラグ）",
+    "termJa": "監査ログエクスポートのタイムラグ",
+    "definition": "監査ログをCSVエクスポートする際、直近2時間以内のイベントはエクスポート対象データに反映されない。エクスポート範囲は「365日前からエクスポート時点の2時間前まで」となる。",
+    "tags": ["security", "enterprise-only", "needs-verification", "difficulty-3"]
+  },
+  {
+    "id": "fc-security-004",
+    "domain": "security",
+    "term": "監査ログが遡らない履歴",
+    "termJa": "監査ログのアップグレード以前の履歴非記録",
+    "definition": "Enterpriseプランへアップグレードした場合、監査ログはアップグレード時点以降のイベントのみを記録する。アップグレード以前に発生した操作履歴は遡って記録されない。",
+    "tags": ["security", "enterprise-only", "difficulty-3"]
+  },
+  {
+    "id": "fc-security-005",
+    "domain": "security",
+    "term": "監査ログの前提条件",
+    "termJa": "監査ログ利用の前提条件",
+    "definition": "監査ログ機能を利用するには、組織レベルの管理（Organization-level controls）が設定済みである必要がある。監査ログ単体をワークスペース設定から個別に有効化することはできない。",
+    "tags": ["security", "enterprise-only", "difficulty-2"]
+  },
+  {
+    "id": "fc-security-006",
+    "domain": "security",
+    "term": "Workspace Analytics（ワークスペース分析）",
+    "termJa": "ワークスペース分析（Workspace Analytics）",
+    "definition": "ワークスペース全体でのコンテンツ利用状況を可視化する機能。Enterpriseプラン限定で、Members/Content/AI/Searchの4タブで構成される。ワークスペース設定の「Analytics」トグルによる基本的なページ閲覧分析（全プラン提供）とは別の、より高度な機能。",
+    "tags": ["security", "enterprise-only", "difficulty-2"]
+  },
+  {
+    "id": "fc-security-007",
+    "domain": "security",
+    "term": "Workspace Analytics の閲覧権限差",
+    "termJa": "ワークスペース分析の閲覧範囲の違い",
+    "definition": "ワークスペースオーナーはMembers/Content/AI/Searchの4タブすべてを閲覧できるが、オーナー以外のメンバーはContentタブのみ閲覧可能。「全メンバーが同じ範囲を閲覧できる」というのは誤り。",
+    "tags": ["security", "enterprise-only", "difficulty-2"]
+  },
+  {
+    "id": "fc-security-008",
+    "domain": "security",
+    "term": "Organization-level controls（組織レベルの管理）",
+    "termJa": "組織レベルの管理（Organization-level Controls）",
+    "definition": "Enterpriseプラン限定の管理画面。General/People/Security/Data & Compliance/Analytics/Notion Creditsの6タブで構成され、ドメイン確認は不要で利用できる。組織全体に対しセキュリティ設定を一括適用（Bulk apply）できる。",
+    "tags": ["security", "enterprise-only", "difficulty-1"]
+  },
+  {
+    "id": "fc-security-009",
+    "domain": "security",
+    "term": "設定の優先順位（組織 > ワークスペース > チームスペース）",
+    "termJa": "組織/ワークスペース/チームスペース設定の優先順位",
+    "definition": "組織レベルの管理では、最も粒度の細かい（下位の）設定が上位の設定より優先される。例えば組織全体でサイト公開を禁止していても、特定チームスペースで公開を許可すればそのチームスペースでは公開できる。「上位設定が常に下位を上書きする」は誤り。",
+    "tags": ["security", "enterprise-only", "difficulty-3"]
+  },
+  {
+    "id": "fc-security-010",
+    "domain": "security",
+    "term": "Data & Compliance タブ",
+    "termJa": "組織レベルの管理：Data & Complianceタブ",
+    "definition": "組織レベルの管理内のタブの一つで、組織全体を横断したページ検索（管理者コンテンツ検索）や監査ログへのアクセスを扱うカテゴリ。Enterpriseプラン限定。",
+    "tags": ["security", "enterprise-only", "difficulty-2"]
+  },
+  {
+    "id": "fc-security-011",
+    "domain": "security",
+    "term": "Security タブ（組織レベル）",
+    "termJa": "組織レベルの管理：Securityタブ",
+    "definition": "組織レベルの管理内のタブの一つで、公開・エクスポート・複製の制御や連携（インテグレーション）アクセスの制御を扱うカテゴリ。ワークスペース単位のセキュリティ設定と類似するが、組織全体へ一括適用できる点が異なる。",
+    "tags": ["security", "enterprise-only", "difficulty-2"]
+  },
+  {
+    "id": "fc-security-012",
+    "domain": "security",
+    "term": "エクスポート無効化設定",
+    "termJa": "メンバーのエクスポート機能の無効化設定",
+    "definition": "メンバーによるエクスポート機能全般を禁止する管理者設定は、Enterpriseプラン限定と明記されている。エクスポート機能自体（HTML/Markdown/CSV）は全プランで提供されるが、それを一括で禁止する制御はEnterpriseのみ。",
+    "tags": ["security", "enterprise-only", "difficulty-2"]
+  },
+  {
+    "id": "fc-workspace-001",
+    "domain": "workspace",
+    "term": "Workspace settings 構成",
+    "termJa": "ワークスペース設定の全体構成",
+    "definition": "ワークスペース設定は一般設定（名前・アイコン等）、セキュリティ設定、許可済みドメイン設定などのカテゴリで構成される。プランによって表示・利用できる項目が異なり、高度なセキュリティ設定の多くはBusiness/Enterprise以上で提供される。",
+    "tags": ["workspace", "free-tier", "difficulty-1"]
+  },
+  {
+    "id": "fc-workspace-002",
+    "domain": "workspace",
+    "term": "階層構造（組織>ワークスペース>チームスペース>ページ）",
+    "termJa": "Notionの管理階層構造",
+    "definition": "Enterpriseプランでは複数ワークスペースを束ねる「組織」レベルが存在し、組織 > ワークスペース > チームスペース > ページという階層で管理設定が適用される。組織レベルの設定はEnterprise限定の概念。",
+    "tags": ["workspace", "enterprise-only", "difficulty-1"]
+  },
+  {
+    "id": "fc-workspace-003",
+    "domain": "workspace",
+    "term": "エクスポート形式とプラン差",
+    "termJa": "エクスポート形式のプラン別対応",
+    "definition": "HTML/Markdown/CSV形式でのエクスポートは全プランで利用可能。PDF形式でのエクスポートはPlus以上で提供される。ワークスペース全体のPDF一括エクスポートやメンバーCSV輸出はBusiness/Enterprise以上の機能。",
+    "tags": ["workspace", "plus-tier", "difficulty-2"]
+  },
+  {
+    "id": "fc-workspace-004",
+    "domain": "workspace",
+    "term": "ページ履歴（バージョン履歴）保持期間",
+    "termJa": "ページ履歴の保持期間",
+    "definition": "ページのバージョン履歴の保持期間はプランごとに異なる。Free 7日間、Plus 30日間、Business 90日間、Enterprise 無制限。この4段階の数値は混同されやすい頻出ポイント。",
+    "tags": ["workspace", "plans", "free-tier", "difficulty-1"]
+  },
+  {
+    "id": "fc-workspace-005",
+    "domain": "workspace",
+    "term": "オーナー数を絞るベストプラクティス",
+    "termJa": "ワークスペースオーナー数を絞るガバナンス",
+    "definition": "エンタープライズ展開のベストプラクティスとして、ワークスペースオーナー・組織オーナーの人数を必要最小限に絞り、日常のメンバー管理はMembership Adminなど権限の狭いロールへ委譲することが推奨される。",
+    "tags": ["workspace", "enterprise-only", "difficulty-2"]
+  },
+  {
+    "id": "fc-workspace-006",
+    "domain": "workspace",
+    "term": "IdP管理グループ活用のベストプラクティス",
+    "termJa": "IdP側でのグループ一元管理（ベストプラクティス）",
+    "definition": "大規模組織の展開では、権限グループの管理をNotion側で手動運用するのではなく、SCIM経由でIdP側のグループ構成と同期させることで、メンバー異動時の権限更新漏れを防ぐことが推奨される。",
+    "tags": ["workspace", "enterprise-only", "difficulty-2"]
+  },
+  {
+    "id": "fc-workspace-007",
+    "domain": "workspace",
+    "term": "許可済みドメイン設定（ワークスペース設定）",
+    "termJa": "ワークスペース設定内の許可済みドメイン",
+    "definition": "特定のメールドメインを登録しておくと、そのドメインのメールアドレスを持つユーザーが招待リンク経由などで参加しやすくなる設定。ワークスペース設定の一般カテゴリに含まれる。",
+    "tags": ["workspace", "business-plus", "difficulty-2"]
+  },
+  {
+    "id": "fc-workspace-008",
+    "domain": "workspace",
+    "term": "セキュリティ設定：公開/エクスポート/ゲスト制限の下限プラン",
+    "termJa": "ワークスペースのセキュリティ設定（公開・エクスポート・ゲスト制限）の下限プラン",
+    "definition": "公開サイト・フォーム・公開リンクの無効化、エクスポート禁止、ゲスト招待の制限/承認制といった強制的なセキュリティ設定はEnterpriseプラン限定として扱う（一次資料間に表現差があるため保守的に判断）。Businessプランで確実に使えると断定しないこと。",
+    "tags": ["workspace", "enterprise-only", "needs-verification", "difficulty-3"]
+  },
+  {
+    "id": "fc-integrations-001",
+    "domain": "integrations",
+    "term": "Connections（連携/インテグレーション）の追加",
+    "termJa": "連携（コネクション）の追加方法",
+    "definition": "連携はワークスペース設定のConnectionsメニュー、パートナープラットフォームからのOAuthフロー、またはインストールアクセストークンの3通りの方法で追加できる。メンバー・ワークスペースオーナーいずれも追加可能。",
+    "tags": ["integrations", "free-tier", "difficulty-1"]
+  },
+  {
+    "id": "fc-integrations-002",
+    "domain": "integrations",
+    "term": "ページ単位での連携アクセス",
+    "termJa": "連携のページ/データベース単位アクセス",
+    "definition": "ワークスペースに追加された連携は、それだけでは全ページにアクセスできない。実際にデータへアクセスするには、各ページ・データベースの「•••」メニューから個別にその連携を接続する必要がある。",
+    "tags": ["integrations", "free-tier", "difficulty-2"]
+  },
+  {
+    "id": "fc-integrations-003",
+    "domain": "integrations",
+    "term": "連携の承認済みリスト化（Enterprise限定）",
+    "termJa": "連携の承認済みリスト化",
+    "definition": "利用可能な連携をあらかじめ承認したリストのみに制限する機能。Enterpriseプランのワークスペースオーナーのみが設定できる限定機能。「メンバーはいかなる状況でも連携を追加できない」という理解は誤り（通常は追加可能で、これを制限するのがこの機能）。",
+    "tags": ["integrations", "enterprise-only", "difficulty-2"]
+  },
+  {
+    "id": "fc-integrations-004",
+    "domain": "integrations",
+    "term": "ページ単位の接続/切断権限の制御（Enterprise限定）",
+    "termJa": "ページ単位の連携接続・切断権限の制御",
+    "definition": "誰が各ページで連携を接続・切断できるかを制御する機能。「すべてのワークスペースオーナーとメンバー」または「ワークスペースオーナーのみ」に限定するかを選べる、Enterpriseプラン限定の設定。",
+    "tags": ["integrations", "enterprise-only", "needs-verification", "difficulty-3"]
+  },
+  {
+    "id": "fc-integrations-005",
+    "domain": "integrations",
+    "term": "Security & Compliance connections",
+    "termJa": "セキュリティ&コンプライアンス連携",
+    "definition": "DLPやSIEMなどのセキュリティ・コンプライアンス関連の連携をワークスペース全体にインストールできる機能。Enterpriseプランのワークスペースオーナー限定で提供される。",
+    "tags": ["integrations", "enterprise-only", "difficulty-2"]
+  },
+  {
+    "id": "fc-integrations-006",
+    "domain": "integrations",
+    "term": "Webhooks",
+    "termJa": "Webhooks（Webフック）",
+    "definition": "Notionワークスペース内のリアルタイムな変更を外部システムへ通知する仕組み。Notion APIで連携を作成したユーザーが利用でき、Plus以上のプランで提供される。Freeプランでは利用できない。",
+    "tags": ["integrations", "plus-tier", "difficulty-1"]
+  },
+  {
+    "id": "fc-integrations-007",
+    "domain": "integrations",
+    "term": "APIトークンの基本",
+    "termJa": "統合（インテグレーション）のAPIトークン",
+    "definition": "Notion APIを使った連携は、ワークスペースへのアクセスに使うトークンを発行する。インストールアクセストークンを使う方式では、パートナー統合がワークスペースへ追加される際にこのトークンが使われる。",
+    "tags": ["integrations", "free-tier", "difficulty-1"]
+  },
+  {
+    "id": "fc-integrations-008",
+    "domain": "integrations",
+    "term": "Database Syncs（データベース連携）",
+    "termJa": "データベース連携（Database Syncs）",
+    "definition": "外部システムのデータをNotionのデータベースと同期する機能。Business/Enterpriseプラン以上で提供され、Free/Plusでは利用できない。",
+    "tags": ["integrations", "business-plus", "difficulty-2"]
+  },
+  {
+    "id": "fc-plans-001",
+    "domain": "plans",
+    "term": "Free プランの主要制約",
+    "termJa": "Freeプランの主要な機能制約",
+    "definition": "SAML SSO・SCIM・監査ログ・ワークスペース分析・権限グループ・Webhooksはいずれも利用不可。ゲスト上限は10人、ページ履歴保持は7日間。エクスポートはHTML/Markdown/CSVのみでPDF不可。",
+    "tags": ["plans", "free-tier", "difficulty-1"]
+  },
+  {
+    "id": "fc-plans-002",
+    "domain": "plans",
+    "term": "Plus プランで新規に使える機能",
+    "termJa": "Plusプランで追加される主な機能",
+    "definition": "PlusプランからPDFエクスポートとWebhooksが利用可能になり、ゲスト上限が無制限になる。ページ履歴保持は30日間に延びるが、SAML SSO・SCIM・権限グループなどはFreeと同様に利用不可。",
+    "tags": ["plans", "plus-tier", "difficulty-1"]
+  },
+  {
+    "id": "fc-plans-003",
+    "domain": "plans",
+    "term": "Business プランで新規に使える機能",
+    "termJa": "Businessプランで追加される主な機能",
+    "definition": "BusinessプランからSAML SSO、ドメイン確認、権限グループ、Privateチームスペース、データベース行レベル権限、90日間のページ履歴保持、ワークスペース全体PDFエクスポートが利用可能になる。SCIMや監査ログはEnterprise限定のため含まれない。",
+    "tags": ["plans", "business-plus", "difficulty-2"]
+  },
+  {
+    "id": "fc-plans-004",
+    "domain": "plans",
+    "term": "Enterprise プラン限定機能",
+    "termJa": "Enterpriseプラン限定の主な機能",
+    "definition": "SCIMプロビジョニング、監査ログ、ワークスペース分析、組織レベルの管理、Managed Usersダッシュボード、ドメイン管理、粒度の高い管理者ロール、Restricted Member、無制限のページ履歴保持、カスタムデータ保持設定、ワークスペース統合、ゼロデータ保持(AI)はいずれもEnterprise限定。",
+    "tags": ["plans", "enterprise-only", "difficulty-1"]
+  },
+  {
+    "id": "fc-plans-005",
+    "domain": "plans",
+    "term": "ゲスト数上限のプラン別数値",
+    "termJa": "ゲスト数上限（プラン別）",
+    "definition": "Freeプランのみゲスト数上限が10人に制限される。Plus/Business/Enterpriseはいずれもゲスト数無制限。ゲストは有料シートを消費しないため、上限は課金とは別の制約。",
+    "tags": ["plans", "free-tier", "difficulty-1"]
+  },
+  {
+    "id": "fc-plans-006",
+    "domain": "plans",
+    "term": "ページ履歴保持期間の4段階",
+    "termJa": "ページ履歴保持期間（プラン別4段階）",
+    "definition": "Free 7日間 / Plus 30日間 / Business 90日間 / Enterprise 無制限、の4段階でページのバージョン履歴保持期間が異なる。この数値の組み合わせはディストラクターとして頻出する。",
+    "tags": ["plans", "difficulty-2"]
+  },
+  {
+    "id": "fc-plans-007",
+    "domain": "plans",
+    "term": "シート課金の仕組み",
+    "termJa": "シート課金（メンバー課金）の仕組み",
+    "definition": "有料プランでは通常メンバー1人につき1シート分の料金が課金される。ゲストと一時メンバーは有料シートを消費せず課金対象外だが、Restricted Member（Enterprise限定）は通常メンバーと同様に課金対象になる。",
+    "tags": ["plans", "members", "difficulty-2"]
+  },
+  {
+    "id": "fc-plans-008",
+    "domain": "plans",
+    "term": "AIデータ保持ポリシーのプラン差",
+    "termJa": "Notion AIのデータ保持ポリシー（プラン差）",
+    "definition": "Free/Plus/BusinessプランではAI利用に伴うLLMへのデータ保持期間が30日間である一方、Enterpriseプランはゼロデータ保持（LLMプロバイダーにデータを保持させない）が提供される。",
+    "tags": ["plans", "enterprise-only", "difficulty-2"]
   }
 ]
