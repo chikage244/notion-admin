@@ -1,1 +1,1266 @@
-[]
+[
+  {
+    "id": "sharing-001",
+    "domain": "sharing",
+    "difficulty": 1,
+    "question": "You are the workspace admin at a startup. A new sales rep needs to be able to open a page, read its content, and add comments during a review meeting, but must not be able to change the text itself. Which permission level should you grant?",
+    "questionJa": "あなたはスタートアップのワークスペース管理者です。新しい営業担当者がレビュー会議中にページを開いて内容を読み、コメントを追加できる必要がありますが、本文自体を編集できてはいけません。どの権限レベルを付与すべきですか？",
+    "choices": [
+      "Can view",
+      "Can comment",
+      "Can edit",
+      "Full access"
+    ],
+    "choicesJa": [
+      "閲覧可能",
+      "コメント可能",
+      "編集可能",
+      "フルアクセス"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: 「コメント可能」はページの閲覧に加えてコメントの追加のみを許可し、本文の編集や共有はできない権限レベルである(sharing-and-permissions)。\n誤答A(不正解)が誤りの理由: 類似機能の混同 — 「閲覧可能」はコメントすら追加できず、要件を満たさない。\n誤答C(不正解)が誤りの理由: 類似機能の混同 — 「編集可能」は本文の変更を許可してしまい、「変更できてはいけない」という制約に反する。\n誤答D(不正解)が誤りの理由: 類似機能の混同 — 「フルアクセス」は編集も共有も可能になり、過剰な権限である。\n出典: sharing-and-permissions",
+    "tags": [
+      "sharing",
+      "permission-levels",
+      "difficulty-1",
+      "free-tier"
+    ],
+    "ref": "sharing-and-permissions"
+  },
+  {
+    "id": "sharing-002",
+    "domain": "sharing",
+    "difficulty": 1,
+    "question": "Your workspace has six sharing permission levels. Which one allows a person to both edit any content on a page and share that page with others?",
+    "questionJa": "あなたのワークスペースには6種類の共有権限レベルがあります。ページ上のあらゆるコンテンツを編集でき、かつそのページを他の人と共有することもできる権限レベルはどれですか？",
+    "choices": [
+      "Can edit",
+      "Full access",
+      "Can comment",
+      "Can edit content"
+    ],
+    "choicesJa": [
+      "編集可能",
+      "フルアクセス",
+      "コメント可能",
+      "編集可能(内容のみ)"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: 「フルアクセス」を持つ人はページ内のあらゆるコンテンツを編集でき、さらにそのページを他の人と自由に共有できる、と公式ヘルプに明記されている(sharing-and-permissions)。\n誤答A(不正解)が誤りの理由: 類似機能の混同 — 「編集可能」は編集はできるが他者との共有はできない点で「フルアクセス」と異なる。\n誤答C(不正解)が誤りの理由: 類似機能の混同 — 「コメント可能」は編集も共有もできない。\n誤答D(不正解)が誤りの理由: 類似機能の混同 — 「編集可能(内容のみ)」はデータベース専用の権限で、既存ページの作成・プロパティ編集はできてもデータベース構造の変更や共有権はない。\n出典: sharing-and-permissions",
+    "tags": [
+      "sharing",
+      "permission-levels",
+      "difficulty-1",
+      "free-tier"
+    ],
+    "ref": "sharing-and-permissions"
+  },
+  {
+    "id": "sharing-003",
+    "domain": "sharing",
+    "difficulty": 1,
+    "question": "You want a contractor to be able to view a project database's existing entries but never modify or delete any of them, while still allowing them to add brand-new entries of their own. Which database-specific permission level fits this need?",
+    "questionJa": "契約社員にプロジェクトデータベースの既存エントリを閲覧させたいが、それらを変更・削除させることは決してしたくない一方、本人が新規エントリを追加することは許可したいとします。この要件に合うデータベース専用の権限レベルはどれですか？",
+    "choices": [
+      "Can edit content",
+      "Can create",
+      "Can view",
+      "Full access"
+    ],
+    "choicesJa": [
+      "編集可能(内容のみ)",
+      "作成可能",
+      "閲覧可能",
+      "フルアクセス"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: 「作成可能」はデータベース専用の権限で、新規ページの作成はできるが既存ページの閲覧・編集はできない、と定義されている(sharing-and-permissions)。\n誤答A(不正解)が誤りの理由: 類似機能の混同 — 「編集可能(内容のみ)」は既存ページの作成・編集ができてしまい、「既存エントリを変更させない」という要件に反する。\n誤答C(不正解)が誤りの理由: 類似機能の混同 — 「閲覧可能」では新規エントリの追加ができない。\n誤答D(不正解)が誤りの理由: 類似機能の混同 — 「フルアクセス」は既存データの編集・削除まで可能になり過剰。\n出典: sharing-and-permissions",
+    "tags": [
+      "sharing",
+      "permission-levels",
+      "difficulty-1",
+      "business-plus"
+    ],
+    "ref": "sharing-and-permissions"
+  },
+  {
+    "id": "sharing-004",
+    "domain": "sharing",
+    "difficulty": 2,
+    "question": "You are the workspace admin. An intern should be able to update property values and add new rows within a shared database, but must not be allowed to change the database's structure (e.g. add/remove columns) or its overall settings. Which permission level is correct?",
+    "questionJa": "あなたはワークスペース管理者です。インターンには共有データベース内のプロパティ値の更新や新しい行の追加をさせたいですが、データベースの構造(列の追加・削除など)や全体設定は変更させたくありません。正しい権限レベルはどれですか？",
+    "choices": [
+      "Can edit",
+      "Can create",
+      "Can edit content",
+      "Full access"
+    ],
+    "choicesJa": [
+      "編集可能",
+      "作成可能",
+      "編集可能(内容のみ)",
+      "フルアクセス"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: 「編集可能(内容のみ)」はデータベース内でページの作成・編集やプロパティ値の変更を許可するが、データベース自体の構造変更は許可しない権限である(sharing-and-permissions)。\n誤答A(不正解)が誤りの理由: 類似機能の混同 — 「編集可能」はデータベース構造そのものの変更も含む、より広い権限であり要件を超える。\n誤答B(不正解)が誤りの理由: 類似機能の混同 — 「作成可能」は新規行の追加のみで、既存行のプロパティ値の更新はできない。\n誤答D(不正解)が誤りの理由: 類似機能の混同 — 「フルアクセス」は構造変更や共有まで含み過剰な権限である。\n出典: sharing-and-permissions",
+    "tags": [
+      "sharing",
+      "permission-levels",
+      "difficulty-2",
+      "business-plus"
+    ],
+    "ref": "sharing-and-permissions"
+  },
+  {
+    "id": "sharing-005",
+    "domain": "sharing",
+    "difficulty": 2,
+    "question": "You are the workspace admin at a mid-size company. You want to let an external auditor add new records to a compliance tracking database without letting them see any of the already-existing records. The 'Can create' permission level is only available on which plans?",
+    "questionJa": "あなたは中堅企業のワークスペース管理者です。外部監査人がコンプライアンス追跡用データベースに新規レコードを追加できるようにしたいが、既存のレコードは一切見せたくありません。「作成可能」権限レベルはどのプランから利用できますか？",
+    "choices": [
+      "All plans (including Free)",
+      "Plus and above",
+      "Business and above",
+      "Enterprise only"
+    ],
+    "choicesJa": [
+      "すべてのプラン(Freeを含む)",
+      "Plus以上",
+      "Business以上",
+      "Enterpriseのみ"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: 「作成可能」はデータベース専用の権限であり、Business/Enterpriseプランで利用可能な機能として公式ヘルプに記載されている(sharing-and-permissions)。\n誤答A(不正解)が誤りの理由: プラン違い — Freeプランではデータベースの詳細な権限レベル分けは提供されない。\n誤答B(不正解)が誤りの理由: プラン違い — Plusプランでもこの粒度のデータベース権限は提供されていない。\n誤答D(不正解)が誤りの理由: プラン違い — Enterpriseに限定されるものではなく、Businessプランから既に利用可能である。\n出典: sharing-and-permissions",
+    "tags": [
+      "sharing",
+      "permission-levels",
+      "difficulty-2",
+      "business-plus"
+    ],
+    "ref": "sharing-and-permissions"
+  },
+  {
+    "id": "sharing-006",
+    "domain": "sharing",
+    "difficulty": 2,
+    "question": "A team member complains: 'I was invited with Can edit, but I can't share this page with our new vendor contact.' As the workspace admin, what is the correct explanation?",
+    "questionJa": "あるメンバーから「編集可能で招待されたのに、このページを新しい取引先の担当者と共有できない」と苦情がありました。ワークスペース管理者として正しい説明はどれですか？",
+    "choices": [
+      "That would be a bug, since Can edit should include sharing rights too",
+      "Can edit only allows commenting, so editing itself shouldn't be possible either",
+      "Can edit and Full access are identical, so this is a misconfiguration",
+      "Can edit allows editing the page's content but not sharing it with others, so this is expected behavior"
+    ],
+    "choicesJa": [
+      "編集可能には共有権限も含まれるはずなので、これはバグである",
+      "編集可能はコメントのみ許可する権限であるため、そもそも編集自体も本来できないはずである",
+      "編集可能はフルアクセスと同一の権限であるため、共有できないのは設定ミスである",
+      "編集可能ではページの内容編集はできるが、他者との共有はできないため、正常な動作である"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: 「編集可能」は内容の編集を許可するが、他者へのページ共有(招待)はフルアクセス権限者にのみ許可された操作であるため、この動作は仕様通りである(sharing-and-permissions)。\n誤答A(不正解)が誤りの理由: 類似機能の混同 — 「編集可能」と「フルアクセス」の権限範囲を混同しており、共有権はフルアクセスのみに与えられる。\n誤答B(不正解)が誤りの理由: 類似機能の混同 — 「編集可能」と「コメント可能」を混同しており、編集可能では実際に本文編集ができる。\n誤答C(不正解)が誤りの理由: 類似機能の混同 — 編集可能とフルアクセスは明確に異なる権限レベルであり、同一ではない。\n出典: sharing-and-permissions",
+    "tags": [
+      "sharing",
+      "permission-levels",
+      "difficulty-2",
+      "free-tier"
+    ],
+    "ref": "sharing-and-permissions"
+  },
+  {
+    "id": "sharing-007",
+    "domain": "sharing",
+    "difficulty": 2,
+    "question": "You are the workspace admin for a marketing agency. A freelance copywriter should be able to read a shared page and leave feedback comments for the team to review, but should never be able to alter the wording of the page itself. Which single permission level satisfies this exactly, without granting extra capability?",
+    "questionJa": "あなたはマーケティング代理店のワークスペース管理者です。フリーランスのコピーライターが共有ページを読み、チームがレビューできるようフィードバックコメントを残せる必要がありますが、ページ自体の文言を変更できてはいけません。過剰な権限を与えずにこの要件を満たす単一の権限レベルはどれですか？",
+    "choices": [
+      "Can view",
+      "Can comment",
+      "Can edit content",
+      "Can edit"
+    ],
+    "choicesJa": [
+      "閲覧可能",
+      "コメント可能",
+      "編集可能(内容のみ)",
+      "編集可能"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: 「コメント可能」は閲覧に加えてコメント追加のみを許可し、編集や共有はできないため要件に過不足なく合致する(sharing-and-permissions)。\n誤答A(不正解)が誤りの理由: 類似機能の混同 — 「閲覧可能」はコメントの追加もできず、要件の一部(フィードバック)を満たせない。\n誤答C(不正解)が誤りの理由: 類似機能の混同 — 「編集可能(内容のみ)」はデータベース専用の権限であり、通常ページには適用されずページ編集を許してしまう文脈と混同されやすい。\n誤答D(不正解)が誤りの理由: 類似機能の混同 — 「編集可能」は本文の編集を許可してしまい、「変更できてはいけない」という制約に反する。\n出典: sharing-and-permissions",
+    "tags": [
+      "sharing",
+      "permission-levels",
+      "difficulty-2",
+      "free-tier"
+    ],
+    "ref": "sharing-and-permissions"
+  },
+  {
+    "id": "sharing-008",
+    "domain": "sharing",
+    "difficulty": 3,
+    "question": "You are the workspace admin. A member currently has 'Can edit content' on a database. They ask you why they cannot add a new select-option value to an existing property's dropdown list. What is the most accurate explanation?",
+    "questionJa": "あなたはワークスペース管理者です。あるメンバーはデータベースに対して「編集可能(内容のみ)」を持っています。彼らから「既存プロパティのセレクト選択肢に新しい値を追加できないのはなぜか」と質問されました。最も正確な説明はどれですか？",
+    "choices": [
+      "Can edit content allows creating/editing pages and changing property values, but not changing the database's structure (the property definitions themselves)",
+      "Can edit content only allows commenting, so changing property values shouldn't be possible either",
+      "Adding a select option is always restricted to the workspace owner only",
+      "Can edit content is a view-only permission, so no changes of any kind are possible"
+    ],
+    "choicesJa": [
+      "「編集可能(内容のみ)」はページの作成・編集とプロパティ値の変更を許可するが、データベースの構造(プロパティ定義自体)の変更は許可しないため",
+      "「編集可能(内容のみ)」はコメントのみを許可する権限であるため、そもそもプロパティ値の変更もできないはずである",
+      "セレクト選択肢の追加は常にワークスペースオーナーのみに許可された操作であるため",
+      "「編集可能(内容のみ)」は閲覧専用の権限であるため、いかなる変更もできない"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: 「編集可能(内容のみ)」はデータベース内のページ作成・編集やプロパティ値の変更は許可するが、プロパティの定義(選択肢の追加を含む構造変更)は許可しない権限として定義されている(sharing-and-permissions)。\n誤答B(不正解)が誤りの理由: 類似機能の混同 — 「コメント可能」と「編集可能(内容のみ)」を混同しており、実際には後者はプロパティ値の変更ができる。\n誤答C(不正解)が誤りの理由: ロール違い — ワークスペースオーナーに限定される操作ではなく、フルアクセスや編集可能を持つ人であれば構造変更は可能である。\n誤答D(不正解)が誤りの理由: 類似機能の混同 — 「閲覧可能」と混同しており、「編集可能(内容のみ)」は実際に編集操作を許可する。\n出典: sharing-and-permissions",
+    "tags": [
+      "sharing",
+      "permission-levels",
+      "difficulty-3",
+      "business-plus"
+    ],
+    "ref": "sharing-and-permissions"
+  },
+  {
+    "id": "sharing-009",
+    "domain": "sharing",
+    "difficulty": 3,
+    "question": "You are the workspace admin. Two people report page access, one with 'Full access' and one with 'Can edit'. Both can edit all blocks on the page. What is the one capability that distinguishes 'Full access' from 'Can edit' in this scenario?",
+    "questionJa": "あなたはワークスペース管理者です。2人が同じページにアクセスしており、1人は「フルアクセス」、もう1人は「編集可能」を持っています。両者ともページ内のすべてのブロックを編集できます。このシナリオにおいて「フルアクセス」と「編集可能」を区別する唯一の能力は何ですか？",
+    "choices": [
+      "Only people with Full access can add comments",
+      "Only people with Can edit can delete the page",
+      "Only people with Full access can share that page with others",
+      "Only people with Full access can view the page"
+    ],
+    "choicesJa": [
+      "フルアクセスの人だけがコメントを追加できる",
+      "編集可能の人だけがページを削除できる",
+      "フルアクセスの人だけがそのページを他の人と共有できる",
+      "フルアクセスの人だけがページを閲覧できる"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: 「フルアクセス」は編集に加えてそのページを他者と共有する権限を持つのに対し、「編集可能」は編集はできても共有はできない、という点が両者の決定的な違いである(sharing-and-permissions)。\n誤答A(不正解)が誤りの理由: 類似機能の混同 — コメント追加はより下位の「コメント可能」を含むすべての編集権限者が可能であり、フルアクセス限定の能力ではない。\n誤答B(不正解)が誤りの理由: 類似機能の混同 — ページ削除は編集権限を持つ人であれば可能な操作であり、フルアクセス限定ではない。\n誤答D(不正解)が誤りの理由: 類似機能の混同 — 閲覧は「編集可能」を含むすべての権限レベルで可能であり、フルアクセス限定ではない。\n出典: sharing-and-permissions",
+    "tags": [
+      "sharing",
+      "permission-levels",
+      "difficulty-3",
+      "free-tier"
+    ],
+    "ref": "sharing-and-permissions"
+  },
+  {
+    "id": "sharing-010",
+    "domain": "sharing",
+    "difficulty": 3,
+    "question": "You are the workspace admin. You need to grant a temporary consultant the ability to create new entries in a database but explicitly prevent them from ever viewing the entries other team members have already created, even by accident. Which permission level, and why, is uniquely suited to this?",
+    "questionJa": "あなたはワークスペース管理者です。一時的なコンサルタントにデータベース内で新規エントリを作成させる必要がありますが、他のチームメンバーが既に作成したエントリを誤ってでも一切閲覧できないようにする必要があります。この要件に一意に適した権限レベルとその理由はどれですか？",
+    "choices": [
+      "Can edit content — because it allows both creating new pages and editing existing pages",
+      "Can create — because it only allows creating new pages, with no ability to view or edit existing pages at all",
+      "Can comment — because it allows viewing but only commenting",
+      "Can view — because they can reference existing data while creating new entries"
+    ],
+    "choicesJa": [
+      "「編集可能(内容のみ)」— 新規ページの作成と既存ページの編集の両方を許可するため",
+      "「作成可能」— 新規ページの作成のみを許可し、既存ページの閲覧・編集は一切できないため",
+      "「コメント可能」— 閲覧はできてもコメントしかできないため",
+      "「閲覧可能」— 既存データを見ながら新規作成の参考にできるため"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: 「作成可能」はデータベース専用の権限で、新規ページの作成のみを許可し既存ページの閲覧や編集は一切できないため、既存データを完全に隠したいという要件に一意に合致する(sharing-and-permissions)。\n誤答A(不正解)が誤りの理由: 類似機能の混同 — 「編集可能(内容のみ)」は既存ページの編集(プロパティ値の変更含む)も許可してしまい、既存データの閲覧・編集の両方が可能になるため要件に反する。\n誤答C(不正解)が誤りの理由: 類似機能の混同 — 「コメント可能」は既存データの閲覧を許可しており、かつ新規作成もできないため要件を満たさない。\n誤答D(不正解)が誤りの理由: 類似機能の混同 — 「閲覧可能」は既存データを見せてしまい、「一切閲覧できないように」という制約に明確に反する。\n出典: sharing-and-permissions",
+    "tags": [
+      "sharing",
+      "permission-levels",
+      "difficulty-3",
+      "business-plus"
+    ],
+    "ref": "sharing-and-permissions"
+  },
+  {
+    "id": "sharing-011",
+    "domain": "sharing",
+    "difficulty": 1,
+    "question": "You are the workspace admin. You share a top-level page with 'Can edit' access to a member, and that member later creates a subpage inside it. By default, what permission level does the new subpage inherit?",
+    "questionJa": "あなたはワークスペース管理者です。あるメンバーにトップレベルのページを「編集可能」で共有したところ、そのメンバーが後にその中にサブページを作成しました。デフォルトでは、その新しいサブページはどの権限レベルを継承しますか？",
+    "choices": [
+      "It automatically becomes Full access",
+      "No permission is inherited at all; it starts out private",
+      "It is automatically downgraded to Can view",
+      "It inherits the same Can edit as the parent page"
+    ],
+    "choicesJa": [
+      "自動的に「フルアクセス」になる",
+      "権限は一切継承されず、初期状態は非公開になる",
+      "自動的に「閲覧可能」に格下げされる",
+      "親ページと同じ「編集可能」を継承する"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: 「親ページの中にサブページを作成すると、そのサブページは親ページの権限を引き継ぐ」と公式ヘルプに明記されている(sharing-and-permissions)。\n誤答A(不正解)が誤りの理由: 類似機能の混同 — 権限は自動的に格上げされるのではなく、親ページの権限レベルをそのまま引き継ぐ。\n誤答B(不正解)が誤りの理由: 類似機能の混同 — 継承ルールの存在自体を否定しており、実際には継承が発生する。\n誤答C(不正解)が誤りの理由: 類似機能の混同 — 権限は格下げされるのではなく、親と同じレベルを引き継ぐ。\n出典: sharing-and-permissions",
+    "tags": [
+      "sharing",
+      "inheritance",
+      "difficulty-1",
+      "free-tier"
+    ],
+    "ref": "sharing-and-permissions"
+  },
+  {
+    "id": "sharing-012",
+    "domain": "sharing",
+    "difficulty": 2,
+    "question": "You are the workspace admin. A user has 'Full access' at the workspace level (shared with 'Everyone at your workspace'), but a specific subpage has been individually restricted to a smaller group that does not include this user. Can this user still open the subpage?",
+    "questionJa": "あなたはワークスペース管理者です。あるユーザーはワークスペースレベルで「フルアクセス」(「ワークスペースの全員」への共有)を持っていますが、特定のサブページはこのユーザーを含まない小さなグループに個別に制限されています。このユーザーはそのサブページを開けますか？",
+    "choices": [
+      "Yes. Notion honors the broadest access level granted to a user, so the workspace-wide access takes effect",
+      "No. The subpage's individual restriction always takes priority over workspace-level sharing",
+      "Yes, but only with view access, not edit access",
+      "No. Workspace-level sharing has no effect on subpages at all"
+    ],
+    "choicesJa": [
+      "開ける。Notionは付与されたアクセスのうち最も広いレベルを優先するため、ワークスペース全体アクセスが有効に働く",
+      "開けない。サブページの個別制限は常にワークスペースレベルの共有より優先される",
+      "開ける。ただし編集はできず閲覧のみ可能になる",
+      "開けない。ワークスペースレベルの共有はサブページには一切影響しない"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: Notionは「最も広いアクセスレベルを優先する」原則があるため、ワークスペース全体への「フルアクセス」共有を持つユーザーは、サブページ個別の制限があってもそのページを開ける(sharing-and-permissions)。これは一見矛盾するようだが公式に確認された挙動である。\n誤答B(不正解)が誤りの理由: 類似機能の混同 — 継承の一般原則(サブページに絞った制限が有効になる場合がある)と「最も広いアクセス優先」の原則を取り違えており、実際にはワークスペース全体アクセスの方が有効になる。\n誤答C(不正解)が誤りの理由: 類似機能の混同 — フルアクセスは編集も共有も含む権限であり、閲覧のみに制限されることはない。\n誤答D(不正解)が誤りの理由: 類似機能の混同 — ワークスペースレベルの共有はサブページにも影響し、無関係ではない。\n出典: sharing-and-permissions",
+    "tags": [
+      "sharing",
+      "inheritance",
+      "difficulty-2",
+      "free-tier"
+    ],
+    "ref": "sharing-and-permissions"
+  },
+  {
+    "id": "sharing-013",
+    "domain": "sharing",
+    "difficulty": 2,
+    "question": "You are the workspace admin. A member belongs to both the 'Marketing' teamspace (which grants only 'Can view' by default) and the 'Managers' group (which has been given 'Can comment' access to the same teamspace). What access level will this member actually have?",
+    "questionJa": "あなたはワークスペース管理者です。あるメンバーは「マーケティング」チームスペース(デフォルトで「閲覧可能」のみを付与)と「マネージャー」グループ(同じチームスペースに「コメント可能」を付与されている)の両方に所属しています。このメンバーが実際に持つアクセスレベルはどれですか？",
+    "choices": [
+      "Can view",
+      "Can comment",
+      "Can edit",
+      "Full access"
+    ],
+    "choicesJa": [
+      "閲覧可能",
+      "コメント可能",
+      "編集可能",
+      "フルアクセス"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: 公式ガイドは「個人は常に最も広いアクセスレベルを保持する」と明記しており、あるチームスペースで一方が閲覧のみ、他方がコメント可能であれば、コメント可能な権限を持つことになる(grant-access-teamspaces)。\n誤答A(不正解)が誤りの理由: 類似機能の混同 — より制限の強い方(閲覧可能)が優先されると誤認しているが、実際には最も広い方が優先される。\n誤答C(不正解)が誤りの理由: 類似機能の混同 — このシナリオのどちらのグループも編集可能を付与していないため、編集可能にはならない。\n誤答D(不正解)が誤りの理由: 類似機能の混同 — フルアクセスを付与するグループは存在しないため成立しない。\n出典: grant-access-teamspaces",
+    "tags": [
+      "sharing",
+      "inheritance",
+      "difficulty-2",
+      "business-plus"
+    ],
+    "ref": "grant-access-teamspaces"
+  },
+  {
+    "id": "sharing-014",
+    "domain": "sharing",
+    "difficulty": 2,
+    "question": "You are the workspace admin. A page inside a teamspace inherits the teamspace's default access level. A teamspace owner wants one specific page to be visible to only a small subset of teamspace members, different from the teamspace's general setting. Is this possible?",
+    "questionJa": "あなたはワークスペース管理者です。チームスペース内のページはチームスペースのデフォルトアクセスレベルを継承します。チームスペースオーナーは、チームスペース全体の設定とは異なる、ごく一部のメンバーだけに見えるようにしたい特定のページが1つあります。これは可能ですか？",
+    "choices": [
+      "Not possible. A page inside a teamspace can never override the teamspace-wide setting",
+      "Possible, but only if the teamspace itself is switched to Private",
+      "Not possible. Only the workspace owner can customize permissions at the individual page level",
+      "Possible. Pages inherit the teamspace's permissions by default, but can be individually customized via the Share menu"
+    ],
+    "choicesJa": [
+      "不可能。チームスペース内のページはチームスペース全体設定を常に上書きできない",
+      "可能。ただしその場合はチームスペース自体をPrivateに変更する必要がある",
+      "不可能。ページ単位のカスタマイズはワークスペースオーナーしか行えない",
+      "可能。ページはデフォルトでチームスペースの権限を継承するが、Shareメニューからページ単位で個別にカスタマイズできる"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: ページはデフォルトでチームスペースの権限を継承するが、Shareメニューを通じて個別にカスタマイズでき、フルアクセス/編集可能/コメント可能/閲覧可能/アクセスなしの5段階を設定できる(grant-access-teamspaces)。\n誤答A(不正解)が誤りの理由: スコープ違い — ページ単位の個別設定は可能であり、チームスペース全体設定を上書きできないというのは誤り。\n誤答B(不正解)が誤りの理由: スコープ違い — チームスペース全体をPrivateにする必要はなく、ページ単位のカスタマイズで十分対応できる。\n誤答C(不正解)が誤りの理由: ロール違い — ページ単位のカスタマイズはチームスペースオーナーやページへのフルアクセス権を持つ人でも行える操作であり、ワークスペースオーナー限定ではない。\n出典: grant-access-teamspaces",
+    "tags": [
+      "sharing",
+      "inheritance",
+      "difficulty-2",
+      "business-plus"
+    ],
+    "ref": "grant-access-teamspaces"
+  },
+  {
+    "id": "sharing-015",
+    "domain": "sharing",
+    "difficulty": 3,
+    "question": "You are the workspace admin. A guest was individually invited to a subpage with 'Can edit'. Later, the parent page's sharing settings are changed to 'Can view' for everyone with access, but the guest's individual invitation to the subpage is left untouched. What access does the guest have on the subpage now?",
+    "questionJa": "あなたはワークスペース管理者です。あるゲストがサブページに個別に「編集可能」で招待されていました。後で親ページの共有設定がアクセス権を持つ全員に対して「閲覧可能」に変更されましたが、ゲストのサブページへの個別招待はそのまま変更されていません。このゲストは現在サブページに対してどの権限を持ちますか？",
+    "choices": [
+      "The parent page's change takes priority, so it is automatically downgraded to Can view",
+      "Because the permissions conflict, the guest loses all access to the subpage",
+      "They retain their individual Can edit invitation to the subpage, so they can still edit it",
+      "It is automatically upgraded to Full access"
+    ],
+    "choicesJa": [
+      "親ページの変更が優先されるため、自動的に「閲覧可能」に格下げされる",
+      "権限が矛盾するため、ゲストはサブページに一切アクセスできなくなる",
+      "サブページへの個別の「編集可能」招待を保持しているため、引き続き編集可能である",
+      "自動的に「フルアクセス」に昇格する"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: サブページへの個別招待は独立して保持され、親ページの共有設定の変更だけでは自動的に上書きされない。Notionは最も広いアクセスレベルを優先する原則があるため、個別に付与された「編集可能」がそのまま有効である(sharing-and-permissions)。\n誤答A(不正解)が誤りの理由: 類似機能の混同 — 親の設定変更が個別招待を自動的に格下げするという誤解であり、実際には個別招待の方が広ければそちらが優先される。\n誤答B(不正解)が誤りの理由: 類似機能の混同 — 権限同士は「矛盾」してアクセス不能になるのではなく、より広い方が有効になる仕組みである。\n誤答D(不正解)が誤りの理由: 類似機能の混同 — 個別招待の権限レベル(編集可能)を超えて自動的にフルアクセスへ昇格することはない。\n出典: sharing-and-permissions",
+    "tags": [
+      "sharing",
+      "inheritance",
+      "difficulty-3",
+      "free-tier"
+    ],
+    "ref": "sharing-and-permissions"
+  },
+  {
+    "id": "sharing-016",
+    "domain": "sharing",
+    "difficulty": 1,
+    "question": "You are the workspace admin. You move a page with its own custom sharing settings into a new parent page. What happens to the moved page's existing individual permissions?",
+    "questionJa": "あなたはワークスペース管理者です。独自のカスタム共有設定を持つページを新しい親ページの配下に移動しました。移動したページの既存の個別権限はどうなりますか？",
+    "choices": [
+      "The individually configured permissions remain as they are, and the new parent's permissions apply on top of them",
+      "All individual permissions are automatically removed, becoming identical to the new parent",
+      "The individual permissions are temporarily disabled, and access is blocked until manually reconfigured",
+      "The individual permissions are only carried over to the new parent's owner"
+    ],
+    "choicesJa": [
+      "個別に設定された権限はそのまま維持され、新しい親の権限が追加で及ぶ",
+      "個別の権限はすべて自動的に削除され、新しい親と完全に同一になる",
+      "個別の権限は一時的に無効化され、手動で再設定するまでアクセス不能になる",
+      "個別の権限は新しい親のオーナーにのみ引き継がれる"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: ページを別の親の下に移動しても、そのページに個別設定された既存の共有権限は維持され、これに新しい親ページからのアクセス(最も広いアクセスが優先される原則に基づく)が加わる(sharing-and-permissions, intro-to-teamspaces)。\n誤答B(不正解)が誤りの理由: 類似機能の混同 — 個別権限が消去されるという誤解であり、実際には既存の個別設定は保持される。\n誤答C(不正解)が誤りの理由: 類似機能の混同 — 権限が一時的に無効化されることはなく、移動直後もアクセスは維持される。\n誤答D(不正解)が誤りの理由: 類似機能の混同 — 個別権限は既存の招待者全員に対して維持されるのであって、新しい親のオーナーだけに引き継がれるものではない。\n出典: sharing-and-permissions",
+    "tags": [
+      "sharing",
+      "inheritance",
+      "difficulty-1",
+      "free-tier"
+    ],
+    "ref": "sharing-and-permissions"
+  },
+  {
+    "id": "sharing-017",
+    "domain": "sharing",
+    "difficulty": 2,
+    "question": "You are the workspace admin. A member with 'Can view' access to a parent page creates nothing themselves, but you individually share a specific sub-page inside it with them at 'Can edit'. Which access level applies when they open that sub-page?",
+    "questionJa": "あなたはワークスペース管理者です。あるメンバーは親ページに「閲覧可能」でアクセスしていますが、その中の特定のサブページについては個別に「編集可能」で共有しました。このメンバーがそのサブページを開いたとき、どちらのアクセスレベルが適用されますか？",
+    "choices": [
+      "Can view (the parent page's permission always takes priority)",
+      "Can edit (the individually granted, broader permission)",
+      "Can comment (automatically adjusted as a middle ground between the two)",
+      "No access (blocked due to the conflict)"
+    ],
+    "choicesJa": [
+      "閲覧可能(親ページの権限が常に優先される)",
+      "編集可能(個別付与された、より広い権限)",
+      "コメント可能(両者の中間として自動調整される)",
+      "アクセス不可(矛盾のためブロックされる)"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: 最も広いアクセスレベルが優先される原則により、個別に付与された「編集可能」(親の「閲覧可能」より広い)が有効になる(sharing-and-permissions)。\n誤答A(不正解)が誤りの理由: 類似機能の混同 — 親の権限が常に優先されるという理解は誤りで、実際には最も広い権限が優先される。\n誤答C(不正解)が誤りの理由: 類似機能の混同 — Notionには権限を自動的に「中間値」に調整する仕組みは存在しない。\n誤答D(不正解)が誤りの理由: 類似機能の混同 — 権限同士が矛盾してアクセス不能になることはなく、必ずどちらか広い方が有効になる。\n出典: sharing-and-permissions",
+    "tags": [
+      "sharing",
+      "inheritance",
+      "difficulty-2",
+      "free-tier"
+    ],
+    "ref": "sharing-and-permissions"
+  },
+  {
+    "id": "sharing-018",
+    "domain": "sharing",
+    "difficulty": 2,
+    "question": "You are the workspace admin. You want to make sure a highly sensitive subpage is genuinely inaccessible to a manager who otherwise has 'Full access' to the entire workspace via the 'Everyone at your workspace' setting. Based on Notion's inheritance rules, can restricting the subpage individually block that manager?",
+    "questionJa": "あなたはワークスペース管理者です。「ワークスペースの全員」設定によりワークスペース全体に「フルアクセス」を持つマネージャーに対して、非常に機密性の高いサブページを本当にアクセス不能にしたいと考えています。Notionの継承ルールに基づくと、サブページを個別に制限することでそのマネージャーをブロックできますか？",
+    "choices": [
+      "Yes, it can be blocked. The subpage's individual restriction always takes priority over the workspace-wide setting",
+      "Yes, it can be blocked, but it only takes effect once that person logs out",
+      "No, it cannot be blocked. Because the broadest access level takes priority, someone with workspace-wide access can still open the subpage",
+      "No, it cannot be blocked, but moving the page to a different workspace would solve it instead"
+    ],
+    "choicesJa": [
+      "ブロックできる。サブページの個別制限は常にワークスペース全体設定より優先される",
+      "ブロックできる。ただし本人が一度ログアウトするまで反映されない",
+      "ブロックできない。最も広いアクセスレベルが優先されるため、ワークスペース全体アクセスを持つ人はサブページも開ける",
+      "ブロックできない。ただしその代わりページを別のワークスペースに移動すれば解決する"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: Notionは最も広いアクセスレベルを優先するため、ワークスペース全体への「フルアクセス」を持つ人は、サブページ個別の制限があってもそのページを開けてしまう。真に隔離したい場合は個別制限ではなく別の設計(専用チームスペースの利用など)が必要である(sharing-and-permissions)。\n誤答A(不正解)が誤りの理由: 類似機能の混同 — 個別制限が常に優先されるという理解は誤りで、実際にはより広いアクセスの方が優先される。\n誤答B(不正解)が誤りの理由: 類似機能の混同 — ログアウトの有無に関わらず、最も広いアクセスの原則自体が変わることはない。\n誤答D(不正解)が誤りの理由: スコープ違い — ワークスペースを分けることは有効な緩和策となり得るが、設問が問うている「個別制限でブロックできるか」という直接の答えにはなっていない。\n出典: sharing-and-permissions",
+    "tags": [
+      "sharing",
+      "inheritance",
+      "difficulty-2",
+      "free-tier"
+    ],
+    "ref": "sharing-and-permissions"
+  },
+  {
+    "id": "sharing-019",
+    "domain": "sharing",
+    "difficulty": 2,
+    "question": "You are the workspace admin at a design agency. You want a specific page to be accessible to everyone in the 'Design' teamspace, without inviting each member individually. What is the correct scope-level approach?",
+    "questionJa": "あなたはデザイン代理店のワークスペース管理者です。各メンバーを個別に招待することなく、「デザイン」チームスペースの全員が特定のページにアクセスできるようにしたいと考えています。正しいスコープレベルのアプローチはどれですか？",
+    "choices": [
+      "Invite each member individually to the page one by one",
+      "Share the page with 'Everyone at your workspace,' making it accessible to members of other teamspaces as well",
+      "Add each member to the page as a guest",
+      "Create the page inside the 'Design' teamspace so it inherits the teamspace's default permissions"
+    ],
+    "choicesJa": [
+      "各メンバーを一人ずつページに個別招待する",
+      "ページを「ワークスペースの全員」に共有し、他のチームスペースのメンバーも含めてアクセス可能にする",
+      "各メンバーをゲストとしてページに追加する",
+      "そのページを「デザイン」チームスペース内に作成し、チームスペースのデフォルト権限を継承させる"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: チームスペース内に作成されたページは、そのチームスペースのメンバーに対してデフォルトのアクセス権を継承するため、個別招待なしにチームスペース全員へ効率的にアクセスを付与できる(sharing-and-permissions, grant-access-teamspaces)。\n誤答A(不正解)が誤りの理由: スコープ違い — 個別招待はページ単位の共有であり、要件の「個別招待せずに」という条件に反する非効率な方法である。\n誤答B(不正解)が誤りの理由: スコープ違い — ワークスペース全体共有は「デザイン」チームスペース以外のメンバーにもアクセスを許してしまい、意図したスコープを超える。\n誤答C(不正解)が誤りの理由: ロール違い/スコープ違い — 既存のワークスペースメンバーをゲストとして扱うのは不適切であり、ゲストはページ単位の追加が必要でチームスペース単位の効率化にならない。\n出典: sharing-and-permissions",
+    "tags": [
+      "sharing",
+      "scope",
+      "difficulty-2",
+      "free-tier"
+    ],
+    "ref": "sharing-and-permissions"
+  },
+  {
+    "id": "sharing-020",
+    "domain": "sharing",
+    "difficulty": 1,
+    "question": "You are the workspace admin. Which of the following best describes 'page-level' sharing as opposed to teamspace-level or workspace-level sharing?",
+    "questionJa": "あなたはワークスペース管理者です。チームスペースレベルやワークスペースレベルの共有と対比した場合、「ページ単位」の共有を最もよく表しているのはどれですか？",
+    "choices": [
+      "Individually inviting a specific person or group to that one page (and optionally its sub-pages)",
+      "Automatically granting access to every member of the workspace",
+      "Simultaneously granting access to every workspace within the organization",
+      "Granting access in bulk to every member of a teamspace"
+    ],
+    "choicesJa": [
+      "特定の個人またはグループを、その1つのページ(および任意でその配下)に対して個別に招待すること",
+      "ワークスペースのすべてのメンバーに自動的にアクセスを与えること",
+      "組織内のすべてのワークスペースに同時にアクセスを与えること",
+      "チームスペースの全メンバーに一括でアクセスを与えること"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: ページ単位の共有とは、特定の個人やグループをそのページ(と配下ページ)に対して個別に招待する仕組みであり、ワークスペースメンバーにもゲストにも使える最も細かい粒度の共有である(sharing-and-permissions)。\n誤答B(不正解)が誤りの理由: スコープ違い — これはワークスペースレベルの共有(「ワークスペースの全員」)の説明であり、ページ単位とは異なる。\n誤答C(不正解)が誤りの理由: スコープ違い — 組織レベルの管理はさらに上位のスコープであり、ページ単位の共有とは無関係。\n誤答D(不正解)が誤りの理由: スコープ違い — これはチームスペースレベルの共有の説明であり、ページ単位の共有とは異なる粒度である。\n出典: sharing-and-permissions",
+    "tags": [
+      "sharing",
+      "scope",
+      "difficulty-1",
+      "free-tier"
+    ],
+    "ref": "sharing-and-permissions"
+  },
+  {
+    "id": "sharing-021",
+    "domain": "sharing",
+    "difficulty": 2,
+    "question": "You are the workspace admin. You want engineers who join the company in the future to automatically gain access to the 'Engineering' teamspace without you having to manually add each new hire. What is the most efficient scope-level solution?",
+    "questionJa": "あなたはワークスペース管理者です。今後入社するエンジニアが、新入社員ごとに手動で追加することなく自動的に「エンジニアリング」チームスペースへのアクセスを得られるようにしたいと考えています。最も効率的なスコープレベルの解決策はどれですか？",
+    "choices": [
+      "Individually invite each new hire to the relevant pages one by one as they join",
+      "Set the teamspace to Private and share an invite link",
+      "Create an 'Engineers' group and add that group to the 'Engineering' teamspace; new hires automatically join the teamspace once added to the group",
+      "Change the entire workspace to a 'public to everyone' setting"
+    ],
+    "choicesJa": [
+      "新入社員が入社するたびに、個別にページ単位で招待する",
+      "チームスペースをPrivateに設定し、招待リンクを共有する",
+      "「エンジニア」グループを作成し、そのグループを「エンジニアリング」チームスペースに追加する。新入社員はグループに追加するだけで自動的にチームスペースに参加できる",
+      "ワークスペース全体を「全員に公開」設定に変更する"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: グループをチームスペースに追加しておけば、新しいエンジニアが入社した際にそのグループに追加するだけで自動的に同じチームスペース群に参加できる、と公式ガイドに明記されている(grant-access-teamspaces)。\n誤答A(不正解)が誤りの理由: スコープ違い — ページ単位の個別招待は非効率であり、「自動的に」という要件を満たさない。\n誤答B(不正解)が誤りの理由: 類似機能の混同 — Privateチームスペースの可視性設定はグループによる自動追加の仕組みとは別問題であり、招待リンクの共有だけでは自動化にならない。\n誤答D(不正解)が誤りの理由: スコープ違い — ワークスペース全体を公開設定にするのは過剰であり、意図しない範囲まで公開してしまう。\n出典: grant-access-teamspaces",
+    "tags": [
+      "sharing",
+      "scope",
+      "difficulty-2",
+      "business-plus"
+    ],
+    "ref": "grant-access-teamspaces"
+  },
+  {
+    "id": "sharing-022",
+    "domain": "sharing",
+    "difficulty": 2,
+    "question": "You are the workspace admin. Which statement correctly distinguishes workspace-level sharing from teamspace-level sharing?",
+    "questionJa": "あなたはワークスペース管理者です。ワークスペースレベルの共有とチームスペースレベルの共有を正しく区別している記述はどれですか？",
+    "choices": [
+      "Workspace-level sharing targets only guests, while teamspace-level sharing targets only members",
+      "Workspace-level sharing ('Everyone at your workspace') targets every member of the whole organization, while teamspace-level sharing is limited to only the members who belong to that specific teamspace",
+      "Workspace-level sharing and teamspace-level sharing are synonyms referring to the same scope",
+      "Teamspace-level sharing always covers a broader scope than workspace-level sharing"
+    ],
+    "choicesJa": [
+      "ワークスペースレベルの共有はゲストのみを対象とし、チームスペースレベルの共有はメンバーのみを対象とする",
+      "ワークスペースレベルの共有(「ワークスペースの全員」)は組織全体のメンバー全員を対象にするのに対し、チームスペースレベルの共有は特定のチームスペースに参加しているメンバーのみを対象にする",
+      "ワークスペースレベルの共有とチームスペースレベルの共有は同じ範囲を指す同義語である",
+      "チームスペースレベルの共有の方がワークスペースレベルの共有より常に広い範囲をカバーする"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: 「ワークスペースの全員」オプションはワークスペース全体のメンバーを対象とする最も広い共有スコープであり、チームスペースレベルの共有はそのチームスペースに参加しているメンバーのみに限定される、より狭いスコープである(sharing-and-permissions)。\n誤答A(不正解)が誤りの理由: 類似機能の混同 — ワークスペースレベルの共有はゲスト専用ではなく、メンバー全体を対象とする。\n誤答C(不正解)が誤りの理由: スコープ違い — 両者は明確に異なる範囲を持つスコープであり、同義語ではない。\n誤答D(不正解)が誤りの理由: スコープ違い — チームスペースはワークスペースの下位区分であるため、常にワークスペースより狭い範囲になる。\n出典: sharing-and-permissions",
+    "tags": [
+      "sharing",
+      "scope",
+      "difficulty-2",
+      "free-tier"
+    ],
+    "ref": "sharing-and-permissions"
+  },
+  {
+    "id": "sharing-023",
+    "domain": "sharing",
+    "difficulty": 3,
+    "question": "You are the workspace admin. A page lives inside the 'Finance' teamspace, which grants 'Can view' to all teamspace members by default. You individually share the page with one specific teamspace member at 'Can comment', and separately the entire workspace has 'Everyone at your workspace' set to 'Can view' at the top-level parent. What access does that specific member have on the page?",
+    "questionJa": "あなたはワークスペース管理者です。あるページは「経理」チームスペース内にあり、デフォルトでチームスペースの全メンバーに「閲覧可能」が付与されています。あなたはそのページを特定の1人のチームスペースメンバーに個別に「コメント可能」で共有し、また別途、最上位の親ページでワークスペース全体の「ワークスペースの全員」設定が「閲覧可能」になっています。この特定のメンバーはそのページに対してどのアクセスレベルを持ちますか？",
+    "choices": [
+      "Can view (the teamspace's default setting always takes priority)",
+      "Full access (having multiple access paths automatically elevates it to the top)",
+      "No access (blocked because the multiple settings conflict)",
+      "Can comment (the individually granted permission, broader than all other sources, takes effect)"
+    ],
+    "choicesJa": [
+      "閲覧可能(チームスペースのデフォルト設定が常に優先される)",
+      "フルアクセス(複数のアクセス経路があるため自動的に最上位になる)",
+      "アクセス不可(複数の設定が競合するため無効化される)",
+      "コメント可能(個別付与された、他の全ソースより広い権限が有効になる)"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: 最も広いアクセスレベルが優先される原則により、このメンバーが持つ複数のアクセス経路(チームスペースの閲覧可能、ワークスペース全体の閲覧可能、個別のコメント可能)のうち、最も広い「コメント可能」が有効になる(sharing-and-permissions, grant-access-teamspaces)。\n誤答A(不正解)が誤りの理由: 類似機能の混同 — チームスペースのデフォルト設定が常に優先されるという理解は誤りで、個別付与のより広い権限が優先される。\n誤答B(不正解)が誤りの理由: 類似機能の混同 — 複数のアクセス経路があるからといって自動的にフルアクセスになるわけではなく、実際に付与された権限のうち最も広いものが適用される。\n誤答C(不正解)が誤りの理由: 類似機能の混同 — 権限は競合してブロックされるのではなく、常にどれか一つ(最も広いもの)が有効になる仕組みである。\n出典: sharing-and-permissions",
+    "tags": [
+      "sharing",
+      "scope",
+      "difficulty-3",
+      "business-plus"
+    ],
+    "ref": "sharing-and-permissions"
+  },
+  {
+    "id": "sharing-024",
+    "domain": "sharing",
+    "difficulty": 2,
+    "question": "You are the workspace admin. A department wants full autonomy over their own set of pages, including deciding who can be a member and configuring their own security defaults, separate from the rest of the company. Which sharing scope is designed for this purpose?",
+    "questionJa": "あなたはワークスペース管理者です。ある部門が、会社の他の部分とは切り離して、自分たちのページ群に対する完全な自律性(メンバーの決定や独自のセキュリティ既定値の設定を含む)を持ちたいと希望しています。この目的のために設計された共有スコープはどれですか？",
+    "choices": [
+      "Teamspace",
+      "Individual page sharing",
+      "Workspace-wide 'Everyone' setting",
+      "Web publishing via a public link"
+    ],
+    "choicesJa": [
+      "チームスペース",
+      "個別ページ共有",
+      "ワークスペース全体の「全員」設定",
+      "公開リンクによるWeb公開"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: チームスペースは部門やチームごとにメンバーシップと権限を管理できる単位として設計されており、独自の設定カテゴリ(メンバー、権限、セキュリティ等)を持つ(intro-to-teamspaces)。\n誤答B(不正解)が誤りの理由: スコープ違い — 個別ページ共有は1ページ単位の細かい粒度であり、部門全体の自律的な管理単位としては非効率。\n誤答C(不正解)が誤りの理由: スコープ違い — ワークスペース全体の「全員」設定は会社全体を対象とし、特定部門だけの自律性を実現する仕組みではない。\n誤答D(不正解)が誤りの理由: 類似機能の混同 — Web公開は社外への公開の話であり、社内の部門別自律管理とは異なる目的の機能である。\n出典: intro-to-teamspaces",
+    "tags": [
+      "sharing",
+      "scope",
+      "difficulty-2",
+      "free-tier"
+    ],
+    "ref": "intro-to-teamspaces"
+  },
+  {
+    "id": "sharing-025",
+    "domain": "sharing",
+    "difficulty": 2,
+    "question": "You are the workspace admin. You need to add both an individual freelancer and an entire internal group to the same teamspace in a single action. Where in Notion do you do this?",
+    "questionJa": "あなたはワークスペース管理者です。個人のフリーランサーと社内の1グループの両方を、1つのチームスペースに一度の操作で追加する必要があります。Notionのどこでこれを行いますか？",
+    "choices": [
+      "Add them from each workspace member's individual profile page",
+      "Open the '...' menu next to the teamspace name, go to teamspace settings, and on the Members tab type their name and click '+ Add'",
+      "Bulk-import them from the audit log screen",
+      "Add them from the Security tab in workspace settings"
+    ],
+    "choicesJa": [
+      "各ワークスペースメンバーの個人プロフィールページから追加する",
+      "チームスペース名の横にある「…」メニューからチームスペース設定を開き、Membersタブで名前を入力して「+ Add」する",
+      "監査ログ画面から一括インポートする",
+      "ワークスペース設定のSecurityタブから追加する"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: チームスペース名の横の「…」メニューからチームスペース設定を開き、Membersタブで名前を入力して「+ Add」することで、個人・グループを問わず同時に追加できる(grant-access-teamspaces)。\n誤答A(不正解)が誤りの理由: 類似機能の混同 — 個人プロフィールページにはチームスペースへのメンバー追加機能は存在しない。\n誤答C(不正解)が誤りの理由: 類似機能の混同 — 監査ログは記録の閲覧機能であり、メンバー追加の操作画面ではない。\n誤答D(不正解)が誤りの理由: スコープ違い — ワークスペース設定のSecurityタブはセキュリティポリシーの設定用であり、チームスペースへのメンバー追加とは異なる機能。\n出典: grant-access-teamspaces",
+    "tags": [
+      "sharing",
+      "scope",
+      "difficulty-2",
+      "business-plus"
+    ],
+    "ref": "grant-access-teamspaces"
+  },
+  {
+    "id": "sharing-026",
+    "domain": "sharing",
+    "difficulty": 1,
+    "question": "You are the workspace admin for a consulting firm. You want to publish a proposal page so that any external client can view it via a link, without requiring them to have a Notion account. Which feature should you use?",
+    "questionJa": "あなたはコンサルティング会社のワークスペース管理者です。提案書ページを、外部クライアントがNotionアカウントを持たなくてもリンク経由で閲覧できるように公開したいと考えています。どの機能を使うべきですか？",
+    "choices": [
+      "Invite them to the page as a guest",
+      "Add them to a teamspace",
+      "Add them to a permission group",
+      "A public link (Share to web)"
+    ],
+    "choicesJa": [
+      "ゲストとしてページに招待する",
+      "チームスペースに追加する",
+      "権限グループに追加する",
+      "公開リンク(Share to web)"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: 「Anyone on the web with link」という公開リンク設定を有効にすると、Notionアカウントを持たない誰でもそのリンクからページを閲覧できるようになる(sharing-and-permissions)。\n誤答A(不正解)が誤りの理由: 類似機能の混同 — ゲスト招待にはメールアドレスの登録とNotionアカウントが必要であり、「アカウント不要」という要件に反する。\n誤答B(不正解)が誤りの理由: スコープ違い — チームスペースへの追加は社内メンバー・ゲスト向けの仕組みであり、不特定多数の外部公開には使わない。\n誤答C(不正解)が誤りの理由: ロール違い/スコープ違い — 権限グループはワークスペース内部のメンバー管理の仕組みであり、外部への公開機能ではない。\n出典: sharing-and-permissions",
+    "tags": [
+      "sharing",
+      "web-publishing",
+      "difficulty-1",
+      "free-tier"
+    ],
+    "ref": "sharing-and-permissions"
+  },
+  {
+    "id": "sharing-027",
+    "domain": "sharing",
+    "difficulty": 2,
+    "question": "You are the workspace admin. You publish a page to the web with a link expiration date one month out, intending it for a time-limited marketing campaign. What happens once that date passes?",
+    "questionJa": "あなたはワークスペース管理者です。期間限定のマーケティングキャンペーン用に、1か月後に失効するリンク有効期限を設定してページをWeb公開しました。その日付を過ぎるとどうなりますか？",
+    "choices": [
+      "The expiration date is just a cosmetic indicator in the UI; the link actually remains valid indefinitely",
+      "The page itself is automatically deleted once the expiration date passes",
+      "Once the set expiration date passes, the public link becomes invalid and can no longer be accessed",
+      "The expiration date only affects workspace members' access and has no effect on the external public link"
+    ],
+    "choicesJa": [
+      "有効期限はUIの表示上の目安に過ぎず、リンクは実際には無期限で有効であり続ける",
+      "有効期限を過ぎると自動的にページ自体が削除される",
+      "設定した有効期限を過ぎると公開リンクは無効になり、それ以降アクセスできなくなる",
+      "有効期限はワークスペースメンバーのアクセスにのみ影響し、外部公開リンクには影響しない"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: 公開リンクには有効期限を設定でき、その日時を過ぎるとリンクは無効化されアクセスできなくなる、という設定が可能である(sharing-and-permissions)。\n誤答A(不正解)が誤りの理由: 類似機能の混同 — 有効期限は実際にリンクの有効性を制御する機能であり、単なる表示上の目安ではない。\n誤答B(不正解)が誤りの理由: 類似機能の混同 — 有効期限が切れてもページ自体(コンテンツ)は削除されず、公開アクセスのみが遮断される。\n誤答D(不正解)が誤りの理由: 類似機能の混同 — 有効期限は外部への公開リンクのアクセス制御機能であり、ワークスペースメンバーの内部アクセスとは無関係である。\n出典: sharing-and-permissions",
+    "tags": [
+      "sharing",
+      "web-publishing",
+      "difficulty-2",
+      "free-tier"
+    ],
+    "ref": "sharing-and-permissions"
+  },
+  {
+    "id": "sharing-028",
+    "domain": "sharing",
+    "difficulty": 3,
+    "question": "You are the workspace admin at an Enterprise-tier company. A colleague argues: 'Since our workspace is on Enterprise, individual pages can no longer be published to the web at all.' Is this correct?",
+    "questionJa": "あなたはEnterpriseプランの会社のワークスペース管理者です。ある同僚が「うちのワークスペースはEnterpriseだから、もう個々のページをWeb公開すること自体が一切できないはずだ」と主張しています。これは正しいですか？",
+    "choices": [
+      "Incorrect. Publishing an individual page is itself available on lower-tier plans too; Enterprise only adds an admin setting to forcibly disable publishing at the organization/workspace level",
+      "Correct. On the Enterprise plan, the ability to publish individual pages has been completely removed",
+      "Incorrect. Web publishing is a brand-new Enterprise-only feature and cannot be used at all on lower-tier plans",
+      "Correct. On Enterprise, the audit log is the only way to share externally, replacing public links"
+    ],
+    "choicesJa": [
+      "誤り。個別ページの公開自体は下位プランでも可能な機能であり、Enterpriseでは組織/ワークスペース単位で公開機能を強制的に無効化する管理者設定が追加されるだけである",
+      "正しい。Enterpriseプランでは個別ページの公開機能自体が完全に廃止されている",
+      "誤り。Web公開機能はEnterprise限定の新機能であり、下位プランでは一切使えない",
+      "正しい。Enterpriseでは公開リンクの代わりに監査ログでしか外部共有できない"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: 個別ページの公開自体はすべてのプランで提供される基本機能であり、Enterpriseで追加されるのは組織/ワークスペース単位で公開サイト・フォーム・公開リンクを強制的に無効化できる管理者設定である(organization-level-controls, workspace-settings)。「公開機能そのものがEnterprise限定」という誤解に注意する必要がある。\n誤答B(不正解)が誤りの理由: プラン違い — 公開機能はEnterpriseで廃止されるどころか、無効化する権限が追加されるだけであり、廃止という主張は誤り。\n誤答C(不正解)が誤りの理由: プラン違い — Web公開機能は下位プランでも基本的に利用可能であり、Enterprise限定の新機能ではない。\n誤答D(不正解)が誤りの理由: 類似機能の混同 — 監査ログは記録・追跡の機能であり、外部共有の代替手段ではない。\n出典: organization-level-controls",
+    "tags": [
+      "sharing",
+      "web-publishing",
+      "difficulty-3",
+      "enterprise-only"
+    ],
+    "ref": "organization-level-controls"
+  },
+  {
+    "id": "sharing-029",
+    "domain": "sharing",
+    "difficulty": 1,
+    "question": "You are the workspace admin. Which of the following is a modern alternative to a simple public link that offers additional customization and SEO indexing for externally published content?",
+    "questionJa": "あなたはワークスペース管理者です。外部公開コンテンツに対して、シンプルな公開リンクよりも追加のカスタマイズ性やSEOインデックスを提供する現代的な代替手段はどれですか？",
+    "choices": [
+      "Audit log",
+      "Notion Sites",
+      "SCIM provisioning",
+      "Permission groups"
+    ],
+    "choicesJa": [
+      "監査ログ",
+      "Notion Sites",
+      "SCIMプロビジョニング",
+      "権限グループ"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: Notion Sitesは公開リンクの代替として、カスタムデザインやSEOインデックスなどの追加機能を提供する外部公開の仕組みである(sharing-and-permissions)。\n誤答A(不正解)が誤りの理由: 類似機能の混同 — 監査ログは操作履歴の記録機能であり、外部公開とは無関係。\n誤答C(不正解)が誤りの理由: 類似機能の混同 — SCIMはユーザーの自動プロビジョニングの仕組みであり、Web公開とは無関係。\n誤答D(不正解)が誤りの理由: 類似機能の混同 — 権限グループは社内アクセス管理の仕組みであり、外部公開の代替手段ではない。\n出典: sharing-and-permissions",
+    "tags": [
+      "sharing",
+      "web-publishing",
+      "difficulty-1",
+      "free-tier"
+    ],
+    "ref": "sharing-and-permissions"
+  },
+  {
+    "id": "sharing-030",
+    "domain": "sharing",
+    "difficulty": 2,
+    "question": "You are the workspace admin. Organization-level controls allow disabling public site publishing at the organization level, but a specific teamspace has explicitly re-enabled publishing for itself. Based on Notion's stated priority rules, what happens in that teamspace?",
+    "questionJa": "あなたはワークスペース管理者です。組織レベルの管理では組織全体でサイト公開を無効化できますが、特定のチームスペースがそのチームスペースについて明示的に公開を再度有効化しています。Notionが明記する優先順位ルールに基づくと、そのチームスペースではどうなりますか？",
+    "choices": [
+      "The organization-level setting always overrides everything, so publishing remains prohibited in that teamspace too",
+      "Because the settings conflict, the teamspace itself is automatically archived by the system",
+      "Publishing is allowed in that teamspace, because the most granular (lower-level) setting takes priority over the higher-level setting",
+      "The organization-level setting and the teamspace setting are independent, and publishing is always decided purely on a per-page basis regardless of either setting"
+    ],
+    "choicesJa": [
+      "組織レベルの設定が常にすべてを上書きするため、そのチームスペースでも公開は禁止されたままになる",
+      "設定が競合するため、そのチームスペース自体がシステムによって自動的にアーカイブされる",
+      "そのチームスペースでは公開が許可される。最も粒度の細かい(下位の)設定が上位設定より優先されるため",
+      "組織レベルの設定とチームスペースの設定は独立しており、公開は常にどちらの設定にも従わず個別ページ単位でのみ判断される"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: organization-level-controlsの記述によれば、最も粒度の細かい設定が上位設定より優先される。例として、組織全体でSites公開を禁止していても特定チームスペースで公開を許可すればそのチームスペースでは公開可能になる、と明記されている(organization-level-controls)。\n誤答A(不正解)が誤りの理由: 類似機能の混同 — 「上位レベルの設定が常に下位を上書きする」という直感的だが誤った理解であり、実際は逆で粒度の細かい設定が優先される。\n誤答B(不正解)が誤りの理由: 類似機能の混同 — 設定の競合によってチームスペースが自動アーカイブされるという仕組みは存在しない。\n誤答D(不正解)が誤りの理由: スコープ違い — 組織レベルとチームスペースレベルの設定は独立ではなく明確な優先順位関係の中で連動する。\n出典: organization-level-controls",
+    "tags": [
+      "sharing",
+      "web-publishing",
+      "difficulty-2",
+      "enterprise-only",
+      "needs-verification"
+    ],
+    "ref": "organization-level-controls"
+  },
+  {
+    "id": "sharing-031",
+    "domain": "sharing",
+    "difficulty": 1,
+    "question": "You are the workspace admin. You want to invite an external freelancer as a guest to a single project page. What is the correct scope at which guests can be invited in Notion?",
+    "questionJa": "あなたはワークスペース管理者です。外部のフリーランサーを1つのプロジェクトページにゲストとして招待したいと考えています。Notionでゲストを招待できる正しいスコープはどれですか？",
+    "choices": [
+      "The entire workspace, exactly like a regular member",
+      "An entire teamspace only, never a single page",
+      "The organization level, spanning multiple workspaces",
+      "Individual pages only (and their sub-pages), never the whole workspace at once"
+    ],
+    "choicesJa": [
+      "通常のメンバーとまったく同様に、ワークスペース全体",
+      "チームスペース全体のみで、単一ページには招待できない",
+      "複数のワークスペースにまたがる組織レベル",
+      "個々のページ単位(および任意でその配下)のみ。ワークスペース全体には一度に招待できない"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: ゲストはページ単位で個別に招待される仕組みであり、Shareメニューからメールアドレスを入力して招待する。ワークスペース全体への自動アクセスは付与されない(add-members-admins-guests-and-groups)。\n誤答B(不正解)が誤りの理由: ロール違い — 通常のメンバーはワークスペース全体への「ワークスペースの全員」共有を受けられるが、ゲストにはこの概念がなく必ずページ単位である。\n誤答C(不正解)が誤りの理由: スコープ違い — ゲストはチームスペース単位ではなくページ単位で招待される。むしろチームスペースへの追加が制限される場合がある。\n誤答D(不正解)が誤りの理由: スコープ違い — 組織レベルはEnterpriseの上位概念であり、ゲスト招待のスコープとは無関係。\n出典: add-members-admins-guests-and-groups",
+    "tags": [
+      "sharing",
+      "guest-sharing",
+      "difficulty-1",
+      "free-tier"
+    ],
+    "ref": "add-members-admins-guests-and-groups"
+  },
+  {
+    "id": "sharing-032",
+    "domain": "sharing",
+    "difficulty": 1,
+    "question": "Your workspace is on the Free plan and already has 10 external guests. What is the guest limit for the Free plan, and what happens to Plus, Business, and Enterprise plans by comparison?",
+    "questionJa": "あなたのワークスペースはFreeプランで、すでに10人の外部ゲストがいます。Freeプランのゲスト上限はいくつで、Plus/Business/Enterpriseプランではどう違いますか？",
+    "choices": [
+      "Unlimited on every plan; Free has no cap either",
+      "Free is capped at 10, Plus is capped at 50, and only Business and above are unlimited",
+      "Free is capped at 10, while Plus, Business, and Enterprise are all unlimited",
+      "Free is capped at 5, and only Plus is unlimited"
+    ],
+    "choicesJa": [
+      "すべてのプランで無制限であり、Freeにも上限はない",
+      "Freeは10人までで、Plusは50人まで、Business以上のみ無制限になる",
+      "Freeは10人までで、Plus/Business/Enterpriseはいずれも無制限である",
+      "Freeは5人までで、Plusのみ無制限になる"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: 公式料金ページのExternal Guest Limitによれば、Freeプランは10人まで、Plus/Business/Enterpriseはいずれも無制限のゲストを招待できる(pricing)。\n誤答A(不正解)が誤りの理由: プラン違い — Freeプランには10人という明確な上限が存在し、無制限ではない。\n誤答B(不正解)が誤りの理由: プラン違い — Plusに50人という中間的な上限は存在せず、Plus以上はすべて無制限である。\n誤答D(不正解)が誤りの理由: プラン違い — Freeの上限は5人ではなく10人であり、また無制限になるのはPlusだけでなくBusiness/Enterpriseも同様である。\n出典: pricing",
+    "tags": [
+      "sharing",
+      "guest-sharing",
+      "difficulty-1",
+      "free-tier"
+    ],
+    "ref": "pricing"
+  },
+  {
+    "id": "sharing-033",
+    "domain": "sharing",
+    "difficulty": 1,
+    "question": "Your workspace has already reached its external guest limit. You try to invite one more external collaborator to a page, and the workspace has an allowed email domain configured that matches the invitee's address. What happens?",
+    "questionJa": "あなたのワークスペースはすでに外部ゲストの上限に達しています。さらに1人の外部協力者をページに招待しようとしたところ、そのワークスペースには招待者のメールアドレスに一致する許可済みドメインが設定されていました。何が起こりますか？",
+    "choices": [
+      "The invitation fails with an error because the guest limit has been reached",
+      "The invited user is automatically added as a regular member instead of as a guest",
+      "The invited user is added as a guest with temporary full access",
+      "The invitation is held pending and requires manual approval after being logged in the audit log"
+    ],
+    "choicesJa": [
+      "招待は失敗し、ゲスト上限に達しているためエラーになる",
+      "招待されたユーザーはゲストとしてではなく、通常のメンバーとして自動的に追加される",
+      "招待されたユーザーは一時的にフルアクセスを持つゲストとして追加される",
+      "招待は保留され、監査ログに記録された後に手動承認が必要になる"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: ワークスペースがゲスト上限に達している場合、招待者のメールアドレスが許可済みドメインに一致すれば、そのユーザーはゲストではなく通常のメンバーとして自動的に追加される(add-members-admins-guests-and-groups)。\n誤答A(不正解)が誤りの理由: 類似機能の混同 — ゲスト上限に達していても許可済みドメインが一致すればメンバーとして自動追加されるため、単純にエラーで失敗するわけではない。\n誤答C(不正解)が誤りの理由: ロール違い — 招待時のアクセスレベルは付与された権限に従うのであり、「一時的なフルアクセス」が自動付与されるわけではない。また役割自体がメンバーに変わる点が本質である。\n誤答D(不正解)が誤りの理由: 類似機能の混同 — 監査ログは記録機能であり、招待の承認プロセスそのものを担う仕組みではない。\n出典: add-members-admins-guests-and-groups",
+    "tags": [
+      "sharing",
+      "guest-sharing",
+      "difficulty-1",
+      "business-plus"
+    ],
+    "ref": "add-members-admins-guests-and-groups"
+  },
+  {
+    "id": "sharing-034",
+    "domain": "sharing",
+    "difficulty": 2,
+    "question": "You are the workspace admin. A guest was invited to a top-level page and, by default, can also open its sub-pages. You want one particular sub-page to be off-limits to that guest. Can you restrict it?",
+    "questionJa": "あなたはワークスペース管理者です。あるゲストはトップレベルのページに招待されており、デフォルトではその配下のサブページも開くことができます。特定の1つのサブページだけをそのゲストにはアクセスさせたくありません。制限することは可能ですか？",
+    "choices": [
+      "No. A guest will always be able to access the page they were invited to and everything beneath it",
+      "Yes. The workspace owner can individually restrict a guest's access at the sub-page level",
+      "Yes, but only by removing the guest from the workspace entirely",
+      "No. A guest's access scope is fixed by Notion and cannot be changed by an admin"
+    ],
+    "choicesJa": [
+      "できない。ゲストは招待されたページとその配下すべてに常にアクセスできてしまう",
+      "できる。ワークスペースオーナーはサブページ単位でゲストのアクセスを個別に制限できる",
+      "できる。ただしゲストをいったんワークスペースから完全に削除するしかない",
+      "できない。ゲストのアクセス範囲はNotion側で固定されており管理者は変更できない"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: ゲストは招待されたページとそのサブページにデフォルトでアクセスできるが、ワークスペースオーナーはサブページの権限を個別に制限できると明記されている(add-members-admins-guests-and-groups)。\n誤答A(不正解)が誤りの理由: 類似機能の混同 — デフォルトの挙動を仕様の限界と誤認しており、実際には個別のサブページ制限が可能である。\n誤答C(不正解)が誤りの理由: スコープ違い — ゲストを完全に削除する必要はなく、該当サブページのみを個別に制限すれば十分である。\n誤答D(不正解)が誤りの理由: 類似機能の混同 — ゲストのアクセス範囲は固定ではなく、管理者がページ単位で調整できる柔軟な仕組みである。\n出典: add-members-admins-guests-and-groups",
+    "tags": [
+      "sharing",
+      "guest-sharing",
+      "difficulty-2",
+      "free-tier"
+    ],
+    "ref": "add-members-admins-guests-and-groups"
+  },
+  {
+    "id": "sharing-035",
+    "domain": "sharing",
+    "difficulty": 2,
+    "question": "A workspace owner wants to add a guest to a permission group so the guest automatically inherits access to several pages shared with that group. Is this possible?",
+    "questionJa": "あるワークスペースオーナーが、権限グループにゲストを追加することで、そのグループに共有されている複数のページへのアクセスをゲストに自動的に継承させたいと考えています。これは可能ですか？",
+    "choices": [
+      "No. Guests cannot be invited to any page in the first place",
+      "No. Guests cannot join permission groups and must always be invited to individual pages one at a time",
+      "Yes. Guests can freely join permission groups just like regular members",
+      "Yes, but only on the Enterprise plan is a guest allowed to join a group"
+    ],
+    "choicesJa": [
+      "できない。ゲストはそもそもいかなるページにも招待できない",
+      "できない。ゲストは権限グループに参加できず、必ず個々のページに個別招待される",
+      "できる。ゲストも通常のメンバーと同様に権限グループに自由に参加できる",
+      "できる。ただしEnterpriseプランでのみ、ゲストのグループ参加が許可される"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: ゲストは権限グループに参加できず、必ずページ単位で個別に招待される必要がある。これはゲストとメンバーの能力差を示す代表的なポイントである(add-members-admins-guests-and-groups)。\n誤答C(不正解)が誤りの理由: ロール違い — 権限グループへの参加はメンバー(および該当プランのRestricted Member)に限られ、ゲストには許可されていない。\n誤答A(不正解)が誤りの理由: プラン違い — プランに関わらずゲストは権限グループに参加できない。Enterpriseであっても例外ではない。\n誤答D(不正解)が誤りの理由: 類似機能の混同 — ゲストはページ単位で招待できる仕組みそのものは存在し、「一切招待できない」というのは誤り。\n出典: add-members-admins-guests-and-groups",
+    "tags": [
+      "sharing",
+      "guest-sharing",
+      "difficulty-2",
+      "business-plus",
+      "needs-verification"
+    ],
+    "ref": "add-members-admins-guests-and-groups"
+  },
+  {
+    "id": "sharing-036",
+    "domain": "sharing",
+    "difficulty": 3,
+    "question": "You are the workspace admin at an Enterprise company. You want ordinary members to no longer be able to invite guests on their own, requiring an owner's approval for every new guest instead. What should you configure?",
+    "questionJa": "あなたはEnterpriseプランの会社のワークスペース管理者です。通常のメンバーが独自にゲストを招待できないようにし、新しいゲストが追加されるたびにオーナーの承認を必須にしたいと考えています。何を設定すべきですか？",
+    "choices": [
+      "Enable SCIM provisioning and disable automatic guest creation",
+      "Uniformly lower every member's permission level to Can comment",
+      "Filter guest-invitation events in the audit log and revoke them after the fact",
+      "Use the security feature in workspace settings to restrict members from inviting guests and require owner approval (Enterprise only)"
+    ],
+    "choicesJa": [
+      "SCIMプロビジョニングを有効化し、ゲストの自動作成を無効にする",
+      "すべてのメンバーの権限レベルをコメント可能に一律で下げる",
+      "監査ログでゲスト招待イベントをフィルタリングし、事後的に取り消す",
+      "ワークスペース設定のセキュリティ機能を使い、メンバーによるゲスト招待を制限してオーナー承認制にする(Enterprise限定)"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: Enterpriseプランのオーナーは、ワークスペース設定のセキュリティ機能でメンバーによるゲスト招待を制限し、承認を必須にできる。この機能はEnterprise限定であり、下位プランには存在しない(workspace-settings, add-members-admins-guests-and-groups)。\n誤答B(不正解)が誤りの理由: 類似機能の混同 — SCIMはメンバー(社員アカウント)の自動プロビジョニングを扱う仕組みであり、ゲストはSCIMの管理対象外であるため無関係。\n誤答C(不正解)が誤りの理由: スコープ違い — 権限レベルの一律引き下げはゲスト招待の承認制とは無関係であり、通常業務にも支障が出る過剰な対応。\n誤答D(不正解)が誤りの理由: 類似機能の混同 — 監査ログは事後の記録閲覧機能であり、招待そのものを事前に制限・承認する仕組みではない。\n出典: add-members-admins-guests-and-groups",
+    "tags": [
+      "sharing",
+      "guest-sharing",
+      "difficulty-3",
+      "enterprise-only"
+    ],
+    "ref": "add-members-admins-guests-and-groups"
+  },
+  {
+    "id": "sharing-037",
+    "domain": "sharing",
+    "difficulty": 3,
+    "question": "A guest at your company has been working closely with the team for months and now needs broader, ongoing access similar to an employee, including the ability to eventually join permission groups. As the workspace owner, what is the correct path to accomplish this?",
+    "questionJa": "あなたの会社であるゲストが数か月間チームと密接に協働しており、今後は従業員と同様の広範で継続的なアクセス(将来的に権限グループへ参加する可能性を含む)が必要になりました。ワークスペースオーナーとして、これを実現する正しい方法はどれですか？",
+    "choices": [
+      "Convert the guest's account to a Temporary Member so they can join permission groups for free",
+      "Simply change the guest's page permission to Full access, which will automatically let them join permission groups too",
+      "Go to Settings → Members → Guests and upgrade that guest to a member (this incurs a new-member charge on paid plans)",
+      "Keep individually inviting that guest to additional pages until they are effectively equivalent to a member"
+    ],
+    "choicesJa": [
+      "ゲストのアカウントを一時メンバー(Temporary Member)に変換し、無料のまま権限グループに参加させる",
+      "ゲストのページ権限をフルアクセスに変更するだけで、権限グループにも自動的に参加できるようになる",
+      "Settings → Members → Guestsから該当ゲストをメンバーへアップグレードする(有料プランでは新規メンバー課金が発生する)",
+      "そのゲストを追加のページにひたすら個別招待し続けることで実質的にメンバー相当にする"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: ワークスペースオーナーやメンバーシップ管理者はSettings → Members → Guestsからゲストを選択してメンバーへアップグレードでき、有料プランでは新規メンバー追加として課金対象になる。メンバーになって初めて権限グループへの参加が可能になる(add-members-admins-guests-and-groups)。\n誤答A(不正解)が誤りの理由: 類似機能の混同 — ページ単位の追加招待をいくら繰り返してもゲストという役割自体は変わらず、権限グループには参加できないままである。\n誤答B(不正解)が誤りの理由: 類似機能の混同 — 一時メンバーはあらかじめ期限付きアクセスを付与する別の仕組みであり、ゲストをそこに変換して無料のまま権限グループに参加させる機能は存在しない。\n誤答D(不正解)が誤りの理由: 類似機能の混同 — ページ権限レベルの変更(フルアクセス化)とロール自体の変更(ゲスト→メンバー)は別物であり、フルアクセスにしても権限グループへの参加資格は生まれない。\n出典: add-members-admins-guests-and-groups",
+    "tags": [
+      "sharing",
+      "guest-sharing",
+      "difficulty-3",
+      "business-plus"
+    ],
+    "ref": "add-members-admins-guests-and-groups"
+  },
+  {
+    "id": "sharing-038",
+    "domain": "sharing",
+    "difficulty": 1,
+    "question": "You are the workspace admin. Which plans support database row-level permissions (restricting access to specific rows based on a person property)?",
+    "questionJa": "あなたはワークスペース管理者です。データベースの行レベル権限(person propertyに基づいて特定の行だけへのアクセスを制限する機能)はどのプランでサポートされていますか？",
+    "choices": [
+      "Enterprise only",
+      "Business and above (Business/Enterprise)",
+      "All plans (including Free)",
+      "All plans from Plus and above"
+    ],
+    "choicesJa": [
+      "Enterpriseのみ",
+      "Business以上(Business/Enterprise)",
+      "すべてのプラン(Freeを含む)",
+      "Plus以上のすべてのプラン"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: データベースの行レベル権限はBusinessおよびEnterpriseプランで提供される機能であり、担当者(person property)に基づいて行ごとにアクセスを制限できる(sharing-and-permissions, pricing)。\n誤答C(不正解)が誤りの理由: プラン違い — Freeプランではこの粒度の行レベル権限は提供されていない。\n誤答A(不正解)が誤りの理由: プラン違い — Plusプランでもこの機能は提供されておらず、Business以上が必要である。\n誤答D(不正解)が誤りの理由: プラン違い — Enterprise限定ではなく、Businessプランからすでに利用可能である。\n出典: sharing-and-permissions",
+    "tags": [
+      "sharing",
+      "db-row-level",
+      "difficulty-1",
+      "business-plus"
+    ],
+    "ref": "sharing-and-permissions"
+  },
+  {
+    "id": "sharing-039",
+    "domain": "sharing",
+    "difficulty": 2,
+    "question": "You are the workspace admin for a Business-plan HR team. You want each employee to see only the rows in a shared feedback database where they themselves are listed in the 'Reviewer' person property, without giving them access to other employees' rows. What feature should you configure?",
+    "questionJa": "あなたはBusinessプランの人事チームのワークスペース管理者です。共有されたフィードバック用データベースにおいて、各従業員が「レビュアー」person propertyに自分自身が指定されている行だけを閲覧でき、他の従業員の行にはアクセスできないようにしたいと考えています。どの機能を設定すべきですか？",
+    "choices": [
+      "Share the whole database with Full access for everyone and ask each person, on their honor, not to look at others' rows",
+      "Switch the database to page-level guest sharing",
+      "Split the database into several separate workspaces, one per employee",
+      "Configure database row-level permissions to restrict access based on the 'Reviewer' property"
+    ],
+    "choicesJa": [
+      "データベース全体をフルアクセスで全員に共有し、各自の判断で他人の行を見ないよう依頼する",
+      "データベースをページ単位でゲストに切り替えて共有する",
+      "データベースを複数の別々のワークスペースに分割して従業員ごとに用意する",
+      "データベースの行レベル権限を設定し、「レビュアー」プロパティを基準にアクセスを制限する"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: 行レベル権限はperson property(この場合「レビュアー」)を基準に、そのプロパティに指定された本人だけがその行にアクセスできるよう制限する機能であり、まさにこの要件に合致する(sharing-and-permissions)。\n誤答B(不正解)が誤りの理由: 類似機能の混同 — フルアクセスでの共有は全員が全行を閲覧・編集できてしまい、運用上のお願いだけでは技術的なアクセス制御にならない。\n誤答C(不正解)が誤りの理由: ロール違い/スコープ違い — 従業員は既存のワークスペースメンバーであり、ゲスト化は不適切かつ行レベルの制御にはならない。\n誤答D(不正解)が誤りの理由: スコープ違い — ワークスペースを分割するのは過剰かつ非現実的な対応であり、Notionが提供する行レベル権限機能を使わない誤った解決策である。\n出典: sharing-and-permissions",
+    "tags": [
+      "sharing",
+      "db-row-level",
+      "difficulty-2",
+      "business-plus"
+    ],
+    "ref": "sharing-and-permissions"
+  },
+  {
+    "id": "sharing-040",
+    "domain": "sharing",
+    "difficulty": 1,
+    "question": "You configure row-level permissions on a database that has multiple linked views across different pages. Once configured, where does the row-level restriction apply?",
+    "questionJa": "複数のページにまたがる複数のリンクドビューを持つデータベースに対して行レベル権限を設定しました。設定後、その行レベルの制限はどこに適用されますか？",
+    "choices": [
+      "It applies only to views in the desktop app; it is disabled in the mobile app",
+      "It applies only to views seen by people with Full access",
+      "It applies across every view of that database, including linked views",
+      "It applies only to the first view where the permission was configured, and has no effect on other views"
+    ],
+    "choicesJa": [
+      "デスクトップアプリのビューにのみ適用され、モバイルアプリでは無効になる",
+      "フルアクセス権限者が閲覧するビューにのみ適用される",
+      "そのデータベースのすべてのビュー(リンクドビューを含む)全体に適用される",
+      "権限を設定した最初のビューにのみ適用され、他のビューには影響しない"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: 行レベル権限はデータベース自体に設定されるルールであり、そのデータベースを参照するすべてのビュー(別ページに置かれたリンクドビューを含む)にわたって一貫して適用される(sharing-and-permissions)。\n誤答A(不正解)が誤りの理由: 類似機能の混同 — ビューごとに個別適用される設定ではなく、データベース全体に対するアクセス制御である。\n誤答B(不正解)が誤りの理由: 類似機能の混同 — 行レベル権限はプラットフォーム(デスクトップ/モバイル/Web)を問わず一貫して適用されるアクセス制御であり、クライアントの種類には依存しない。\n誤答D(不正解)が誤りの理由: ロール違い — 行レベル権限は権限レベルの低いユーザーの見える範囲を制限する仕組みであり、フルアクセス保持者のビューだけに限定されるものではない。\n出典: sharing-and-permissions",
+    "tags": [
+      "sharing",
+      "db-row-level",
+      "difficulty-1",
+      "business-plus"
+    ],
+    "ref": "sharing-and-permissions"
+  },
+  {
+    "id": "sharing-041",
+    "domain": "sharing",
+    "difficulty": 2,
+    "question": "A colleague says: 'Row-level permissions and page-level sharing are basically the same thing — both just decide who can open a page.' As the workspace admin, how would you correct this?",
+    "questionJa": "同僚が「行レベル権限とページ単位の共有は基本的に同じもので、どちらも誰がページを開けるかを決めるだけだ」と言っています。ワークスペース管理者として、これをどう訂正しますか？",
+    "choices": [
+      "Incorrect. Page-level sharing can only be applied to databases, so it covers the same target as row-level permissions",
+      "Incorrect. Row-level permissions control the visibility of individual rows within a database based on a person property, while page-level sharing controls an invitation to the page as a whole — they operate at different levels of granularity",
+      "Correct. The two are entirely synonymous; it's merely a difference in Notion's terminology",
+      "Incorrect. Row-level permissions are merely a limited version of page-level sharing, with no substantive difference"
+    ],
+    "choicesJa": [
+      "誤り。ページ単位の共有はデータベースにしか適用できないため、行レベル権限と同じ対象を扱う",
+      "誤り。行レベル権限はデータベース内の個々の行の可視性をperson propertyに基づいて制御するのに対し、ページ単位の共有はページ全体への招待を制御するものであり、粒度が異なる",
+      "正しい。両者は完全に同義であり、Notionの用語上の違いに過ぎない",
+      "誤り。行レベル権限はページ単位の共有の下位互換にすぎず、実質的な違いはない"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: 行レベル権限はデータベース内部の個々の行(レコード)の可視性をperson propertyに基づいて制御する、より細かい粒度の機能である一方、ページ単位の共有はページ全体(データベースを含む)への招待・アクセスを制御する仕組みであり、両者は明確に異なる(sharing-and-permissions)。\n誤答C(不正解)が誤りの理由: 類似機能の混同 — 両者は目的も適用範囲もまったく異なる別個の機能であり、同義ではない。\n誤答A(不正解)が誤りの理由: 類似機能の混同 — 行レベル権限はページ単位の共有の下位互換ではなく、データベース内部のレコード単位という異なる粒度を扱う独立した機能である。\n誤答D(不正解)が誤りの理由: 類似機能の混同 — ページ単位の共有は通常ページにもデータベースにも適用できる汎用的な仕組みであり、データベース専用ではない。\n出典: sharing-and-permissions",
+    "tags": [
+      "sharing",
+      "db-row-level",
+      "difficulty-2",
+      "business-plus"
+    ],
+    "ref": "sharing-and-permissions"
+  },
+  {
+    "id": "sharing-042",
+    "domain": "sharing",
+    "difficulty": 3,
+    "question": "You are the workspace admin. A multi-source database (with several data sources feeding into one database) needs different row-level restriction rules depending on which data source a row originated from. Is this supported?",
+    "questionJa": "あなたはワークスペース管理者です。複数のデータソースが1つのデータベースに流れ込むマルチソースデータベースにおいて、行がどのデータソースに由来するかによって異なる行レベル制限ルールを適用する必要があります。これはサポートされていますか？",
+    "choices": [
+      "Not supported. Row-level permissions allow only a single rule for the entire database",
+      "Supported, but only as an Enterprise-only feature",
+      "Not supported. Row-level permissions cannot be applied to a multi-source database at all",
+      "Supported. Row-level permission rules can be configured individually per data source"
+    ],
+    "choicesJa": [
+      "サポートされていない。行レベル権限はデータベース全体に対して単一のルールしか設定できない",
+      "サポートされているが、Enterpriseプランでのみ利用できる機能である",
+      "サポートされていない。マルチソースデータベース自体に行レベル権限を適用することはできない",
+      "サポートされている。行レベル権限のルールはデータソースごとに個別設定できる"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: 行レベル権限はマルチソースデータベースにおいてデータソースごとに個別のルールを設定できる、と公式ヘルプに明記されている(sharing-and-permissions)。\n誤答A(不正解)が誤りの理由: 類似機能の混同 — 単一ルールしか設定できないという理解は誤りで、データソース単位の柔軟な設定が可能である。\n誤答B(不正解)が誤りの理由: プラン違い — この機能自体はBusinessプランからすでに利用可能であり、Enterprise限定ではない(行レベル権限全体がBusiness/Enterpriseで提供される)。\n誤答C(不正解)が誤りの理由: 類似機能の混同 — マルチソースデータベースにも行レベル権限は適用可能であり、むしろデータソース単位の粒度で設定できる点が特徴である。\n出典: sharing-and-permissions",
+    "tags": [
+      "sharing",
+      "db-row-level",
+      "difficulty-3",
+      "business-plus",
+      "needs-verification"
+    ],
+    "ref": "sharing-and-permissions"
+  },
+  {
+    "id": "sharing-043",
+    "domain": "sharing",
+    "difficulty": 3,
+    "question": "You are the workspace admin. You set up row-level permissions on a database using the 'Assigned To' person property so each salesperson only sees their own deals. A sales manager who is not listed in 'Assigned To' on any row, but who has 'Full access' shared directly on the database page itself, tries to open it. What happens?",
+    "questionJa": "あなたはワークスペース管理者です。「担当者」person propertyを使って行レベル権限を設定し、各営業担当者が自分の案件だけを見られるようにしました。どの行の「担当者」にも指定されていないが、データベースページ自体に直接「フルアクセス」を共有されている営業マネージャーがこれを開こうとしています。何が起こりますか？",
+    "choices": [
+      "Because the manager has Full access to the database page itself, they can normally still access every row, including ones covered by the row-level permission rule",
+      "The manager cannot access any row, and sees a completely empty database",
+      "The manager can confirm that rows exist but all property values are hidden",
+      "The manager's Full access is automatically revoked and downgraded to Can view"
+    ],
+    "choicesJa": [
+      "マネージャーはデータベースページ自体へのフルアクセスを持っているため、行レベル権限の対象になっている行にも通常はすべてアクセスできる",
+      "マネージャーはいかなる行にもアクセスできず、完全に空のデータベースが表示される",
+      "マネージャーは行の存在だけ確認できるが、プロパティの値はすべて非表示になる",
+      "マネージャーのフルアクセス権限は自動的に取り消され、閲覧可能に格下げされる"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: 行レベル権限は主に、通常はページ全体への広いアクセス権を持たない一般メンバーの閲覧範囲を絞り込むための機能である。データベースページ自体にフルアクセスを持つ者(通常はオーナーや管理者)は、既存のNotionの「最も広いアクセスレベルを優先する」原則の下で、行レベル制限の対象になっている行も含めて通常はすべて閲覧できる(sharing-and-permissions)。\n誤答B(不正解)が誤りの理由: 類似機能の混同 — フルアクセスという広い権限を、行レベル権限がその保持者自身に対しても一律に制限すると誤認している。\n誤答C(不正解)が誤りの理由: 類似機能の混同 — 「行の存在だけ見えてプロパティが隠れる」という中間的な表示モードはNotionの行レベル権限の挙動として説明されていない。\n誤答D(不正解)が誤りの理由: 類似機能の混同 — 行レベル権限を設定したことでページ単位のフルアクセス権限自体が自動的に格下げされることはない。\n出典: sharing-and-permissions",
+    "tags": [
+      "sharing",
+      "db-row-level",
+      "difficulty-3",
+      "business-plus",
+      "needs-verification"
+    ],
+    "ref": "sharing-and-permissions"
+  },
+  {
+    "id": "sharing-044",
+    "domain": "sharing",
+    "difficulty": 3,
+    "question": "You are the workspace admin. A member is part of the 'Sales' teamspace, which is set as one of the workspace's default teamspaces. A brand-new hire joins the company today. Without you doing anything else, what access does the new hire have to the 'Sales' teamspace on their first day?",
+    "questionJa": "あなたはワークスペース管理者です。「セールス」チームスペースはワークスペースのデフォルトチームスペースの1つに設定されています。本日、新しい社員が入社しました。あなたが他に何も操作しない場合、入社初日の新入社員は「セールス」チームスペースに対してどのようなアクセス権を持ちますか？",
+    "choices": [
+      "A default teamspace only covers existing members; the new hire has no access at all until manually added",
+      "The new hire is treated as a guest and can only access things on a page-by-page basis",
+      "Because it is configured as a default teamspace, the new hire automatically joins it and has access",
+      "A workspace can only have one default teamspace, so this setting itself is invalid"
+    ],
+    "choicesJa": [
+      "デフォルトチームスペースはあくまで既存メンバーのみを対象とし、新入社員は手動で追加されるまで一切アクセスできない",
+      "新入社員はゲストとして扱われ、個別ページ単位でしかアクセスできない",
+      "デフォルトチームスペースとして設定されているため、新入社員は自動的にそのチームスペースに参加しアクセス権を持つ",
+      "デフォルトチームスペースは1ワークスペースにつき1つしか設定できないため、この設定自体が無効になっている"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: デフォルトチームスペースは、現在のメンバーだけでなく将来ワークスペースに参加するメンバーも自動的に参加する設定であり、新入社員は初日から自動的にアクセス権を持つ(intro-to-teamspaces)。\n誤答A(不正解)が誤りの理由: 類似機能の混同 — デフォルトチームスペースの趣旨は既存メンバー限定ではなく、将来のメンバーも自動参加させる点にあるため、この説明は誤り。\n誤答B(不正解)が誤りの理由: ロール違い — 新入社員は社内の通常メンバーとしてワークスペースに参加しており、ゲスト扱いではない。\n誤答D(不正解)が誤りの理由: 類似機能の混同 — デフォルトチームスペースは複数設定できる(ただし公式ガイダンスは3つ以内を推奨)ため、「1つしか設定できない」という前提自体が誤り。\n出典: intro-to-teamspaces",
+    "tags": [
+      "sharing",
+      "scope",
+      "difficulty-3",
+      "free-tier"
+    ],
+    "ref": "intro-to-teamspaces"
+  },
+  {
+    "id": "sharing-045",
+    "domain": "sharing",
+    "difficulty": 1,
+    "question": "You are the workspace admin. You share a page with 'Everyone at your workspace' access, but you also enable the 'Hide in search' toggle on it. What is the effect of this toggle?",
+    "questionJa": "あなたはワークスペース管理者です。あるページを「ワークスペースの全員」でアクセスできるように共有した上で、そのページの「検索で非表示」トグルも有効にしました。このトグルの効果はどれですか？",
+    "choices": [
+      "The page is hidden from search results for members who haven't visited it before or don't already have its link, but it is not removed from anyone's access",
+      "The page becomes completely inaccessible to everyone, including people who already have the link",
+      "The page is automatically converted to a guest-only, page-level share",
+      "The page is removed from the workspace's sidebar for all members permanently"
+    ],
+    "choicesJa": [
+      "そのページを以前に訪れたことがない、またはリンクをまだ持っていないメンバーの検索結果からは非表示になるが、誰のアクセス権も失われるわけではない",
+      "すでにリンクを持っている人を含め、誰にとってもそのページは完全にアクセス不能になる",
+      "そのページは自動的にゲスト専用のページ単位共有に変換される",
+      "そのページはすべてのメンバーのサイドバーから恒久的に削除される"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: 「ワークスペースの全員」設定の下にある「検索で非表示(Hide in search)」トグルは、そのページを以前に訪れたことがなく、かつリンクを持っていないユーザーの検索結果から隠すだけであり、既にアクセス権を持つ人のアクセス自体を奪うものではない(sharing-and-permissions)。\n誤答B(不正解)が誤りの理由: 類似機能の混同 — 「検索で非表示」はアクセス権の剥奪ではなく検索結果への表示制御にすぎず、リンクを持つ人は引き続き開ける。\n誤答C(不正解)が誤りの理由: 類似機能の混同 — このトグルはゲスト化や共有スコープの変換を行う機能ではなく、既存の「ワークスペースの全員」共有の検索可視性のみを制御する。\n誤答D(不正解)が誤りの理由: 類似機能の混同 — サイドバー表示の恒久的な削除を行う機能ではなく、検索結果に限定した表示制御である。\n出典: sharing-and-permissions",
+    "tags": [
+      "sharing",
+      "web-publishing",
+      "difficulty-1",
+      "free-tier"
+    ],
+    "ref": "sharing-and-permissions"
+  }
+]

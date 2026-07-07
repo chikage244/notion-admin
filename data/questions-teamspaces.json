@@ -1,1 +1,961 @@
-[]
+[
+  {
+    "id": "teamspaces-001",
+    "domain": "teamspaces",
+    "difficulty": 1,
+    "question": "You are the workspace admin at a mid-sized company. You create a new teamspace and leave its access setting at the default \"Open\". What does this mean for other members of the workspace?",
+    "questionJa": "あなたは中規模企業のワークスペース管理者です。新しいチームスペースを作成し、アクセス設定をデフォルトの「Open」のままにしました。これはワークスペースの他のメンバーにとってどういう意味を持ちますか?",
+    "choices": [
+      "The teamspace is invisible to anyone who has not been explicitly added",
+      "Any workspace member can join the teamspace and view its content without an invitation",
+      "Only members invited by a teamspace owner can join, though everyone can see it exists",
+      "Only guests can be added to the teamspace, not full workspace members"
+    ],
+    "choicesJa": [
+      "明示的に追加されていない限り、誰からもチームスペースの存在が見えない",
+      "ワークスペースの誰でも招待なしにそのチームスペースへ参加し、中身を閲覧できる",
+      "チームスペースオーナーに招待された人のみ参加できるが、存在は誰でも確認できる",
+      "ゲストのみ追加可能で、通常のワークスペースメンバーは追加できない"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: Open チームスペースは「誰でも参加・閲覧可能」であり、招待を必要としません。これはintro-to-teamspacesで明記されているOpenの定義そのものです。\n誤答B(不正解)が誤りの理由: 類似機能の混同。「追加されていない人には見えない」のはPrivateの定義であり、Openとは正反対の挙動です。\n誤答C(不正解)が誤りの理由: 類似機能の混同。「存在は見えるが参加は招待制」はClosedの定義であり、Openではありません。\n誤答D(不正解)が誤りの理由: スコープ違い。Openはゲストに限定した設定ではなく、参加可否はロールの種類とは無関係です。\n出典: intro-to-teamspaces",
+    "tags": [
+      "teamspaces",
+      "open-closed-private",
+      "free-tier",
+      "difficulty-1"
+    ],
+    "ref": "intro-to-teamspaces"
+  },
+  {
+    "id": "teamspaces-002",
+    "domain": "teamspaces",
+    "difficulty": 2,
+    "question": "A colleague tells you: \"A Closed teamspace is basically invisible — no one outside it can even tell it exists.\" As the workspace admin, how should you correct this?",
+    "questionJa": "同僚が「Closedチームスペースは基本的に不可視で、外部の人はその存在すら分からない」と言いました。ワークスペース管理者として、この誤解をどう訂正すべきですか?",
+    "choices": [
+      "Confirm they are correct — Closed teamspaces are fully hidden from non-members",
+      "Explain that Closed teamspaces are only hidden from guests, not from regular members",
+      "Explain that with Closed, the teamspace's existence is visible to everyone, but joining requires an invitation from an owner or member",
+      "Explain that visibility depends on whether the teamspace is also marked as a default teamspace"
+    ],
+    "choicesJa": [
+      "その理解で正しいと肯定する。Closedチームスペースは非メンバーから完全に隠される",
+      "Closedチームスペースはゲストからのみ隠され、通常メンバーからは見えると説明する",
+      "Closedでは存在自体は誰にでも見えるが、参加にはオーナーまたはメンバーからの招待が必要だと説明する",
+      "可視性はそのチームスペースがデフォルトチームスペースかどうかによって決まると説明する"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: intro-to-teamspacesの定義どおり、Closedは「存在は誰にでも見えるが、参加はオーナー/メンバーによる招待が必要」です。完全に非表示になるのはPrivateのみです。\n誤答B(不正解)が誤りの理由: 類似機能の混同。この説明はPrivateチームスペースの挙動であり、Closedには当てはまりません(§5トラップポイント2)。\n誤答C(不正解)が誤りの理由: 類似機能の混同。可視性の違いはゲスト/メンバーの区別ではなく、Open/Closed/Privateの設定区分によるものです。\n誤答D(不正解)が誤りの理由: スコープ違い。デフォルトチームスペースの設定はメンバーの自動参加に関するものであり、Open/Closed/Privateの可視性ルールとは独立した別軸の設定です。\n出典: intro-to-teamspaces",
+    "tags": [
+      "teamspaces",
+      "open-closed-private",
+      "free-tier",
+      "difficulty-2"
+    ],
+    "ref": "intro-to-teamspaces"
+  },
+  {
+    "id": "teamspaces-003",
+    "domain": "teamspaces",
+    "difficulty": 2,
+    "question": "Your company is on the Business plan. The finance team wants a teamspace that cannot be seen or discovered by anyone who hasn't been explicitly added, not even its existence. Which access setting should you choose?",
+    "questionJa": "あなたの会社はBusinessプランです。経理チームは、明示的に追加されていない人には存在自体も含めて一切見えないチームスペースを希望しています。どのアクセス設定を選ぶべきですか?",
+    "choices": [
+      "Private",
+      "Closed",
+      "Open",
+      "Default teamspace"
+    ],
+    "choicesJa": [
+      "Private",
+      "Closed",
+      "Open",
+      "デフォルトチームスペース"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: 「追加されていない人には見えない」という要件を満たすのはPrivateのみです。Privateは非公開性を保証する唯一の設定であり、Business以上で利用可能です。\n誤答B(不正解)が誤りの理由: 類似機能の混同。Closedは存在自体は誰にでも見える設定であり、「存在すら分からない」という要件を満たしません。\n誤答C(不正解)が誤りの理由: 類似機能の混同。Openは誰でも参加・閲覧できる最も開かれた設定であり、要件と正反対です。\n誤答D(不正解)が誤りの理由: スコープ違い。「デフォルトチームスペース」はOpen/Closed/Privateとは別軸の「自動参加」設定であり、可視性を制御するものではありません。\n出典: intro-to-teamspaces",
+    "tags": [
+      "teamspaces",
+      "open-closed-private",
+      "business-plus",
+      "difficulty-2"
+    ],
+    "ref": "intro-to-teamspaces"
+  },
+  {
+    "id": "teamspaces-004",
+    "domain": "teamspaces",
+    "difficulty": 1,
+    "question": "Which of the following teamspace access levels is only available on the Business plan and above?",
+    "questionJa": "次のチームスペースアクセス設定のうち、Businessプラン以上でのみ利用可能なものはどれですか?",
+    "choices": [
+      "Open",
+      "Closed",
+      "Default",
+      "Private"
+    ],
+    "choicesJa": [
+      "Open",
+      "Closed",
+      "Default",
+      "Private"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: プラン階層マトリクスにおいて、Privateチームスペースのみが「Business以上」を要件としています(businessプランから利用可能、Enterpriseでも当然利用可能)。\n誤答B(不正解)が誤りの理由: プラン違い。Openはすべてのプラン(Free含む)で利用可能な設定です。\n誤答C(不正解)が誤りの理由: プラン違い。Closedもすべてのプラン(Free含む)で利用可能な設定です。\n誤答D(不正解)が誤りの理由: 類似機能の混同。「Default」はOpen/Closed/Privateのような可視性設定ではなく、自動参加の仕組みであり、プラン制限の文脈で並列に語れる項目ではありません。\n出典: intro-to-teamspaces",
+    "tags": [
+      "teamspaces",
+      "open-closed-private",
+      "business-plus",
+      "difficulty-1"
+    ],
+    "ref": "intro-to-teamspaces"
+  },
+  {
+    "id": "teamspaces-005",
+    "domain": "teamspaces",
+    "difficulty": 3,
+    "question": "A workspace has a Closed teamspace named \"Product Roadmap\". A new hire who is not a member of this teamspace searches the workspace. What should they see?",
+    "questionJa": "あるワークスペースに「Product Roadmap」というClosedチームスペースがあります。このチームスペースのメンバーではない新入社員がワークスペース内を検索しました。何が見えるべきですか?",
+    "choices": [
+      "They see nothing at all related to \"Product Roadmap\", as if it did not exist",
+      "They can see that the \"Product Roadmap\" teamspace exists, but cannot open its pages without being invited",
+      "They can open and view all pages inside \"Product Roadmap\" but cannot edit them",
+      "They can see the teamspace only if they belong to a default teamspace"
+    ],
+    "choicesJa": [
+      "「Product Roadmap」に関するものは一切見えず、存在しないかのように扱われる",
+      "「Product Roadmap」チームスペースが存在することは分かるが、招待されない限り中のページは開けない",
+      "「Product Roadmap」内の全ページを開いて閲覧できるが編集はできない",
+      "デフォルトチームスペースに所属している場合に限り、そのチームスペースが見える"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: Closedの定義どおり、存在は誰にでも見えますが、参加(および中身へのアクセス)にはオーナー/メンバーからの招待が必要です。よって「存在は分かるが中身は開けない」が正しい挙動です。\n誤答B(不正解)が誤りの理由: 類似機能の混同。「存在すら分からない」のはPrivateの挙動であり、Closedには当てはまりません。\n誤答C(不正解)が誤りの理由: ロール違い。Closedは招待なしでは閲覧すらできない設定であり、「閲覧のみ可能」という中間的な状態は存在しません。\n誤答D(不正解)が誤りの理由: スコープ違い。デフォルトチームスペースへの所属はOpen/Closed/Privateの可視性ルールに影響しません。\n出典: intro-to-teamspaces",
+    "tags": [
+      "teamspaces",
+      "open-closed-private",
+      "free-tier",
+      "difficulty-3"
+    ],
+    "ref": "intro-to-teamspaces"
+  },
+  {
+    "id": "teamspaces-006",
+    "domain": "teamspaces",
+    "difficulty": 2,
+    "question": "You are advising a client on the Plus plan who wants to create a teamspace that is invisible to anyone not explicitly added. What should you tell them?",
+    "questionJa": "あなたはPlusプランの顧客に助言しています。顧客は、明示的に追加されていない人には見えないチームスペースを作りたいと考えています。何と伝えるべきですか?",
+    "choices": [
+      "They can create a Private teamspace right now on the Plus plan",
+      "They should set the teamspace to Closed, which fully hides its existence on Plus",
+      "Private teamspaces require the Business plan or above, so they would need to upgrade",
+      "Private teamspaces are available on Plus but only for guests, not members"
+    ],
+    "choicesJa": [
+      "Plusプランの現状のままPrivateチームスペースを作成できると伝える",
+      "Closedに設定すればPlusでも存在自体が完全に隠れると伝える",
+      "Privateチームスペースの利用にはBusinessプラン以上が必要なため、アップグレードが必要と伝える",
+      "PrivateはPlusでも使えるが、ゲストのみが対象で通常メンバーには適用されないと伝える"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: プラン階層マトリクスにより、Privateチームスペースの提供はBusiness以上に限定されています。Plusでは利用できないため、要件を満たすにはアップグレードが必要です。\n誤答B(不正解)が誤りの理由: プラン違い。PlusではPrivateチームスペースは提供されていません。\n誤答C(不正解)が誤りの理由: 類似機能の混同。Closedは存在自体は誰にでも見える設定であり、「完全に隠す」という要件を満たしません。\n誤答D(不正解)が誤りの理由: プラン違い かつ スコープ違い。Privateはそもそも Plus では提供されておらず、また提供プランであっても対象をゲストのみに限定する機能ではありません。\n出典: intro-to-teamspaces",
+    "tags": [
+      "teamspaces",
+      "open-closed-private",
+      "business-plus",
+      "difficulty-2"
+    ],
+    "ref": "intro-to-teamspaces"
+  },
+  {
+    "id": "teamspaces-007",
+    "domain": "teamspaces",
+    "difficulty": 2,
+    "question": "Which statement correctly compares Closed and Private teamspaces in Notion?",
+    "questionJa": "NotionにおけるClosedとPrivateチームスペースの比較として正しいものはどれですか?",
+    "choices": [
+      "Closed teamspaces are visible to everyone but require an invitation to join; Private teamspaces are hidden from everyone except those added",
+      "Closed and Private teamspaces behave identically except for their name",
+      "Closed teamspaces are hidden from everyone; Private teamspaces are visible to everyone but require an invitation",
+      "Private teamspaces are visible to everyone in the workspace, while Closed teamspaces are only visible to guests"
+    ],
+    "choicesJa": [
+      "Closedは誰にでも存在が見えるが参加には招待が必要。Privateは追加された人以外には見えない",
+      "ClosedとPrivateは名前が違うだけで挙動は全く同じである",
+      "Closedは誰からも見えない。Privateは誰にでも見えるが参加には招待が必要",
+      "Privateはワークスペースの誰にでも見えるが、Closedはゲストにしか見えない"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: intro-to-teamspacesの定義に基づき、Closedは可視性あり・参加は招待制、Privateは非メンバーには不可視という明確な違いがあります。\n誤答B(不正解)が誤りの理由: 類似機能の混同。両者は可視性という核心的な挙動が異なり、同一ではありません。\n誤答C(不正解)が誤りの理由: 類似機能の混同。ClosedとPrivateの説明が入れ替わっており、実際の定義と逆になっています(§5トラップポイント2)。\n誤答D(不正解)が誤りの理由: 類似機能の混同。可視性の違いはゲスト/メンバーの区別ではなくOpen/Closed/Privateの区分によるものであり、この説明も実際とは逆です。\n出典: intro-to-teamspaces",
+    "tags": [
+      "teamspaces",
+      "open-closed-private",
+      "business-plus",
+      "difficulty-2"
+    ],
+    "ref": "intro-to-teamspaces"
+  },
+  {
+    "id": "teamspaces-008",
+    "domain": "teamspaces",
+    "difficulty": 3,
+    "question": "An Enterprise workspace admin wants a teamspace where: (1) its existence should be discoverable by all employees for transparency, but (2) only invited people can actually join and see the content. Which setting fits, and why would Private be the wrong choice here?",
+    "questionJa": "あるEnterpriseワークスペースの管理者は、(1)透明性のため全従業員がその存在を知ることができ、(2)実際に参加してコンテンツを見られるのは招待された人だけ、という条件を満たすチームスペースを求めています。どの設定が適切で、なぜPrivateはここでは不適切なのですか?",
+    "choices": [
+      "Private fits perfectly, because Private also keeps the teamspace name visible to all employees",
+      "Open fits, because Open teamspaces both show their existence and require an invitation to join",
+      "Closed fits, but only because Closed teamspaces also hide content from teamspace owners",
+      "Closed fits, because existence stays visible to all while access is invitation-only; Private would hide its existence entirely, breaking the transparency requirement"
+    ],
+    "choicesJa": [
+      "Privateが完全に適合する。Privateでもチームスペース名は全従業員に見えるため",
+      "Openが適合する。Openは存在を示しつつ参加には招待が必要な設定であるため",
+      "Closedが適合するが、それはClosedがオーナーからもコンテンツを隠す設定だからである",
+      "Closedが適合する。存在は全員に見えたまま参加は招待制にできるため。Privateは存在自体を隠してしまい透明性の要件に反する"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: Closedは「存在は誰にでも見えるが参加は招待制」という定義そのものであり、要件(1)(2)を同時に満たします。Privateは非メンバーに存在自体を見せないため、要件(1)の透明性を満たせません。\n誤答B(不正解)が誤りの理由: 類似機能の混同。Privateは追加されていない人には見えない設定であり、「名前が全従業員に見える」という説明は誤りです。\n誤答C(不正解)が誤りの理由: 類似機能の混同。Openは招待なしで誰でも参加できる設定であり、「参加には招待が必要」という説明はOpenの定義と矛盾します。\n誤答D(不正解)が誤りの理由: ロール違い。Closedであってもオーナーはコンテンツへの完全アクセス権を持ち、オーナーからコンテンツを隠す設定ではありません。\n出典: intro-to-teamspaces",
+    "tags": [
+      "teamspaces",
+      "open-closed-private",
+      "enterprise-only",
+      "difficulty-3"
+    ],
+    "ref": "intro-to-teamspaces"
+  },
+  {
+    "id": "teamspaces-009",
+    "domain": "teamspaces",
+    "difficulty": 2,
+    "question": "You are the workspace admin. A new marketing teamspace should let anyone in the company join freely to browse campaign materials, with no gatekeeping. Which access setting matches this goal?",
+    "questionJa": "あなたはワークスペース管理者です。新しいマーケティング用チームスペースは、社内の誰もが自由に参加してキャンペーン資料を閲覧できるようにし、参加の制限を設けたくありません。この目標に合致するアクセス設定はどれですか?",
+    "choices": [
+      "Closed",
+      "Open",
+      "Private",
+      "Restricted"
+    ],
+    "choicesJa": [
+      "Closed",
+      "Open",
+      "Private",
+      "Restricted"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: 「誰でも自由に参加でき、参加の制限がない」という要件はOpenの定義そのものです。招待なしで参加・閲覧が可能です。\n誤答B(不正解)が誤りの理由: 類似機能の混同。Closedは招待がなければ参加できないため、「自由な参加」という要件を満たしません。\n誤答C(不正解)が誤りの理由: 類似機能の混同。Privateは追加された人以外には見えもしない最も制限的な設定であり、要件と正反対です。\n誤答D(不正解)が誤りの理由: 類似機能の混同。「Restricted」はNotionのチームスペースアクセス設定として存在しない選択肢名で、Restricted Member(ロールの一種)との混同を狙ったものです。\n出典: intro-to-teamspaces",
+    "tags": [
+      "teamspaces",
+      "open-closed-private",
+      "free-tier",
+      "difficulty-2"
+    ],
+    "ref": "intro-to-teamspaces"
+  },
+  {
+    "id": "teamspaces-010",
+    "domain": "teamspaces",
+    "difficulty": 3,
+    "question": "Your workspace has three teamspaces: \"Engineering\" (Open), \"Legal\" (Closed), and \"Exec Team\" (Private, Business plan). A contractor who has not been added to any of them browses the workspace sidebar. Which teamspaces can they discover exist?",
+    "questionJa": "あなたのワークスペースには「Engineering」(Open)、「Legal」(Closed)、「Exec Team」(Private、Businessプラン)の3つのチームスペースがあります。いずれにも追加されていない契約社員がワークスペースのサイドバーを閲覧しました。どのチームスペースの存在を発見できますか?",
+    "choices": [
+      "All three, since teamspace existence is always visible workspace-wide",
+      "Only Engineering, since Closed teamspaces are also hidden from non-members",
+      "Engineering and Legal, but not Exec Team",
+      "None of them, since discovery requires being a workspace member with a default teamspace"
+    ],
+    "choicesJa": [
+      "3つとも発見できる。チームスペースの存在は常にワークスペース全体で可視だから",
+      "Engineeringのみ発見できる。Closedチームスペースも非メンバーからは隠されるため",
+      "EngineeringとLegalは発見できるが、Exec Teamは発見できない",
+      "いずれも発見できない。発見にはデフォルトチームスペースを持つワークスペースメンバーである必要があるため"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: Open・Closedはいずれも存在が全員に可視ですが、Privateのみ追加されていない人には存在が見えません。したがってEngineeringとLegalは発見できますが、Exec Teamは発見できません。\n誤答B(不正解)が誤りの理由: 類似機能の混同。Privateチームスペースは例外であり、「常に可視」という説明は誤りです。\n誤答C(不正解)が誤りの理由: 類似機能の混同。Closedは存在自体は可視であり、「非メンバーから隠される」という説明はPrivateの挙動との混同です。\n誤答D(不正解)が誤りの理由: スコープ違い。Open/Closedの発見可能性はデフォルトチームスペースの所属状況とは無関係です。また契約社員(コントラクター)であっても、ゲストではなくワークスペースメンバーとして扱われる場合はこの限りではなく、いずれにせよ発見可否は自動参加設定と結びつきません。\n出典: intro-to-teamspaces",
+    "tags": [
+      "teamspaces",
+      "open-closed-private",
+      "business-plus",
+      "difficulty-3"
+    ],
+    "ref": "intro-to-teamspaces"
+  },
+  {
+    "id": "teamspaces-011",
+    "domain": "teamspaces",
+    "difficulty": 1,
+    "question": "You are setting up a new Notion workspace for a 40-person startup. What is a \"default teamspace\"?",
+    "questionJa": "あなたは40人規模のスタートアップ向けに新しいNotionワークスペースをセットアップしています。「デフォルトチームスペース」とは何ですか?",
+    "choices": [
+      "A teamspace that automatically includes all current members and enrolls future members as they join",
+      "A teamspace that can never be deleted once created",
+      "The only teamspace a Guest is allowed to be added to",
+      "A teamspace reserved exclusively for the Workspace Owner"
+    ],
+    "choicesJa": [
+      "現在のメンバー全員を自動的に含み、今後参加する新メンバーも自動的に加入させるチームスペース",
+      "一度作成すると二度と削除できないチームスペース",
+      "ゲストが唯一追加を許可されるチームスペース",
+      "ワークスペースオーナー専用に予約されたチームスペース"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: intro-to-teamspacesの定義どおり、デフォルトチームスペースは既存メンバー全員が自動的に参加し、将来加入するメンバーも自動的に参加する設定です。\n誤答B(不正解)が誤りの理由: 類似機能の混同。デフォルトチームスペースも通常のチームスペースと同様に削除・変更が可能であり、削除不可という特別ルールはありません。\n誤答C(不正解)が誤りの理由: スコープ違い。ゲストはページ単位で招待される存在であり、デフォルトチームスペースとの結びつきはありません。\n誤答D(不正解)が誤りの理由: ロール違い。デフォルトチームスペースはワークスペースオーナー専用ではなく、全メンバーが自動参加する仕組みです。\n出典: intro-to-teamspaces",
+    "tags": [
+      "teamspaces",
+      "default-teamspace",
+      "free-tier",
+      "difficulty-1"
+    ],
+    "ref": "intro-to-teamspaces"
+  },
+  {
+    "id": "teamspaces-012",
+    "domain": "teamspaces",
+    "difficulty": 2,
+    "question": "A workspace admin insists: \"You can only ever have one default teamspace per workspace.\" Is this correct?",
+    "questionJa": "あるワークスペース管理者が「1ワークスペースにつきデフォルトチームスペースは1つしか持てない」と主張しています。これは正しいですか?",
+    "choices": [
+      "Yes — Notion enforces a hard limit of exactly one default teamspace per workspace",
+      "No — you can have unlimited default teamspaces with no guidance on a recommended maximum",
+      "Yes, but only on Enterprise plans can a second default teamspace be added",
+      "No — you can set multiple teamspaces as default, though Notion recommends no more than three"
+    ],
+    "choicesJa": [
+      "正しい。Notionはワークスペースごとにデフォルトチームスペースを厳密に1つに制限している",
+      "誤り。デフォルトチームスペースの数に制限はなく、推奨上限についてのガイダンスもない",
+      "正しいが、Enterpriseプランに限り2つ目のデフォルトチームスペースを追加できる",
+      "誤り。複数のチームスペースをデフォルトに設定できるが、Notionは3つ以内を推奨している"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: §5トラップポイント7の通り、デフォルトチームスペースは複数設定可能です。ただし公式ガイダンスは大規模ワークスペースであっても3つ以内を推奨しています。\n誤答B(不正解)が誤りの理由: 類似機能の混同。「1つまで」という制限は実際には存在せず、よくある誤解です。\n誤答C(不正解)が誤りの理由: 類似機能の混同。複数設定は可能ですが、「3つ以内」という推奨ガイダンスは明確に存在するため、「ガイダンスがない」という説明も誤りです。\n誤答D(不正解)が誤りの理由: プラン違い。デフォルトチームスペースを複数設定できるかどうかはプランに依存する制限ではありません。\n出典: intro-to-teamspaces",
+    "tags": [
+      "teamspaces",
+      "default-teamspace",
+      "free-tier",
+      "difficulty-2"
+    ],
+    "ref": "intro-to-teamspaces"
+  },
+  {
+    "id": "teamspaces-013",
+    "domain": "teamspaces",
+    "difficulty": 3,
+    "question": "You mark \"Sales\" as a default teamspace. Three months later, your company hires 20 new employees. Without any manual action from you, what happens regarding the \"Sales\" teamspace?",
+    "questionJa": "あなたは「Sales」をデフォルトチームスペースに設定しました。3か月後、会社は20人の新入社員を採用しました。あなたが何も手動操作をしなくても、「Sales」チームスペースに関して何が起こりますか?",
+    "choices": [
+      "Nothing happens automatically; you must manually add each new employee to \"Sales\"",
+      "All 20 new employees are automatically enrolled in \"Sales\" as they join the workspace",
+      "The new employees are added only if an admin re-confirms the default setting for each hire",
+      "Only new employees who are made Workspace Owners are automatically enrolled"
+    ],
+    "choicesJa": [
+      "自動的には何も起こらない。新入社員一人ひとりを手動で「Sales」に追加する必要がある",
+      "新入社員20人全員が、ワークスペースに参加すると同時に自動的に「Sales」へ加入する",
+      "管理者が新入社員ごとにデフォルト設定を再確認した場合に限り追加される",
+      "ワークスペースオーナーに任命された新入社員のみが自動的に加入する"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: デフォルトチームスペースの核心的な仕組みは「将来追加されるメンバーも自動的に参加する」ことです。手動操作は一切不要です。\n誤答B(不正解)が誤りの理由: 類似機能の混同。手動追加が必要という説明はデフォルトチームスペースの自動化という定義そのものと矛盾します。\n誤答C(不正解)が誤りの理由: スコープ違い。デフォルト設定の再確認といった追加の管理者操作は不要です。\n誤答D(不正解)が誤りの理由: ロール違い。自動加入はロール(Workspace Ownerかどうか)に関係なく、ワークスペースに参加した全メンバーに適用されます。\n出典: intro-to-teamspaces",
+    "tags": [
+      "teamspaces",
+      "default-teamspace",
+      "free-tier",
+      "difficulty-3"
+    ],
+    "ref": "intro-to-teamspaces"
+  },
+  {
+    "id": "teamspaces-014",
+    "domain": "teamspaces",
+    "difficulty": 2,
+    "question": "You are consolidating teamspaces at a 500-person Enterprise workspace and considering marking five teamspaces as default \"just to be safe.\" What should you consider before doing this?",
+    "questionJa": "あなたは500人規模のEnterpriseワークスペースでチームスペースを整理しており、「念のため」5つのチームスペースをデフォルトに設定しようと考えています。実行する前に何を考慮すべきですか?",
+    "choices": [
+      "Marking more than three teamspaces as default is technically blocked by Notion and will fail",
+      "Default teamspaces are limited to one per department, so five departments would each need their own workspace",
+      "Notion recommends no more than three default teamspaces even for large workspaces, so five may create unnecessary clutter for every new hire",
+      "Only Workspace Owners are affected by default teamspace settings, so the number chosen doesn't matter for regular members"
+    ],
+    "choicesJa": [
+      "3つを超えるデフォルトチームスペースの設定はNotionにより技術的にブロックされ、失敗する",
+      "デフォルトチームスペースは部署ごとに1つに制限されているため、5部署ならそれぞれ別のワークスペースが必要になる",
+      "Notionは大規模ワークスペースであっても3つ以内のデフォルトチームスペースを推奨しているため、5つでは新入社員ごとに不要な煩雑さが生じ得る",
+      "デフォルトチームスペースの設定はワークスペースオーナーにのみ影響するため、いくつ選んでも通常メンバーには関係ない"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: 公式ガイダンスは「大規模ワークスペースであっても3つ以内を推奨」としています。技術的な強制ではなくベストプラクティスとしての推奨である点が重要です。\n誤答B(不正解)が誤りの理由: 類似機能の混同。3つという数字は推奨値であり、システムによる強制的な上限ではありません。5つ設定すること自体は技術的に可能です。\n誤答C(不正解)が誤りの理由: スコープ違い。デフォルトチームスペースの数は部署数やワークスペース数と結びついた制限ではありません。\n誤答D(不正解)が誤りの理由: ロール違い。デフォルトチームスペースへの自動加入は全メンバー(現在および将来)に適用され、ワークスペースオーナーに限定されるものではありません。\n出典: intro-to-teamspaces",
+    "tags": [
+      "teamspaces",
+      "default-teamspace",
+      "enterprise-only",
+      "difficulty-2"
+    ],
+    "ref": "intro-to-teamspaces"
+  },
+  {
+    "id": "teamspaces-015",
+    "domain": "teamspaces",
+    "difficulty": 1,
+    "question": "What is the immediate effect of turning on \"Make default teamspace\" for an existing teamspace called \"All Hands\"?",
+    "questionJa": "既存の「All Hands」というチームスペースで「デフォルトチームスペースにする」をオンにした場合、即座にどのような効果がありますか?",
+    "choices": [
+      "All current workspace members are immediately added to \"All Hands\"",
+      "Only members who explicitly opt in are added to \"All Hands\"",
+      "\"All Hands\" becomes Private and hidden from non-members",
+      "\"All Hands\" is converted into a Closed teamspace"
+    ],
+    "choicesJa": [
+      "現在のワークスペースメンバー全員が即座に「All Hands」に追加される",
+      "明示的にオプトインしたメンバーのみが「All Hands」に追加される",
+      "「All Hands」はPrivateになり、非メンバーから見えなくなる",
+      "「All Hands」はClosedチームスペースに変換される"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: 「デフォルトチームスペースにする」を有効にすると、現在のワークスペースメンバー全員が即座に追加され、将来のメンバーも自動的に加入するようになります。\n誤答B(不正解)が誤りの理由: 類似機能の混同。オプトイン方式ではなく、全員が自動的かつ強制的に追加される仕組みです。\n誤答C(不正解)が誤りの理由: スコープ違い。デフォルト設定はOpen/Closed/Privateという可視性設定とは独立した別の設定項目であり、自動的にPrivateへ変更されることはありません。\n誤答D(不正解)が誤りの理由: スコープ違い。同様にデフォルト設定はアクセスレベル(Open/Closed/Private)を変更するものではありません。\n出典: intro-to-teamspaces",
+    "tags": [
+      "teamspaces",
+      "default-teamspace",
+      "free-tier",
+      "difficulty-1"
+    ],
+    "ref": "intro-to-teamspaces"
+  },
+  {
+    "id": "teamspaces-016",
+    "domain": "teamspaces",
+    "difficulty": 1,
+    "question": "You are added as an Owner of the \"Design\" teamspace. By default, what access do you have to pages inside it?",
+    "questionJa": "あなたは「Design」チームスペースのオーナーとして追加されました。デフォルトで、そのチームスペース内のページに対してどのようなアクセス権を持ちますか?",
+    "choices": [
+      "Access only to pages that a Member has explicitly shared with you",
+      "Can comment access only, until a Member upgrades your permission",
+      "Full access to pages, but no access to teamspace settings",
+      "Full access to all pages within the teamspace, plus access to teamspace settings"
+    ],
+    "choicesJa": [
+      "メンバーが明示的に共有したページのみへのアクセス権を持つ",
+      "メンバーが権限をアップグレードするまではコメント可能権限のみを持つ",
+      "ページへのフルアクセス権は持つが、チームスペース設定へのアクセス権は持たない",
+      "チームスペース内の全ページへのフルアクセス権に加え、チームスペース設定へのアクセス権も持つ"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: intro-to-teamspacesの定義どおり、チームスペースオーナーはデフォルトでチームスペース内の全ページへのフルアクセス権を持ち、さらにチームスペース設定(General/Members/Permissions/Security)へのアクセス権も持ちます。\n誤答B(不正解)が誤りの理由: ロール違い。「明示的な共有が必要」というのはMemberの挙動の説明に近く、Ownerはデフォルトで全ページにアクセスできます。\n誤答C(不正解)が誤りの理由: ロール違い。オーナーはコメント可能権限からスタートするのではなく、最初からフルアクセスを持ちます。\n誤答D(不正解)が誤りの理由: スコープ違い。オーナーはページへのフルアクセスに加えて設定へのアクセス権も持つため、「設定へのアクセスなし」は誤りです。\n出典: intro-to-teamspaces",
+    "tags": [
+      "teamspaces",
+      "owner-vs-member",
+      "free-tier",
+      "difficulty-1"
+    ],
+    "ref": "intro-to-teamspaces"
+  },
+  {
+    "id": "teamspaces-017",
+    "domain": "teamspaces",
+    "difficulty": 2,
+    "question": "A regular Member (not Owner) of the \"Marketing\" teamspace wants to change the teamspace's Security settings. What happens?",
+    "questionJa": "「Marketing」チームスペースの(オーナーではない)通常メンバーが、そのチームスペースのセキュリティ設定を変更しようとしました。何が起こりますか?",
+    "choices": [
+      "They can freely change Security settings, since all members can edit teamspace-wide settings",
+      "They cannot access teamspace settings, since only Owners have that access",
+      "They can view Security settings but not edit them, regardless of role",
+      "They can change Security settings only if they are also a Workspace Owner elsewhere"
+    ],
+    "choicesJa": [
+      "全メンバーがチームスペース全体設定を編集できるため、自由にセキュリティ設定を変更できる",
+      "チームスペース設定へはアクセスできない。設定へのアクセスはオーナーのみが持つため",
+      "ロールに関わらず、セキュリティ設定は閲覧のみ可能で編集はできない",
+      "他の場所でワークスペースオーナーを兼任している場合に限り、セキュリティ設定を変更できる"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: チームスペースMemberはオーナーが許可したページへのアクセス権のみを持ち、設定(General/Members/Permissions/Security)へのアクセス権はありません。設定変更が可能なのはOwnerのみです。\n誤答B(不正解)が誤りの理由: ロール違い。「全メンバーが設定を編集できる」という説明は誤りで、設定変更権限はOwnerに限定されます。\n誤答C(不正解)が誤りの理由: ロール違い。Memberはそもそも設定画面へのアクセス権を持たないため、「閲覧のみ可能」という中間的な状態も正しくありません。\n誤答D(不正解)が誤りの理由: スコープ違い。ワークスペースオーナーという別スコープのロールを持っていても、それだけで自動的にこのチームスペースのオーナー権限が付与されるわけではありません(チームスペースごとのロール管理)。\n出典: intro-to-teamspaces",
+    "tags": [
+      "teamspaces",
+      "owner-vs-member",
+      "free-tier",
+      "difficulty-2"
+    ],
+    "ref": "intro-to-teamspaces"
+  },
+  {
+    "id": "teamspaces-018",
+    "domain": "teamspaces",
+    "difficulty": 2,
+    "question": "Which action can a teamspace Owner take that a teamspace Member cannot?",
+    "questionJa": "チームスペースオーナーができて、チームスペースメンバーにはできない操作はどれですか?",
+    "choices": [
+      "Comment on pages within the teamspace",
+      "View pages that have been shared with them within the teamspace",
+      "Decide who can invite new people to the teamspace and edit the sidebar structure",
+      "Be added to the teamspace by a group"
+    ],
+    "choicesJa": [
+      "チームスペース内のページにコメントする",
+      "チームスペース内で自分に共有されたページを閲覧する",
+      "誰がチームスペースに新しいメンバーを招待できるかを決め、サイドバーの構成を編集する",
+      "グループ経由でチームスペースに追加される"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: grant-access-teamspacesによれば、チームスペースオーナーは「誰がチームスペースに招待できるか、サイドバーを編集できるか」を決定する権限を持ちます。これは設定管理に属する権限であり、Memberにはありません。\n誤答B(不正解)が誤りの理由: ロール違い。コメントはオーナーもメンバーも許可された権限レベルに応じて行える操作であり、オーナー限定ではありません。\n誤答C(不正解)が誤りの理由: ロール違い。共有されたページの閲覧はメンバーでも行える基本的な操作です。\n誤答D(不正解)が誤りの理由: スコープ違い。グループによる追加はオーナー・メンバーどちらの立場に対しても使える追加方法の一つであり、オーナー限定の操作ではありません。\n出典: guides/grant-access-teamspaces",
+    "tags": [
+      "teamspaces",
+      "owner-vs-member",
+      "free-tier",
+      "difficulty-2"
+    ],
+    "ref": "guides/grant-access-teamspaces"
+  },
+  {
+    "id": "teamspaces-019",
+    "domain": "teamspaces",
+    "difficulty": 1,
+    "question": "In the \"Members\" tab of a teamspace's settings, what can a teamspace Owner do to another person's role?",
+    "questionJa": "チームスペース設定の「Members」タブで、チームスペースオーナーは他の人のロールに対して何ができますか?",
+    "choices": [
+      "Change a Member to an Owner (and vice versa), or remove them from the teamspace entirely",
+      "Only add new Members, with no ability to remove or promote anyone",
+      "Only remove Guests, but not change any Member's role",
+      "Promote a Member directly to Workspace Owner"
+    ],
+    "choicesJa": [
+      "メンバーをオーナーに変更(またはその逆)したり、チームスペースから完全に削除したりできる",
+      "新しいメンバーの追加のみ可能で、削除や昇格は一切できない",
+      "ゲストの削除のみ可能で、メンバーのロール変更はできない",
+      "メンバーを直接ワークスペースオーナーに昇格させる"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: grant-access-teamspacesの説明どおり、Membersタブでは「メンバーをオーナーに変更(またはその逆)、あるいはチームスペースから削除」が可能です。\n誤答B(不正解)が誤りの理由: 類似機能の混同。追加のみに限定されるという説明は誤りで、昇格・降格・削除もすべて可能です。\n誤答C(不正解)が誤りの理由: スコープ違い。ゲストの削除に限定されるものではなく、通常メンバーのロール変更・削除も含まれます。\n誤答D(不正解)が誤りの理由: スコープ違い。チームスペースのオーナー/メンバーというロールはチームスペース単位のものであり、ワークスペース全体のロールであるWorkspace Ownerへの昇格とは別の管理階層です。チームスペースオーナーがこの操作でWorkspace Ownerを任命することはできません。\n出典: guides/grant-access-teamspaces",
+    "tags": [
+      "teamspaces",
+      "owner-vs-member",
+      "free-tier",
+      "difficulty-1"
+    ],
+    "ref": "guides/grant-access-teamspaces"
+  },
+  {
+    "id": "teamspaces-020",
+    "domain": "teamspaces",
+    "difficulty": 3,
+    "question": "In the \"Support\" teamspace, the Owner has set default page permissions so that all new pages start as \"Can view\" for Members. A Member creates a new page inside \"Support\" and wants their teammate to have \"Can edit\" on just that one page. Is this possible?",
+    "questionJa": "「Support」チームスペースでは、オーナーが新規ページのデフォルト権限を「メンバーは閲覧可能」に設定しています。あるメンバーが「Support」内に新しいページを作成し、そのページだけチームメイトに「編集可能」権限を与えたいと考えています。これは可能ですか?",
+    "choices": [
+      "No — once a teamspace Owner sets a default permission, it cannot be changed on individual pages",
+      "No — only the teamspace Owner can override default permissions, never a regular Member",
+      "Yes, but only if the teammate is also promoted to teamspace Owner first",
+      "Yes — teamspace default permissions can be overridden on an individual page basis"
+    ],
+    "choicesJa": [
+      "不可能。チームスペースオーナーがデフォルト権限を設定すると、個別ページでは変更できない",
+      "不可能。デフォルト権限を上書きできるのはチームスペースオーナーのみで、通常メンバーにはできない",
+      "可能だが、チームメイトを先にチームスペースオーナーに昇格させた場合に限る",
+      "可能。チームスペースのデフォルト権限は個々のページ単位で上書きできる"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: intro-to-teamspacesによれば、オーナーがチームスペース全体のデフォルト権限を設定できますが、これらは個々のページで上書き可能です。ページ単位の共有設定は権限体系の基本原則(sharing-and-permissions)にも合致します。\n誤答B(不正解)が誤りの理由: 類似機能の混同。デフォルト設定は固定的な強制ルールではなく、あくまで初期値であり個別ページで変更可能です。\n誤答C(不正解)が誤りの理由: ロール違い。ページ単位の共有設定変更はページに対する十分な権限(フルアクセス等)を持つメンバーであれば行え、オーナー限定の操作ではありません。\n誤答D(不正解)が誤りの理由: ロール違い。ページ単位の権限付与にチームスペースオーナーへの昇格は不要で、無関係な条件です。\n出典: intro-to-teamspaces",
+    "tags": [
+      "teamspaces",
+      "owner-vs-member",
+      "free-tier",
+      "difficulty-3"
+    ],
+    "ref": "intro-to-teamspaces"
+  },
+  {
+    "id": "teamspaces-021",
+    "domain": "teamspaces",
+    "difficulty": 2,
+    "question": "Where in a teamspace's settings would you go to change its icon, name, and description, or to archive it?",
+    "questionJa": "チームスペースのアイコン、名前、説明を変更したり、アーカイブしたりするには、設定のどこへ行けばよいですか?",
+    "choices": [
+      "Members",
+      "General",
+      "Permissions",
+      "Security"
+    ],
+    "choicesJa": [
+      "Members",
+      "General",
+      "Permissions",
+      "Security"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: チームスペース設定の4カテゴリのうち、アイコン・名前・説明の変更やアーカイブといった基本情報管理はGeneralタブで行います。\n誤答B(不正解)が誤りの理由: スコープ違い。Membersタブはユーザーの追加・削除・ロール変更を扱うものであり、アイコンや名前の変更は扱いません。\n誤答C(不正解)が誤りの理由: スコープ違い。Permissionsタブはアクセスレベルや招待制御を扱うものであり、基本情報の変更は範囲外です。\n誤答D(不正解)が誤りの理由: スコープ違い。Securityタブはプランに依存する公開・ゲスト・エクスポート制限を扱うものであり、名前やアイコンの変更とは無関係です。\n出典: intro-to-teamspaces",
+    "tags": [
+      "teamspaces",
+      "settings-categories",
+      "free-tier",
+      "difficulty-2"
+    ],
+    "ref": "intro-to-teamspaces"
+  },
+  {
+    "id": "teamspaces-022",
+    "domain": "teamspaces",
+    "difficulty": 1,
+    "question": "You want to add several new people to the \"Support\" teamspace and decide whether they join as Owners or Members. Which settings tab should you use?",
+    "questionJa": "「Support」チームスペースに複数の新しい人を追加し、オーナーとして参加させるかメンバーとして参加させるかを決めたいと考えています。どの設定タブを使うべきですか?",
+    "choices": [
+      "General",
+      "Security",
+      "Members",
+      "Permissions"
+    ],
+    "choicesJa": [
+      "General",
+      "Security",
+      "Members",
+      "Permissions"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: 人の追加・削除やロール(オーナー/メンバー)の割り当てはMembersタブで行います。\n誤答B(不正解)が誤りの理由: スコープ違い。Generalタブは名前やアイコンなどの基本情報を扱うものであり、メンバー管理は範囲外です。\n誤答C(不正解)が誤りの理由: スコープ違い。Securityタブは公開・エクスポート・ゲスト制限といったプラン依存の制御を扱うものです。\n誤答D(不正解)が誤りの理由: 類似機能の混同。Permissionsタブはアクセスレベル(Open/Closed/Private)や招待制御の設定を扱うものであり、個々のメンバーの追加・ロール割り当てとは異なる範囲です。\n出典: intro-to-teamspaces",
+    "tags": [
+      "teamspaces",
+      "settings-categories",
+      "free-tier",
+      "difficulty-1"
+    ],
+    "ref": "intro-to-teamspaces"
+  },
+  {
+    "id": "teamspaces-023",
+    "domain": "teamspaces",
+    "difficulty": 2,
+    "question": "Your Enterprise workspace wants to disable public page exports specifically for the \"Legal\" teamspace, without affecting other teamspaces. Which settings tab of the \"Legal\" teamspace contains this control?",
+    "questionJa": "あなたのEnterpriseワークスペースでは、他のチームスペースに影響を与えずに「Legal」チームスペースに限りページの公開エクスポートを無効化したいと考えています。「Legal」チームスペースの設定のどのタブにこの制御がありますか?",
+    "choices": [
+      "Security",
+      "General",
+      "Members",
+      "Permissions"
+    ],
+    "choicesJa": [
+      "Security",
+      "General",
+      "Members",
+      "Permissions"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: 公開サイト・フォーム・公開リンクの無効化やエクスポート無効化といったプラン依存の高度な制限は、チームスペース設定のSecurityタブにまとめられています。\n誤答B(不正解)が誤りの理由: スコープ違い。Generalタブは名前・アイコン・アーカイブ等の基本情報を扱うものです。\n誤答C(不正解)が誤りの理由: スコープ違い。Membersタブは人の追加・削除・ロール変更を扱うものです。\n誤答D(不正解)が誤りの理由: 類似機能の混同。Permissionsタブはアクセスレベルや招待制御を扱うものであり、エクスポート無効化のような高度なセキュリティ制限とは区別されます。\n出典: intro-to-teamspaces",
+    "tags": [
+      "teamspaces",
+      "settings-categories",
+      "enterprise-only",
+      "difficulty-2"
+    ],
+    "ref": "intro-to-teamspaces"
+  },
+  {
+    "id": "teamspaces-024",
+    "domain": "teamspaces",
+    "difficulty": 3,
+    "question": "A teamspace Owner wants to control who is allowed to invite new members and whether Members can edit the teamspace's sidebar structure. Which settings tab should they configure?",
+    "questionJa": "あるチームスペースオーナーが、誰が新メンバーを招待できるか、またメンバーがチームスペースのサイドバー構成を編集できるかを制御したいと考えています。どの設定タブを設定すべきですか?",
+    "choices": [
+      "General",
+      "Security",
+      "Members",
+      "Permissions"
+    ],
+    "choicesJa": [
+      "General",
+      "Security",
+      "Members",
+      "Permissions"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: grant-access-teamspacesによれば、誰が招待できるか・サイドバーを編集できるかはオーナーが決定するアクセス関連の制御であり、Permissionsタブに含まれる設定です。\n誤答B(不正解)が誤りの理由: スコープ違い。Generalタブは名前・アイコン・説明・アーカイブ等の基本情報のみを扱います。\n誤答C(不正解)が誤りの理由: 類似機能の混同。Securityタブは公開・ゲスト・エクスポートに関するプラン依存の高度な制限を扱うものであり、招待可否やサイドバー編集権限とは別カテゴリです。\n誤答D(不正解)が誤りの理由: スコープ違い。Membersタブは個々の人の追加・削除・ロール変更を扱うものであり、「誰が招待できるか」というルール自体の設定はPermissionsで行います。\n出典: guides/grant-access-teamspaces",
+    "tags": [
+      "teamspaces",
+      "settings-categories",
+      "free-tier",
+      "difficulty-3"
+    ],
+    "ref": "guides/grant-access-teamspaces"
+  },
+  {
+    "id": "teamspaces-025",
+    "domain": "teamspaces",
+    "difficulty": 1,
+    "question": "Which of the following is NOT one of the four settings categories found within a Notion teamspace's settings?",
+    "questionJa": "次のうち、Notionのチームスペース設定内にある4つの設定カテゴリに含まれないものはどれですか?",
+    "choices": [
+      "General",
+      "Audit Log",
+      "Members",
+      "Security"
+    ],
+    "choicesJa": [
+      "General",
+      "監査ログ(Audit Log)",
+      "Members",
+      "Security"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: チームスペース設定の4カテゴリはGeneral/Members/Permissions/Securityです。監査ログはこれらに含まれず、Enterpriseプランのワークスペース(組織)レベルの機能です。\n誤答B(不正解)が誤りの理由: 該当なし。Generalは実際に4カテゴリの一つです(この設問では誤答として選ばれるべきでない選択肢)。\n誤答C(不正解)が誤りの理由: 該当なし。Membersも実際に4カテゴリの一つです。\n誤答D(不正解)が誤りの理由: 該当なし。Securityも実際に4カテゴリの一つです。\n出典: intro-to-teamspaces, audit-log",
+    "tags": [
+      "teamspaces",
+      "settings-categories",
+      "enterprise-only",
+      "difficulty-1"
+    ],
+    "ref": "intro-to-teamspaces"
+  },
+  {
+    "id": "teamspaces-026",
+    "domain": "teamspaces",
+    "difficulty": 2,
+    "question": "Your Business-plan workspace admin wants to prevent guests from being shared into the \"Finance\" teamspace at all. According to Notion's documentation, on which plan is disabling guest sharing at the teamspace level actually available?",
+    "questionJa": "あなたのBusinessプランのワークスペース管理者は、「Finance」チームスペースへゲストが一切共有されないようにしたいと考えています。Notionのドキュメントによると、チームスペース単位でゲスト共有を無効化する機能は実際にはどのプランで利用できますか?",
+    "choices": [
+      "Business",
+      "Plus",
+      "Enterprise",
+      "Free"
+    ],
+    "choicesJa": [
+      "Business",
+      "Plus",
+      "Enterprise",
+      "Free"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: 第2章のプラン階層マトリクスにおいて、チームスペース単位の公開・ゲスト・エクスポート制限は保守的にEnterpriseプラン限定として扱うことになっています(一次資料間に軽微な表現差があるため、断定を避けEnterpriseを正解とするルール)。\n誤答B(不正解)が誤りの理由: プラン違い。この機能をBusinessから利用可能と断定することは、ブループリントの保守的な扱い方針に反します。\n誤答C(不正解)が誤りの理由: プラン違い。Plusではチームスペースの高度なセキュリティ制限は提供されていません。\n誤答D(不正解)が誤りの理由: プラン違い。Freeでは同様にこの機能は提供されていません。\n出典: intro-to-teamspaces",
+    "tags": [
+      "teamspaces",
+      "security-restrictions",
+      "enterprise-only",
+      "needs-verification",
+      "difficulty-2"
+    ],
+    "ref": "intro-to-teamspaces"
+  },
+  {
+    "id": "teamspaces-027",
+    "domain": "teamspaces",
+    "difficulty": 1,
+    "question": "Which of these teamspace-level Security tab restrictions is generally treated as an Enterprise-only capability?",
+    "questionJa": "次のチームスペースのSecurityタブにある制限のうち、一般的にEnterprise限定機能として扱われるものはどれですか?",
+    "choices": [
+      "Disabling page exports for the teamspace",
+      "Adding a new Member to the teamspace",
+      "Renaming the teamspace",
+      "Changing a Member's role to Owner"
+    ],
+    "choicesJa": [
+      "チームスペースのページエクスポートを無効化すること",
+      "チームスペースに新しいメンバーを追加すること",
+      "チームスペース名を変更すること",
+      "メンバーのロールをオーナーに変更すること"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: エクスポート無効化はSecurityタブの高度な制限機能であり、保守的な扱いとしてEnterprise限定とされています。\n誤答B(不正解)が誤りの理由: スコープ違い。メンバーの追加はMembersタブの基本機能で、全プランで利用可能な操作です。\n誤答C(不正解)が誤りの理由: スコープ違い。名前変更はGeneralタブの基本機能で、プラン制限のかかる高度な機能ではありません。\n誤答D(不正解)が誤りの理由: スコープ違い。ロール変更もMembersタブの基本機能で、全プランで利用可能です。\n出典: intro-to-teamspaces",
+    "tags": [
+      "teamspaces",
+      "security-restrictions",
+      "enterprise-only",
+      "needs-verification",
+      "difficulty-1"
+    ],
+    "ref": "intro-to-teamspaces"
+  },
+  {
+    "id": "teamspaces-028",
+    "domain": "teamspaces",
+    "difficulty": 2,
+    "question": "An admin claims: \"Since our workspace is on Business, we can fully disable publishing sites, forms, and public links from within any teamspace's Security tab.\" Based on the conservative reading of Notion's documentation, how should you respond?",
+    "questionJa": "ある管理者が「うちのワークスペースはBusinessだから、どのチームスペースのSecurityタブからでも公開サイト・フォーム・公開リンクを完全に無効化できる」と主張しています。Notionのドキュメントの保守的な解釈に基づくと、どう応答すべきですか?",
+    "choices": [
+      "Confirm the claim is correct, since Business unlocks all teamspace Security tab controls",
+      "Treat this capability as Enterprise-only until officially confirmed otherwise, and avoid relying on it at the Business tier",
+      "Explain that this control does not exist on any plan, including Enterprise",
+      "Explain that this control is available on Business, but only for Open teamspaces"
+    ],
+    "choicesJa": [
+      "その主張は正しいと肯定する。BusinessではチームスペースのSecurityタブの制御が全て解放されるため",
+      "公式に確認が取れるまではEnterprise限定の機能として扱い、Business段階でこれに依存しないようにする",
+      "この制御はEnterpriseを含めどのプランにも存在しないと説明する",
+      "この制御はBusinessで利用できるが、Openチームスペースに対してのみだと説明する"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: 第2章の注記にある通り、一次資料間に矛盾があるため、チームスペース単位の公開・エクスポート・ゲスト制限は保守的にEnterprise限定として扱い、Business限定と断定する設問・回答は避けるべきとされています。\n誤答B(不正解)が誤りの理由: プラン違い。Businessで全て解放されると断定することは、ブループリントが明確に禁じている扱い方です。\n誤答C(不正解)が誤りの理由: 類似機能の混同。この機能自体はEnterpriseでは提供されており、「どのプランにも存在しない」は誤りです。\n誤答D(不正解)が誤りの理由: プラン違いおよびスコープ違い。Open/Closed/Privateといったアクセスレベルの違いによってこの機能の利用可否が変わるという説明は誤りで、根拠がありません。\n出典: intro-to-teamspaces",
+    "tags": [
+      "teamspaces",
+      "security-restrictions",
+      "enterprise-only",
+      "needs-verification",
+      "difficulty-2"
+    ],
+    "ref": "intro-to-teamspaces"
+  },
+  {
+    "id": "teamspaces-029",
+    "domain": "teamspaces",
+    "difficulty": 1,
+    "question": "Within a teamspace's Security tab, which of the following is a control mentioned in Notion's documentation?",
+    "questionJa": "チームスペースのSecurityタブ内において、Notionのドキュメントに記載されている制御は次のうちどれですか?",
+    "choices": [
+      "Setting a custom domain for the entire organization",
+      "Enabling SCIM provisioning for the teamspace",
+      "Disabling guest sharing for people outside the workspace",
+      "Configuring SAML SSO enforcement"
+    ],
+    "choicesJa": [
+      "組織全体のカスタムドメインを設定すること",
+      "チームスペースに対してSCIMプロビジョニングを有効化すること",
+      "ワークスペース外の人物へのゲスト共有を無効化すること",
+      "SAML SSOの強制ログアウトを設定すること"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: チームスペースのSecurityタブに含まれる制御の一つが「ワークスペース外の人(ゲスト)への共有を無効化する」ことです。\n誤答B(不正解)が誤りの理由: スコープ違い。カスタムドメイン設定は組織レベルのドメイン管理機能であり、個々のチームスペース設定には属しません。\n誤答C(不正解)が誤りの理由: スコープ違い。SCIMプロビジョニングはワークスペース全体・組織レベルの認証/プロビジョニング機能であり、チームスペース単位のSecurityタブの設定ではありません。\n誤答D(不正解)が誤りの理由: スコープ違い。SAML SSOの強制ログアウトもワークスペース全体の認証設定であり、チームスペース単位の設定ではありません。\n出典: intro-to-teamspaces",
+    "tags": [
+      "teamspaces",
+      "security-restrictions",
+      "enterprise-only",
+      "difficulty-1"
+    ],
+    "ref": "intro-to-teamspaces"
+  },
+  {
+    "id": "teamspaces-030",
+    "domain": "teamspaces",
+    "difficulty": 2,
+    "question": "You disable page exports in the \"R&D\" teamspace's Security tab. What is the scope of this restriction?",
+    "questionJa": "「R&D」チームスペースのSecurityタブでページエクスポートを無効化しました。この制限の適用範囲はどこまでですか?",
+    "choices": [
+      "It disables exports across the entire workspace, including all other teamspaces",
+      "It disables exports only for Guests, not for Members of \"R&D\"",
+      "It disables exports only when accessed from a mobile device",
+      "It restricts exports for content within the \"R&D\" teamspace, not the entire workspace"
+    ],
+    "choicesJa": [
+      "「R&D」以外の全チームスペースを含め、ワークスペース全体でエクスポートが無効化される",
+      "ゲストに対してのみエクスポートが無効化され、「R&D」のメンバーには影響しない",
+      "モバイル端末からアクセスした場合にのみエクスポートが無効化される",
+      "「R&D」チームスペース内のコンテンツに対するエクスポートを制限し、ワークスペース全体には影響しない"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: チームスペース単位のSecurity設定はそのチームスペースのスコープに限定されます。「R&D」で無効化しても他のチームスペースには影響しません。\n誤答B(不正解)が誤りの理由: スコープ違い。チームスペース単位の設定をワークスペース全体設定と混同しています。ワークスペース全体のエクスポート無効化は別途workspace-settingsの組織レベル設定で扱われます。\n誤答C(不正解)が誤りの理由: ロール違い。この制限はロール(ゲスト/メンバー)によって適用対象を分けるものではなく、チームスペース内の対象範囲全体に適用されます。\n誤答D(不正解)が誤りの理由: スコープ違い。デバイスの種類によって適用可否が変わるという制約は存在しません。\n出典: intro-to-teamspaces",
+    "tags": [
+      "teamspaces",
+      "security-restrictions",
+      "enterprise-only",
+      "needs-verification",
+      "difficulty-2"
+    ],
+    "ref": "intro-to-teamspaces"
+  },
+  {
+    "id": "teamspaces-031",
+    "domain": "teamspaces",
+    "difficulty": 2,
+    "question": "A workspace admin wants a teamspace where existing members are added automatically, but decides against enabling \"Make default teamspace\" and instead adds each member manually. What is the main tradeoff of this manual approach compared to using the default teamspace feature?",
+    "questionJa": "あるワークスペース管理者は、既存メンバーが自動的に追加されるチームスペースを望んでいますが、「デフォルトチームスペースにする」を有効にせず、代わりにメンバーを一人ずつ手動で追加することにしました。デフォルトチームスペース機能を使う場合と比べて、この手動アプローチの主なトレードオフは何ですか?",
+    "choices": [
+      "Future new hires will not be automatically enrolled, so the admin must remember to add each one manually going forward",
+      "Manually added members receive a lower permission level than those added via the default setting",
+      "Manually added teamspaces cannot be set to Closed or Private later on",
+      "The teamspace will automatically revert to using the default setting after 30 days"
+    ],
+    "choicesJa": [
+      "将来の新入社員は自動的には加入しないため、管理者は今後一人ひとりを手動で追加することを忘れずに行う必要がある",
+      "手動で追加されたメンバーは、デフォルト設定経由で追加されたメンバーよりも低い権限レベルになる",
+      "手動で追加したチームスペースは、後からClosedやPrivateに設定できなくなる",
+      "そのチームスペースは30日後に自動的にデフォルト設定へ戻る"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: デフォルトチームスペースの核心的な価値は「将来のメンバーも自動的に加入する」点にあります。手動追加ではこの自動化が失われるため、新入社員が出るたびに管理者が個別に追加作業をする必要が生じます。\n誤答B(不正解)が誤りの理由: 類似機能の混同。追加方法(手動かデフォルト設定か)によってページへの権限レベルが変わるという仕組みは存在しません。権限レベルはページ・チームスペースの共有設定によって決まります。\n誤答C(不正解)が誤りの理由: 類似機能の混同。Open/Closed/Privateの設定は追加方法とは独立した別軸の設定であり、手動追加したチームスペースでも自由に変更できます。\n誤答D(不正解)が誤りの理由: 類似機能の混同。デフォルト設定への自動的な切り替えという挙動は存在せず、根拠のない創作的な選択肢です。\n出典: intro-to-teamspaces",
+    "tags": ["teamspaces", "default-teamspace", "free-tier", "difficulty-2"],
+    "ref": "intro-to-teamspaces"
+  },
+  {
+    "id": "teamspaces-032",
+    "domain": "teamspaces",
+    "difficulty": 3,
+    "question": "In the \"Ops\" teamspace, Priya is an Owner and Sam is a Member. Sam has \"Can view\" on a specific page inside \"Ops\" that Priya granted directly. Separately, Sam is also part of a group with \"Full access\" to the entire \"Ops\" teamspace. What access level does Sam actually have on that page?",
+    "questionJa": "「Ops」チームスペースで、PriyaはオーナーでSamはメンバーです。Samは「Ops」内の特定ページに対してPriyaから直接「閲覧可能」権限を付与されています。一方でSamは「Ops」チームスペース全体に「フルアクセス」を持つグループにも所属しています。そのページに対してSamは実際にはどの権限レベルを持ちますか?",
+    "choices": [
+      "Full access, because the broadest access level a person holds always applies",
+      "Can view, because a direct individual grant always overrides group-based access",
+      "Can comment, as a compromise between the two conflicting access levels",
+      "No access, because conflicting permission sources cancel each other out"
+    ],
+    "choicesJa": [
+      "フルアクセス。その人が持つ最も広いアクセスレベルが常に適用されるため",
+      "閲覧可能。個人への直接付与は常にグループ経由のアクセスより優先されるため",
+      "コメント可能。相反する2つのアクセスレベルの妥協点として",
+      "アクセス不可。相反する権限のソースが互いを打ち消し合うため"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: grant-access-teamspacesおよびsharing-and-permissionsの原則どおり、複数の経路でアクセス権を持つ場合は「最も広いアクセスレベルが優先される」ため、グループ経由のフルアクセスが適用されます。\n誤答B(不正解)が誤りの理由: 類似機能の混同。個人への直接付与が常に優先されるという規則は存在せず、実際には広い方の権限が優先されます。\n誤答C(不正解)が誤りの理由: 類似機能の混同。Notionの権限体系には「妥協点」として中間の権限レベルを自動計算する仕組みはありません。\n誤答D(不正解)が誤りの理由: 類似機能の混同。相反する権限が打ち消し合ってアクセス不可になるという挙動は存在せず、常により広い方が適用されます。\n出典: guides/grant-access-teamspaces",
+    "tags": ["teamspaces", "owner-vs-member", "business-plus", "difficulty-3"],
+    "ref": "guides/grant-access-teamspaces"
+  },
+  {
+    "id": "teamspaces-033",
+    "domain": "teamspaces",
+    "difficulty": 1,
+    "question": "You want to change which people are Owners versus Members of a teamspace, and separately you want to rename the teamspace. Which two settings tabs would you use, respectively?",
+    "questionJa": "チームスペースの誰がオーナーで誰がメンバーかを変更したいのと、別途チームスペース名を変更したいと考えています。それぞれどの2つの設定タブを使いますか?",
+    "choices": [
+      "Permissions for role changes, Security for renaming",
+      "General for role changes, Members for renaming",
+      "Members for role changes, General for renaming",
+      "Security for role changes, Permissions for renaming"
+    ],
+    "choicesJa": [
+      "ロール変更にはPermissions、名前変更にはSecurity",
+      "ロール変更にはGeneral、名前変更にはMembers",
+      "ロール変更にはMembers、名前変更にはGeneral",
+      "ロール変更にはSecurity、名前変更にはPermissions"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: 個々の人のロール(オーナー/メンバー)変更はMembersタブ、名前・アイコン・説明などの基本情報変更はGeneralタブで行います。\n誤答A(不正解)が誤りの理由: 類似機能の混同。Permissionsタブはアクセスレベルや招待制御を扱うものであり、個々のメンバーのロール変更はMembersタブの役割です。またSecurityタブは名前変更ではなく高度なセキュリティ制限を扱います。\n誤答B(不正解)が誤りの理由: スコープ違い。GeneralとMembersの役割が入れ替わっており、実際の割り当てとは逆です。\n誤答D(不正解)が誤りの理由: 類似機能の混同。SecurityとPermissionsはいずれもロール変更や名前変更を扱うタブではありません。\n出典: intro-to-teamspaces",
+    "tags": ["teamspaces", "settings-categories", "free-tier", "difficulty-1"],
+    "ref": "intro-to-teamspaces"
+  },
+  {
+    "id": "teamspaces-034",
+    "domain": "teamspaces",
+    "difficulty": 1,
+    "question": "You want to relocate a page from the \"Marketing\" teamspace into the \"Legal\" teamspace. Using the \"•••\" menu at the top right of the page and selecting \"Move to\", what does Notion show you to complete this action?",
+    "questionJa": "「Marketing」チームスペースにあるページを「Legal」チームスペースへ移動したいと考えています。ページ右上の「•••」メニューから「Move to」を選択すると、Notionはこの操作を完了するために何を表示しますか?",
+    "choices": [
+      "A list of teamspaces you can choose as the destination for the page",
+      "A confirmation that the page will be permanently deleted from \"Marketing\" with no way to move it",
+      "A prompt to first convert \"Legal\" into an Open teamspace before the move is allowed",
+      "A requirement to remove all existing page-level permissions before a destination can be chosen"
+    ],
+    "choicesJa": [
+      "ページの移動先として選べるチームスペースの一覧",
+      "「Marketing」からページが完全に削除され、移動する手段はないという確認画面",
+      "移動を許可する前に「Legal」をOpenチームスペースへ変換するよう求めるプロンプト",
+      "移動先を選ぶ前に、既存のページ単位の権限をすべて削除するよう求める画面"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: intro-to-teamspacesによれば、「Move to」を選択すると移動先として選択できるチームスペースの一覧が表示されます。ページ右上の「•••」→「Move to」から遷移先を選ぶ、という手順そのものが公式ドキュメントに明記されている操作です。\n誤答B(不正解)が誤りの理由: 類似機能の混同。「Move to」はページを別の場所へ移すための機能であり、削除を伴う操作ではありません。\n誤答C(不正解)が誤りの理由: スコープ違い。移動先チームスペースのアクセスレベル(Open/Closed/Private)を事前に変換させるような制約は存在しません。\n誤答D(不正解)が誤りの理由: スコープ違い。移動前に既存の個別ページ権限をすべて削除することを要求する仕様は存在しません。\n出典: intro-to-teamspaces",
+    "tags": ["teamspaces", "move-to", "free-tier", "difficulty-1"],
+    "ref": "intro-to-teamspaces"
+  },
+  {
+    "id": "teamspaces-035",
+    "domain": "teamspaces",
+    "difficulty": 1,
+    "question": "A page inside the \"Sales\" teamspace has several subpages, each with its own custom sharing permissions set by different people over time. If you move only the top-level page to the \"Support\" teamspace using \"Move to\", what happens to the subpages' individual permissions?",
+    "questionJa": "「Sales」チームスペース内のあるページには複数のサブページがあり、それぞれ異なる人が個別に共有設定をカスタマイズしてきました。「Move to」を使ってトップレベルのページのみを「Support」チームスペースへ移動した場合、サブページ個々の権限はどうなりますか?",
+    "choices": [
+      "All subpages are automatically deleted when their parent page is moved to a new teamspace",
+      "Subpages are permanently locked and can never be shared with anyone after the move",
+      "Subpages instantly gain Full access for every member of the destination teamspace, overriding any custom settings",
+      "Subpages generally keep functioning under the normal inheritance rules; their individually customized permissions are not wiped out by the parent page's move"
+    ],
+    "choicesJa": [
+      "親ページが新しいチームスペースへ移動すると、すべてのサブページは自動的に削除される",
+      "移動後、サブページは永久にロックされ、誰にも共有できなくなる",
+      "サブページは移動先チームスペースの全メンバーに対して即座にフルアクセスを獲得し、あらゆるカスタム設定を上書きする",
+      "サブページは通常の継承ルールの下で機能し続け、個別にカスタマイズされた権限が親ページの移動によって一律に消去されることはない"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: sharing-and-permissionsの継承原則により、サブページは通常親ページの権限を継承しますが、個別にカスタマイズされた権限があればそれが尊重されます。ページ移動自体がサブページの個別設定を一律に破壊するものではありません。\n誤答A(不正解)が誤りの理由: 類似機能の混同。チームスペース間のページ移動によってサブページが自動削除されるという挙動は存在しません。\n誤答B(不正解)が誤りの理由: 類似機能の混同。移動によってページが永久にロックされるという規則はなく、根拠のない創作的な選択肢です。\n誤答C(不正解)が誤りの理由: スコープ違い。移動先チームスペースの全メンバーへ自動的にフルアクセスが付与され既存のカスタム設定を上書きするという挙動はなく、既存の個別権限設定が優先される場合があります。\n出典: sharing-and-permissions",
+    "tags": ["teamspaces", "move-to", "free-tier", "difficulty-1"],
+    "ref": "sharing-and-permissions"
+  }
+]

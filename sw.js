@@ -3,7 +3,7 @@
 // Release procedure: bump CACHE_VERSION on every deploy that changes any
 // precached file. A stale CACHE_VERSION means users keep old assets forever.
 
-const CACHE_VERSION = "notionadmin-v1";
+const CACHE_VERSION = "notionadmin-v2";
 
 // Every relative URL that must be available offline. Keep this list in sync
 // with the filesystem — scripts/validate.mjs cross-checks it both directions.

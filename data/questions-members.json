@@ -1,1 +1,973 @@
-[]
+[
+  {
+    "id": "members-001",
+    "domain": "members",
+    "difficulty": 1,
+    "question": "You are the workspace admin for a mid-sized company. A new full-time employee needs to be able to read, edit, and comment on pages across the workspace, and create their own private pages. Which role should you assign?",
+    "questionJa": "あなたは中規模企業のワークスペース管理者です。新しく入社したフルタイム従業員に、ワークスペース内のページの閲覧・編集・コメントができ、自分の非公開ページも作成できるようにしたいです。どのロールを割り当てるべきですか？",
+    "choices": [
+      "Guest",
+      "Member",
+      "Membership Admin",
+      "Restricted Member"
+    ],
+    "choicesJa": [
+      "ゲスト(Guest)",
+      "メンバー(Member)",
+      "メンバーシップ管理者(Membership Admin)",
+      "制限付きメンバー(Restricted Member)"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: 通常のMemberは組織内の人物であり、ワークスペース全体でページの閲覧・編集・コメントが可能で、非公開ページも作成できる標準的なロールである。\n誤答A(Guest)が誤りの理由: ロール違い。ゲストはページ単位でしか招待されず、ワークスペース全体へのアクセス権は持たない。\n誤答C(Membership Admin)が誤りの理由: スコープ違い。Membership Adminはメンバーの追加・削除やグループ管理を行う特別な管理ロールであり、単なる「フルタイム従業員への標準ロール」の答えとしては過剰かつ不適切。\n誤答D(Restricted Member)が誤りの理由: プラン違い/ロール違い。Restricted MemberはEnterpriseプラン限定のロールで、個別に追加されたチームスペース・ページにしかアクセスできない制限があり、標準的なフルアクセスを求める本問の状況には合わない。\n出典: whos-who-in-a-workspace",
+    "tags": [
+      "members",
+      "roles",
+      "free-tier",
+      "difficulty-1"
+    ],
+    "ref": "whos-who-in-a-workspace"
+  },
+  {
+    "id": "members-002",
+    "domain": "members",
+    "difficulty": 1,
+    "question": "Your company works with an external freelance designer who only needs access to a single project page, not the entire workspace. What role should this person be given?",
+    "questionJa": "あなたの会社は、ワークスペース全体ではなく1つのプロジェクトページへのアクセスのみを必要とする外部のフリーランスデザイナーと仕事をしています。この人物にはどのロールを与えるべきですか？",
+    "choices": [
+      "Member",
+      "Workspace Owner",
+      "Guest",
+      "Membership Admin"
+    ],
+    "choicesJa": [
+      "メンバー(Member)",
+      "ワークスペースオーナー(Workspace Owner)",
+      "ゲスト(Guest)",
+      "メンバーシップ管理者(Membership Admin)"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: ゲストは組織外の人物向けのロールで、ページ単位で個別に招待され、ワークスペース全体へのアクセス権は持たない。外部フリーランサーへの限定的なページ共有に最適である。\n誤答A(Member)が誤りの理由: ロール違い。Memberはワークスペース全体にアクセスできる組織内向けロールであり、単一ページのみのアクセスを想定した本問には過剰。\n誤答B(Workspace Owner)が誤りの理由: ロール違い。Workspace Ownerはワークスペース全体の設定・メンバー・セキュリティを管理する最上位ロールであり、外部フリーランサーには不適切かつ過大な権限。\n誤答D(Membership Admin)が誤りの理由: ロール違い。Membership Adminはメンバーの追加・削除を行う管理ロールであり、外部の限定的な協力者に与えるロールではない。\n出典: whos-who-in-a-workspace",
+    "tags": [
+      "members",
+      "roles",
+      "guests",
+      "free-tier",
+      "difficulty-1"
+    ],
+    "ref": "whos-who-in-a-workspace"
+  },
+  {
+    "id": "members-003",
+    "domain": "members",
+    "difficulty": 2,
+    "question": "As a Membership Admin, you want to promote a trusted colleague so they can manage workspace-wide security settings and eventually delete the workspace if needed. What should you do?",
+    "questionJa": "あなたはMembership Adminとして、信頼している同僚をワークスペース全体のセキュリティ設定を管理でき、必要であればワークスペースを削除できる立場に昇格させたいと考えています。どうすべきですか？",
+    "choices": [
+      "Assign the colleague the Workspace Owner role directly from the Members settings, since Membership Admins can grant any role",
+      "Add the colleague as another Membership Admin, since that role has the same permissions as Workspace Owner",
+      "Assign the colleague as a Restricted Member with elevated permissions",
+      "Ask an existing Workspace Owner to promote the colleague to Workspace Owner, since Membership Admins cannot assign that role themselves"
+    ],
+    "choicesJa": [
+      "Membership Adminはあらゆるロールを付与できるため、メンバー設定から直接その同僚にWorkspace Ownerロールを割り当てる",
+      "Membership Adminと同じ権限を持つロールなので、その同僚を別のMembership Adminとして追加する",
+      "その同僚をRestricted Memberとして追加し、権限を引き上げる",
+      "Membership Adminはその権限を自分では付与できないため、既存のWorkspace Ownerに依頼して同僚をWorkspace Ownerに昇格してもらう"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: Membership Adminはメンバーの追加・削除やグループ管理はできるが、Workspace Ownerを任命する権限は持たない。Workspace Ownerへの昇格は既存のWorkspace Ownerが行う必要がある。\n誤答A(直接割り当てる)が誤りの理由: ロール違い。Membership Adminにはワークスペースオーナーを任命する権限がないため、この操作自体が不可能。\n誤答B(同じ権限を持つ)が誤りの理由: ロール違い。Membership AdminはWorkspace Ownerよりも大幅に狭い権限しか持たず、ワークスペース設定全般の変更権限もない。\n誤答C(Restricted Memberとして追加)が誤りの理由: プラン違い/類似機能の混同。Restricted MemberはEnterprise限定の制限付きロールであり、権限を「引き上げる」文脈にも本問の目的にも合致しない。\n出典: enterprise-admins, whos-who-in-a-workspace",
+    "tags": [
+      "members",
+      "roles",
+      "membership-admin",
+      "enterprise-only",
+      "difficulty-2"
+    ],
+    "ref": "enterprise-admins"
+  },
+  {
+    "id": "members-004",
+    "domain": "members",
+    "difficulty": 2,
+    "question": "Your Enterprise organization has a Membership Admin who is asked to designate another employee as a new Membership Admin. Can they do this?",
+    "questionJa": "あなたのEnterprise組織では、Membership Adminが別の従業員を新たなMembership Adminに任命するよう依頼されました。これは可能ですか？",
+    "choices": [
+      "No, only a Workspace Owner can add another Membership Admin",
+      "Yes, Membership Admins can freely appoint other Membership Admins",
+      "Yes, but only if the target employee is already a Restricted Member",
+      "No, Membership Admin roles can only be assigned via SCIM provisioning"
+    ],
+    "choicesJa": [
+      "できない。Membership Adminを追加できるのはWorkspace Ownerのみである",
+      "できる。Membership Adminは自由に他のMembership Adminを任命できる",
+      "できる。ただし対象の従業員がすでにRestricted Memberである場合に限る",
+      "できない。Membership Adminロールの割り当てはSCIMプロビジョニング経由でしか行えない"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: Membership Adminは他のMembership Adminを追加する権限を持たない。この操作はWorkspace Ownerのみが行える。\n誤答B(自由に任命できる)が誤りの理由: ロール違い。Membership Adminの権限はメンバーの追加・削除とグループ管理に限定され、管理者ロールの付与はできない。\n誤答C(Restricted Memberなら可能)が誤りの理由: ロール違い/類似機能の混同。ロールの前提条件としてRestricted Memberであるかどうかは関係なく、そもそもMembership Adminにはこの操作自体の権限がない。\n誤答D(SCIM経由のみ)が誤りの理由: 類似機能の混同。SCIMはユーザーの自動プロビジョニング(作成・更新・削除)を扱う仕組みであり、Membership Adminロールの付与可否とは別の話。SCIMを使っても「誰が任命できるか」というルールは変わらない。\n出典: enterprise-admins",
+    "tags": [
+      "members",
+      "roles",
+      "membership-admin",
+      "enterprise-only",
+      "difficulty-2"
+    ],
+    "ref": "enterprise-admins"
+  },
+  {
+    "id": "members-005",
+    "domain": "members",
+    "difficulty": 3,
+    "question": "In an Enterprise workspace, a Restricted Member has not been individually added to any teamspace. What is their default level of access to workspace content?",
+    "questionJa": "Enterpriseワークスペースにおいて、あるRestricted Memberがどのチームスペースにも個別に追加されていません。この場合、ワークスペースのコンテンツへのデフォルトのアクセス範囲はどうなりますか？",
+    "choices": [
+      "They automatically gain read-only access to all open teamspaces, similar to a regular Member",
+      "They cannot access any teamspace or page content until individually added to specific teamspaces or pages",
+      "They gain access equivalent to a Guest, limited to pages explicitly shared via email invitation",
+      "They automatically join every default teamspace, just like a regular Member"
+    ],
+    "choicesJa": [
+      "通常のMemberと同様に、すべてのOpenチームスペースへの閲覧専用アクセスが自動的に付与される",
+      "特定のチームスペースやページに個別に追加されない限り、いかなるチームスペースやページのコンテンツにもアクセスできない",
+      "Guestと同等のアクセス権になり、メールで明示的に共有されたページに限定される",
+      "通常のMemberと同様に、すべてのデフォルトチームスペースに自動的に参加する"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: Restricted Memberは通常のMemberと異なり、個別にチームスペースやページに追加されない限りアクセス権を持たない。デフォルトチームスペースへの自動参加も、Openチームスペースへの自動的な閲覧権限もない。\n誤答A(Openチームスペースに自動アクセス)が誤りの理由: ロール違い。これは通常のMemberの挙動であり、Restricted Memberには適用されない。Restricted Memberは個別追加が必須。\n誤答C(Guestと同等)が誤りの理由: 類似機能の混同。Restricted MemberはGuestとは異なるロールであり、権限グループへの参加やSSOログインなど、Guestにはできないことが可能。「Restricted Memberはゲストと同じ」という理解は頻出の誤解である。\n誤答D(デフォルトチームスペースに自動参加)が誤りの理由: ロール違い。デフォルトチームスペースへの自動参加は通常のMemberの特性であり、Restricted Memberには適用されない。\n出典: whos-who-in-a-workspace",
+    "tags": [
+      "members",
+      "roles",
+      "restricted-member",
+      "enterprise-only",
+      "difficulty-3",
+      "teamspaces"
+    ],
+    "ref": "whos-who-in-a-workspace"
+  },
+  {
+    "id": "members-006",
+    "domain": "members",
+    "difficulty": 2,
+    "question": "A Restricted Member in your Enterprise workspace wants to share a page they created with a colleague who has NOT been added to any of the same teamspaces or pages as them. What happens?",
+    "questionJa": "あなたのEnterpriseワークスペースにいるRestricted Memberが、自分が作成したページを、自分と同じチームスペースやページに一つも追加されていない同僚と共有しようとしています。どうなりますか？",
+    "choices": [
+      "They can share with anyone in the workspace regardless of that person's teamspace or page membership",
+      "They cannot share the page with that colleague, because Restricted Members can only share pages with members who have been added to the same teamspaces and pages as them",
+      "They can share the page, but only after converting the colleague into another Restricted Member first",
+      "They can share only with other Restricted Members, never with regular Members"
+    ],
+    "choicesJa": [
+      "相手のチームスペース/ページへの参加状況に関係なく、ワークスペース内の誰とでも共有できる",
+      "その同僚とは共有できない。Restricted Memberは、自分と同じチームスペースやページに追加されているメンバーとしか共有できないため",
+      "共有はできるが、事前にその同僚を別のRestricted Memberに変換した場合に限られる",
+      "他のRestricted Memberとしか共有できず、通常のMemberとは共有できない"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: 公式ヘルプは「Restricted Memberは、自分と同じチームスペースやページに追加されているメンバーとしか共有できない(They can only share pages with members who have been added to the same teamspaces and pages as them)」と明記している。本問の同僚はどのチームスペース・ページにも共通して追加されていないため、共有できない。\n誤答A(誰とでも共有できる)が誤りの理由: ロール違い。Restricted Memberの共有範囲は「同じチームスペース/ページへの参加」を条件に制限されており、無制限ではない。\n誤答C(相手をRestricted Memberに変換すれば共有可能)が誤りの理由: 類似機能の混同。共有可否を左右するのは相手のロールではなく、同じチームスペース・ページへの参加の有無であるため、ロール変換は解決策にならない。\n誤答D(Restricted Member同士のみ)が誤りの理由: ロール違い。共有可否はロールの種類ではなく、同じチームスペース・ページに追加されているかどうかで決まるため、通常のMemberであっても同じ場に参加していれば共有可能。\n出典: whos-who-in-a-workspace",
+    "tags": [
+      "members",
+      "roles",
+      "restricted-member",
+      "enterprise-only",
+      "difficulty-2"
+    ],
+    "ref": "whos-who-in-a-workspace"
+  },
+  {
+    "id": "members-007",
+    "domain": "members",
+    "difficulty": 1,
+    "question": "Which of the following roles is required to exist at least once in every Notion workspace?",
+    "questionJa": "次のロールのうち、すべてのNotionワークスペースに最低1人は存在しなければならないものはどれですか？",
+    "choices": [
+      "Membership Admin",
+      "Guest",
+      "Restricted Member",
+      "Workspace Owner"
+    ],
+    "choicesJa": [
+      "メンバーシップ管理者(Membership Admin)",
+      "ゲスト(Guest)",
+      "制限付きメンバー(Restricted Member)",
+      "ワークスペースオーナー(Workspace Owner)"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: すべてのワークスペースには最低1人のWorkspace Ownerが必要であり、ワークスペース設定・メンバー・セキュリティ全般を管理する責任を持つ。\n誤答A(Membership Admin)が誤りの理由: ロール違い。Membership AdminはEnterpriseプランで利用可能な補助的な管理ロールであり、必須ではない。\n誤答B(Guest)が誤りの理由: ロール違い。Guestはオプションの外部協力者向けロールであり、ワークスペースの運営に必須ではない。\n誤答C(Restricted Member)が誤りの理由: プラン違い/ロール違い。Restricted MemberはEnterprise限定のオプションロールであり、必須ロールではない。\n出典: whos-who-in-a-workspace",
+    "tags": [
+      "members",
+      "roles",
+      "workspace-owner",
+      "free-tier",
+      "difficulty-1"
+    ],
+    "ref": "whos-who-in-a-workspace"
+  },
+  {
+    "id": "members-008",
+    "domain": "members",
+    "difficulty": 2,
+    "question": "Your organization has multiple Notion workspaces that need centralized management. Which role allows a person to view and manage all of these workspaces and their members from one central place?",
+    "questionJa": "あなたの組織には集中管理が必要な複数のNotionワークスペースがあります。これらすべてのワークスペースとそのメンバーを一元的に閲覧・管理できるロールはどれですか？",
+    "choices": [
+      "Organization Owner",
+      "Workspace Owner",
+      "Membership Admin",
+      "Restricted Member"
+    ],
+    "choicesJa": [
+      "組織オーナー(Organization Owner)",
+      "ワークスペースオーナー(Workspace Owner)",
+      "メンバーシップ管理者(Membership Admin)",
+      "制限付きメンバー(Restricted Member)"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: Organization Ownerは複数のワークスペースを組織として統括し、一元的な場所からすべてのワークスペースとメンバーを閲覧・管理し、設定を横断的に適用できる。\n誤答B(Workspace Owner)が誤りの理由: スコープ違い。Workspace Ownerは単一ワークスペース内の全権限を持つが、複数ワークスペースを横断した組織レベルの一元管理はできない。\n誤答C(Membership Admin)が誤りの理由: スコープ違い。Membership Adminは単一ワークスペース内でのメンバー追加・削除に権限が限定され、組織レベルの管理権限はない。\n誤答D(Restricted Member)が誤りの理由: ロール違い。Restricted Memberは制限された一般メンバーロールであり、管理権限を持たない。\n出典: enterprise-admins",
+    "tags": [
+      "members",
+      "roles",
+      "organization-owner",
+      "enterprise-only",
+      "difficulty-2"
+    ],
+    "ref": "enterprise-admins"
+  },
+  {
+    "id": "members-009",
+    "domain": "members",
+    "difficulty": 3,
+    "question": "A Workspace Owner wants a colleague to be able to add and remove regular members and manage groups, but must not be able to change any other workspace settings or appoint other admins. Which role fits this requirement exactly?",
+    "questionJa": "あるWorkspace Ownerは、同僚に通常のメンバーの追加・削除とグループ管理をさせたいが、それ以外のワークスペース設定の変更や他の管理者の任命はさせたくないと考えています。この要件に正確に合致するロールはどれですか？",
+    "choices": [
+      "Workspace Owner",
+      "Membership Admin",
+      "Organization Owner",
+      "Restricted Member with group management enabled"
+    ],
+    "choicesJa": [
+      "ワークスペースオーナー(Workspace Owner)",
+      "メンバーシップ管理者(Membership Admin)",
+      "組織オーナー(Organization Owner)",
+      "グループ管理が有効化されたRestricted Member"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: Membership Adminはまさにメンバーの追加・削除とグループ管理のみに権限が限定されたロールであり、ワークスペース設定全般の変更や他の管理者の任命はできない。\n誤答A(Workspace Owner)が誤りの理由: ロール違い。Workspace Ownerはワークスペース設定全般・セキュリティ・削除まで含む最上位の権限を持ち、要求されている「限定的な権限」よりもはるかに広い。\n誤答C(Organization Owner)が誤りの理由: スコープ違い。Organization Ownerは複数ワークスペースを横断する組織レベルの管理者であり、単一ワークスペース内の限定的なメンバー管理という要件にはスコープが合わない。\n誤答D(Restricted Memberでグループ管理)が誤りの理由: 類似機能の混同。Restricted Memberというロール自体にメンバー追加・削除やグループ管理の権限を付与する仕組みは存在せず、これはMembership Adminの特性と混同したもの。\n出典: enterprise-admins",
+    "tags": [
+      "members",
+      "roles",
+      "membership-admin",
+      "enterprise-only",
+      "difficulty-3"
+    ],
+    "ref": "enterprise-admins"
+  },
+  {
+    "id": "members-010",
+    "domain": "members",
+    "difficulty": 2,
+    "question": "A guest has been invited to a single page in your workspace. Which of the following can this guest do?",
+    "questionJa": "あなたのワークスペースの1つのページに招待されたゲストがいます。このゲストができることは次のうちどれですか？",
+    "choices": [
+      "Request workspace-wide access directly from the page they were invited to",
+      "Join a permission group to gain access to additional teamspaces",
+      "Read, edit, and comment on the page they were invited to, according to the permission level granted",
+      "View the workspace's members list and analytics"
+    ],
+    "choicesJa": [
+      "招待されたページから、ワークスペース全体へのアクセスを直接リクエストできる",
+      "権限グループに参加して、追加のチームスペースへのアクセス権を得られる",
+      "招待されたページに対して、付与された権限レベルに応じた閲覧・編集・コメントができる",
+      "ワークスペースのメンバー一覧や分析情報を閲覧できる"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: ゲストは招待されたページに対して、付与された権限レベル(閲覧専用、コメント可能、編集可能など)に応じた操作ができる。これがゲストロールの基本的な能力範囲である。\n誤答A(ワークスペース全体アクセスをリクエスト)が誤りの理由: ロール違い。ゲストはページ単位のアクセスに限定されており、ワークスペース全体アクセスを持てず、それをリクエストする仕組みも用意されていない。\n誤答B(権限グループに参加)が誤りの理由: ロール違い。ゲストは権限グループに参加できない。「ゲストは権限グループに参加できる」という誤解は頻出パターンである。\n誤答D(メンバー一覧や分析を閲覧)が誤りの理由: スコープ違い。ゲストはワークスペース設定やメンバー一覧、分析情報などの管理系機能にアクセスできない。\n出典: whos-who-in-a-workspace, add-members-admins-guests-and-groups",
+    "tags": [
+      "members",
+      "guests",
+      "free-tier",
+      "difficulty-2"
+    ],
+    "ref": "whos-who-in-a-workspace"
+  },
+  {
+    "id": "members-011",
+    "domain": "members",
+    "difficulty": 1,
+    "question": "You are the workspace admin and need to invite a new full-time employee by their work email address. Where do you go to do this?",
+    "questionJa": "あなたはワークスペース管理者で、新しいフルタイム従業員を仕事用のメールアドレスで招待する必要があります。この操作はどこで行いますか？",
+    "choices": [
+      "The individual page's Share menu only",
+      "The workspace's public website settings",
+      "The integrations page in Settings",
+      "Settings → Members (People), then \"Add members\" and enter their email"
+    ],
+    "choicesJa": [
+      "個別ページの共有メニューのみ",
+      "ワークスペースの公開Webサイト設定",
+      "設定内のインテグレーションページ",
+      "設定 → メンバー(People)から「メンバーを追加」を選び、メールアドレスを入力する"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: メンバーの招待はSettings(設定) → Members(メンバー/People)の画面から「Add members」を選び、メールアドレスとロールを指定して送信する。\n誤答A(ページの共有メニューのみ)が誤りの理由: スコープ違い。個別ページの共有メニューはゲストをそのページに限定して招待する機能であり、ワークスペース全体のメンバーとして追加する操作とは異なる。\n誤答B(公開Webサイト設定)が誤りの理由: 類似機能の混同。公開サイト設定はNotion Sitesなど外部公開に関する設定であり、メンバー招待とは無関係。\n誤答C(インテグレーションページ)が誤りの理由: 類似機能の混同。インテグレーションはAPI連携の管理画面であり、メンバー招待の機能ではない。\n出典: add-members-admins-guests-and-groups",
+    "tags": [
+      "members",
+      "invitation",
+      "free-tier",
+      "difficulty-1"
+    ],
+    "ref": "add-members-admins-guests-and-groups"
+  },
+  {
+    "id": "members-012",
+    "domain": "members",
+    "difficulty": 2,
+    "question": "Your company uses the corporate domain example.com for all employee email addresses. As Workspace Owner, you want any new employee who signs in with an example.com email to automatically see the option to join your workspace, without manually inviting each one. What should you configure?",
+    "questionJa": "あなたの会社は全従業員のメールアドレスに企業ドメインexample.comを使用しています。Workspace Ownerとして、example.comのメールアドレスでサインインした新入社員が、個別に招待しなくても自動的にワークスペースへの参加オプションを見られるようにしたいです。何を設定すべきですか？",
+    "choices": [
+      "Enable the allowed email domain (example.com) in workspace settings",
+      "Set up SCIM provisioning, which is available on all plans",
+      "Create an invite link and email it manually to each new hire",
+      "Enable Restricted Member auto-assignment"
+    ],
+    "choicesJa": [
+      "ワークスペース設定で許可済みメールドメイン(example.com)を有効にする",
+      "全プランで利用可能なSCIMプロビジョニングを設定する",
+      "招待リンクを作成し、新入社員一人ひとりに手動でメール送付する",
+      "Restricted Memberの自動割り当てを有効にする"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: ワークスペース設定で許可済みメールドメイン(Allowed email domains)を有効にすると、そのドメインのメールでサインインしたユーザーは自動的にワークスペースへの参加オプションを見られるようになり、個別招待が不要になる。\n誤答B(SCIM、全プランで利用可能)が誤りの理由: プラン違い。SCIMプロビジョニングはEnterpriseプラン限定の機能であり、「全プランで利用可能」という記述自体が誤り。\n誤答C(招待リンクを手動送付)が誤りの理由: スコープ違い。招待リンクの手動送付は本問が求める「自動化」の要件を満たさず、依然として個別対応が必要になる。\n誤答D(Restricted Member自動割り当て)が誤りの理由: 類似機能の混同。Restricted Memberはロールの一種であり、ドメインベースの自動参加とは無関係な概念。\n出典: add-members-admins-guests-and-groups",
+    "tags": [
+      "members",
+      "invitation",
+      "allowed-domains",
+      "business-plus",
+      "difficulty-2"
+    ],
+    "ref": "add-members-admins-guests-and-groups"
+  },
+  {
+    "id": "members-013",
+    "domain": "members",
+    "difficulty": 3,
+    "question": "Your Enterprise workspace has an identity provider (IdP) configured with SAML SSO and allowed domains set up. Someone signs in via SSO for the first time with a corporate email. What role do they typically end up with when they are auto-provisioned into the workspace, absent any group-based role mapping?",
+    "questionJa": "あなたのEnterpriseワークスペースでは、SAML SSOと許可済みドメインを設定したIDプロバイダー(IdP)が構成されています。ある人物が企業メールで初めてSSO経由でサインインしました。グループベースのロールマッピングが設定されていない場合、自動プロビジョニングでワークスペースに追加される際、通常どのロールになりますか？",
+    "choices": [
+      "Workspace Owner",
+      "Member",
+      "Membership Admin",
+      "Guest"
+    ],
+    "choicesJa": [
+      "ワークスペースオーナー(Workspace Owner)",
+      "メンバー(Member)",
+      "メンバーシップ管理者(Membership Admin)",
+      "ゲスト(Guest)"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: JIT(Just-In-Time)プロビジョニングや許可済みドメインを通じて自動的にワークスペースに参加する場合、特別なロールマッピングがない限り、標準のMemberロールとして追加される。\n誤答A(Workspace Owner)が誤りの理由: ロール違い。自動プロビジョニングで最上位権限のWorkspace Ownerが自動的に付与されることはなく、Ownerの任命は明示的な操作が必要。\n誤答C(Membership Admin)が誤りの理由: ロール違い。Membership Adminも特別な管理ロールであり、自動プロビジョニングのデフォルトにはならない。\n誤答D(Guest)が誤りの理由: ロール違い/スコープ違い。SSO経由で組織のドメインを使って参加する人物は組織内メンバーとして扱われ、外部協力者向けのGuestロールにはならない。\n出典: add-members-admins-guests-and-groups, saml-sso-configuration",
+    "tags": [
+      "members",
+      "invitation",
+      "sso",
+      "enterprise-only",
+      "difficulty-3"
+    ],
+    "ref": "add-members-admins-guests-and-groups"
+  },
+  {
+    "id": "members-014",
+    "domain": "members",
+    "difficulty": 3,
+    "question": "Your Enterprise organization has SCIM provisioning set up with an IdP, but has not verified ownership of its email domain. An admin tries to use SCIM to update an existing member's name after she legally changes it. What happens?",
+    "questionJa": "あなたのEnterprise組織はIdPとのSCIMプロビジョニングを設定済みですが、メールドメインの所有権確認(ドメイン確認)はまだ行っていません。ある管理者が、改姓した既存メンバーの氏名をSCIM経由で更新しようとしました。どうなりますか？",
+    "choices": [
+      "The name update fails, because updating a member's name or email address via SCIM requires verified ownership of that user's email domain first",
+      "The name update succeeds normally, because domain verification is never required for any SCIM operation",
+      "The name update succeeds, but only because SAML SSO substitutes for domain verification in this case",
+      "The name update fails permanently, because once SCIM is set up without domain verification it can never be added afterward"
+    ],
+    "choicesJa": [
+      "更新は失敗する。SCIM経由でメンバーの氏名やメールアドレスを更新するには、そのユーザーのメールドメインの所有権確認が事前に必要なため",
+      "更新は問題なく成功する。ドメイン確認はいかなるSCIM操作にも一切必要ないため",
+      "更新は成功するが、それはSAML SSOがこの場合のドメイン確認の代わりになるためである",
+      "更新は恒久的に失敗する。ドメイン確認なしでSCIMを設定してしまうと、後から確認を追加することは二度とできないため"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: SCIMでユーザーの氏名やメールアドレスといったプロフィール情報を更新するには、そのユーザーのメールドメインの所有権確認(ドメイン確認)が済んでいる必要がある。基本的なユーザー作成・無効化にはドメイン確認は必須ではないが、氏名/メールアドレスの更新操作に限っては確認済みドメインが前提条件となる。\n誤答B(いかなる操作にも不要)が誤りの理由: スコープ違い。SCIMによるユーザーの新規作成・削除・無効化自体にはドメイン確認は不要だが、氏名やメールアドレスの更新に限ってはドメイン確認が必須であり、「一切不要」は誤り。\n誤答C(SAML SSOが代替する)が誤りの理由: 類似機能の混同。SAML SSOの設定(IdPがSAML 2.0に対応していること)はSCIM利用の前提条件だが、氏名/メール更新に必要なドメイン確認そのものの代わりにはならない。両者は別の要件である。\n誤答D(後から確認を追加できない)が誤りの理由: 類似機能の混同。ドメイン確認はいつでも後から実施・完了できる独立した手続きであり、「SCIMを先に設定すると二度と確認を追加できない」という制約は存在しない。\n出典: provision-users-and-groups-with-scim",
+    "tags": [
+      "members",
+      "invitation",
+      "scim",
+      "enterprise-only",
+      "difficulty-3"
+    ],
+    "ref": "provision-users-and-groups-with-scim"
+  },
+  {
+    "id": "members-015",
+    "domain": "members",
+    "difficulty": 2,
+    "question": "An external contractor needs full member-level access to a project for the next 6 months only, and your company does not want to consume an extra paid seat for such a short engagement. What is the best option?",
+    "questionJa": "外部の契約社員が、今後6か月間だけプロジェクトに対して通常メンバーと同等のフルアクセスを必要としています。会社としては、これほど短期間の契約のために追加の有料シートを消費したくありません。最適な選択肢はどれですか？",
+    "choices": [
+      "Add them as a regular Member and manually remove them after 6 months",
+      "Add them as a Guest with edit access to every page in the workspace",
+      "Add them as a Restricted Member, since Restricted Members never consume paid seats",
+      "Add them as a Temporary Member with a 6-month expiration date"
+    ],
+    "choicesJa": [
+      "通常のメンバーとして追加し、6か月後に手動で削除する",
+      "ワークスペース内のすべてのページに編集権限を持つゲストとして追加する",
+      "Restricted Memberは有料シートを消費しないため、Restricted Memberとして追加する",
+      "6か月後に期限が切れるように設定した一時メンバー(Temporary Member)として追加する"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: Temporary Member(一時メンバー)は最大1年間の期限付きフルアクセスを付与でき、有料シートを消費しない。期限が来れば自動的にアクセスが失効するため、本問の「6か月限定」「シートを消費したくない」という要件に最も合致する。\n誤答A(通常メンバーとして追加し手動削除)が誤りの理由: 類似機能の混同。通常のMemberは有料シートを消費する上、手動削除に頼るのは運用上のリスクがあり、一時メンバー機能の目的と矛盾する。\n誤答B(ゲストとして編集権限)が誤りの理由: スコープ違い。ゲストはページ単位の招待が前提であり、「ワークスペース内のすべてのページ」への包括的なフルアクセスを想定した本問の要件(実質的にメンバー相当のアクセス)には合わない設計。\n誤答C(Restricted Memberは無料)が誤りの理由: プラン違い。Restricted Memberは通常のメンバーと同様に有料シートを消費するロールであり、「一時メンバーは課金対象外だがRestricted Memberは課金対象」という区別を混同させる誤り選択肢。\n出典: add-members-admins-guests-and-groups, whos-who-in-a-workspace",
+    "tags": [
+      "members",
+      "temporary-member",
+      "billing",
+      "enterprise-only",
+      "difficulty-2"
+    ],
+    "ref": "add-members-admins-guests-and-groups"
+  },
+  {
+    "id": "members-016",
+    "domain": "members",
+    "difficulty": 1,
+    "question": "You manage access for a 30-person Design teamspace. Instead of adding each designer individually, what is the recommended way to grant them all access at once?",
+    "questionJa": "あなたは30人規模のデザインチームスペースのアクセスを管理しています。デザイナー一人ひとりを個別に追加するのではなく、全員に一度にアクセスを付与する推奨方法は何ですか？",
+    "choices": [
+      "Share the teamspace's public link with every designer individually via email",
+      "Create a Design group containing all designers, then add the group to the teamspace",
+      "Convert every designer into a Guest and invite them page by page",
+      "Ask each designer to request access through the guest request feature"
+    ],
+    "choicesJa": [
+      "チームスペースの公開リンクを各デザイナーに個別にメールで共有する",
+      "デザイナー全員を含むDesignグループを作成し、そのグループをチームスペースに追加する",
+      "デザイナー全員をゲストに変換し、ページごとに個別招待する",
+      "各デザイナーにゲストリクエスト機能を通じてアクセスを申請してもらう"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: グループを作成してメンバーをまとめ、そのグループ単位でチームスペースに追加することで、一括してアクセスを付与できる。新しいメンバーがグループに追加されれば、関連するチームスペースへのアクセスも自動的に付与される。\n誤答A(公開リンクを個別共有)が誤りの理由: 類似機能の混同。公開リンクの共有は外部への公開機能であり、社内メンバーへの正式なアクセス権付与とグループ管理の仕組みとは異なる。\n誤答C(ゲストに変換しページごとに招待)が誤りの理由: ロール違い/スコープ違い。社内デザイナーをゲストに変換するのは不適切であり、ページ単位の個別招待では「一度にまとめて付与する」という要件を満たさない。\n誤答D(ゲストリクエスト機能で申請)が誤りの理由: 類似機能の混同。ゲストリクエスト機能は外部ゲストのページアクセス申請の仕組みであり、社内メンバーへの一括グループアクセス付与とは無関係。\n出典: guides/grant-access-teamspaces",
+    "tags": [
+      "members",
+      "groups",
+      "business-plus",
+      "difficulty-1"
+    ],
+    "ref": "guides/grant-access-teamspaces"
+  },
+  {
+    "id": "members-017",
+    "domain": "members",
+    "difficulty": 2,
+    "question": "A member belongs to a group with read-only access to a teamspace, but has also been individually granted comment access to a specific page inside that same teamspace. What access level will this member actually have on that page?",
+    "questionJa": "あるメンバーは、あるチームスペースに対して閲覧専用アクセスを持つグループに所属していますが、同じチームスペース内の特定ページに対しては個別にコメント可能アクセスも付与されています。このメンバーが実際にそのページで持つアクセスレベルはどれになりますか？",
+    "choices": [
+      "Read-only access, because group-level settings always override individual page settings",
+      "No access at all, because conflicting permissions cancel each other out",
+      "Comment access, because the most permissive access level always applies",
+      "Full access, because any individual grant automatically escalates to the highest level"
+    ],
+    "choicesJa": [
+      "閲覧専用アクセス。グループレベルの設定は常に個別ページ設定より優先されるため",
+      "アクセス権なし。競合する権限は互いに打ち消し合うため",
+      "コメント可能アクセス。最も広い(寛容な)アクセスレベルが常に適用されるため",
+      "フルアクセス。個別付与は自動的に最上位レベルまでエスカレートするため"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: 複数のアクセス経路(グループ経由と個別付与)が存在する場合、常に最も広い(寛容な)アクセスレベルが適用される。本問ではコメント可能の方が閲覧専用より広いため、コメント可能が有効になる。\n誤答A(グループ設定が常に優先)が誤りの理由: 類似機能の混同。グループ設定が個別設定を常に上書きするという原則は存在せず、実際には「より広い方が勝つ」というルールが適用される。\n誤答B(打ち消し合う)が誤りの理由: 類似機能の混同。Notionの権限モデルには competing 権限を無効化する仕組みはなく、必ずどちらか広い方のアクセスレベルが有効になる。\n誤答D(自動的にフルアクセスへエスカレート)が誤りの理由: スコープ違い。個別付与されたのはコメント可能であり、それ以上のフルアクセスへ自動的に格上げされることはない。付与された権限の中で最も広いものが有効になるだけである。\n出典: guides/grant-access-teamspaces",
+    "tags": [
+      "members",
+      "groups",
+      "permission-priority",
+      "business-plus",
+      "difficulty-2"
+    ],
+    "ref": "guides/grant-access-teamspaces"
+  },
+  {
+    "id": "members-018",
+    "domain": "members",
+    "difficulty": 2,
+    "question": "Your company is on the Free plan and wants to organize members into permission groups to simplify teamspace access management. What must you do first?",
+    "questionJa": "あなたの会社はFreeプランを利用しており、チームスペースのアクセス管理を簡素化するためにメンバーを権限グループにまとめたいと考えています。まず何をする必要がありますか？",
+    "choices": [
+      "Nothing extra — permission groups are available on every plan including Free",
+      "Upgrade to at least the Plus plan, since groups become available starting at Plus",
+      "Enable SCIM provisioning first, since groups require SCIM regardless of plan",
+      "Upgrade to at least the Business plan, since permission groups are not available on Free or Plus"
+    ],
+    "choicesJa": [
+      "特に追加の作業は不要。権限グループはFreeを含むすべてのプランで利用できる",
+      "少なくともPlusプランにアップグレードする必要がある。グループはPlusから利用可能になるため",
+      "まずSCIMプロビジョニングを有効にする必要がある。プランに関わらずグループにはSCIMが必須であるため",
+      "少なくともBusinessプランにアップグレードする必要がある。権限グループはFreeやPlusでは利用できないため"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: 権限グループ(Permission Groups)はBusinessプラン以上で提供される機能であり、FreeやPlusでは利用できない。グループを使うにはBusinessプランへのアップグレードが必要。\n誤答A(全プランで利用可能)が誤りの理由: プラン違い。権限グループはFree/Plusでは提供されておらず、「すべてのプランで利用できる」という記述は誤り。\n誤答B(Plusから利用可能)が誤りの理由: プラン違い。権限グループが解禁されるのはPlusではなくBusinessからである。\n誤答C(SCIMが必須)が誤りの理由: 類似機能の混同。SCIMはEnterprise限定のユーザー自動プロビジョニングの仕組みであり、グループ機能自体の利用にSCIMは必須ではない(手動でもグループは作成・管理できる)。\n出典: pricing(\"Permission Groups\")",
+    "tags": [
+      "members",
+      "groups",
+      "business-plus",
+      "difficulty-2"
+    ],
+    "ref": "pricing"
+  },
+  {
+    "id": "members-019",
+    "domain": "members",
+    "difficulty": 3,
+    "question": "Your Enterprise workspace uses SCIM to sync groups from your identity provider (IdP). A Restricted Member is added to an IdP group that is synced to a Notion permission group with access to the Engineering teamspace. What happens?",
+    "questionJa": "あなたのEnterpriseワークスペースでは、SCIMを使ってIDプロバイダー(IdP)からグループを同期しています。あるRestricted Memberが、Engineeringチームスペースへのアクセス権を持つNotion権限グループに同期されているIdPグループに追加されました。何が起こりますか？",
+    "choices": [
+      "The Restricted Member gains access to the Engineering teamspace through the synced group, since group membership can grant Restricted Members access to specific teamspaces",
+      "Nothing happens, because Restricted Members can never be added to permission groups under any circumstances",
+      "The Restricted Member automatically becomes a full Member, since SCIM group sync overrides role restrictions",
+      "The sync fails entirely, because SCIM cannot process groups containing Restricted Members"
+    ],
+    "choicesJa": [
+      "同期されたグループを通じて、そのRestricted MemberはEngineeringチームスペースへのアクセス権を得る。グループメンバーシップはRestricted Memberに特定のチームスペースへのアクセスを与えられるため",
+      "何も起こらない。Restricted Memberはいかなる状況でも権限グループに追加できないため",
+      "そのRestricted Memberは自動的に完全なMemberになる。SCIMのグループ同期はロールの制約を上書きするため",
+      "同期自体が完全に失敗する。SCIMはRestricted Memberを含むグループを処理できないため"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: Restricted Memberは権限グループに参加できるロールであり(ゲストとは異なる特性)、グループを通じて特定のチームスペースへのアクセスを付与されることは、個別追加と同様に有効な手段である。\n誤答B(権限グループに追加できない)が誤りの理由: ロール違い/類似機能の混同。「Restricted Memberはゲストと同じ」という誤解に基づく選択肢。実際にはRestricted Memberは権限グループに参加できる点でゲストと異なる。\n誤答C(自動的に完全なMemberになる)が誤りの理由: 類似機能の混同。SCIMのグループ同期はアクセス権の付与経路にすぎず、ロールそのもの(Restricted MemberかMemberか)を変更する仕組みではない。\n誤答D(同期が失敗する)が誤りの理由: 類似機能の混同。SCIMはRestricted Memberを含むグループの同期を問題なく処理でき、同期が失敗する根拠はない。\n出典: whos-who-in-a-workspace, guides/grant-access-teamspaces",
+    "tags": [
+      "members",
+      "groups",
+      "restricted-member",
+      "enterprise-only",
+      "difficulty-3"
+    ],
+    "ref": "whos-who-in-a-workspace"
+  },
+  {
+    "id": "members-020",
+    "domain": "members",
+    "difficulty": 1,
+    "question": "Where in Notion settings can a Workspace Owner review existing groups and their members?",
+    "questionJa": "Workspace Ownerが既存のグループとそのメンバーを確認できるのは、Notionの設定内のどこですか？",
+    "choices": [
+      "Settings & members → Security tab",
+      "Settings & members → Groups tab",
+      "The Audit Log page",
+      "The Workspace Analytics Members tab"
+    ],
+    "choicesJa": [
+      "設定とメンバー → セキュリティタブ",
+      "設定とメンバー → グループタブ",
+      "監査ログページ",
+      "ワークスペース分析のMembersタブ"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: グループとそのメンバーは「Settings & members(設定とメンバー)」内の「Groups(グループ)」タブで確認・管理できる。\n誤答A(Securityタブ)が誤りの理由: スコープ違い。Securityタブはセキュリティ関連の設定(SSO、エクスポート制限など)を扱う場所であり、グループ管理の機能はない。\n誤答C(監査ログページ)が誤りの理由: 類似機能の混同。監査ログはEnterprise限定のイベント記録機能であり、グループメンバーシップの一覧・管理機能ではない。\n誤答D(Workspace AnalyticsのMembersタブ)が誤りの理由: 類似機能の混同。Workspace Analyticsはメンバーの活動状況などの分析情報を表示する機能であり、グループの作成・管理はできない。\n出典: guides/grant-access-teamspaces",
+    "tags": [
+      "members",
+      "groups",
+      "business-plus",
+      "difficulty-1"
+    ],
+    "ref": "guides/grant-access-teamspaces"
+  },
+  {
+    "id": "members-021",
+    "domain": "members",
+    "difficulty": 1,
+    "question": "A Guest has been actively contributing to your workspace for several months. You decide to formally upgrade them to full workspace membership. What should you expect?",
+    "questionJa": "あるゲストが数か月間、あなたのワークスペースに積極的に貢献してきました。あなたはこのゲストを正式にワークスペースのフルメンバーへ昇格させることにしました。何を想定しておくべきですか？",
+    "choices": [
+      "Upgrading a Guest to Member is always free regardless of plan",
+      "Guests cannot be upgraded to Member; they must be re-invited from scratch",
+      "Upgrading a Guest to Member may incur additional charges on paid plans",
+      "Upgrading a Guest to Member requires SCIM provisioning to be enabled first"
+    ],
+    "choicesJa": [
+      "ゲストをメンバーに昇格させる操作は、プランに関わらず常に無料である",
+      "ゲストをメンバーに昇格させることはできず、最初から招待し直す必要がある",
+      "ゲストをメンバーに昇格させると、有料プランでは追加費用が発生する場合がある",
+      "ゲストをメンバーに昇格させるには、事前にSCIMプロビジョニングを有効にする必要がある"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: Settings → Members → Guestsから対象ユーザーを選び「Upgrade to member」を選択することでゲストをメンバーに昇格できるが、有料プランではメンバー数に応じた課金が発生するため追加費用がかかる場合がある。\n誤答A(常に無料)が誤りの理由: プラン違い。有料プランではメンバーの追加は課金対象となるため、「常に無料」という記述は誤り。\n誤答B(昇格できず再招待が必要)が誤りの理由: 類似機能の混同。Notionには明示的な「Upgrade to member」という昇格機能が用意されており、再招待は不要。\n誤答D(SCIMが前提)が誤りの理由: 類似機能の混同。ゲストからメンバーへの昇格はSettings画面から直接行える操作であり、SCIMプロビジョニング(Enterprise限定の自動化機能)は前提条件ではない。\n出典: add-members-admins-guests-and-groups",
+    "tags": [
+      "members",
+      "guest-conversion",
+      "billing",
+      "difficulty-1"
+    ],
+    "ref": "add-members-admins-guests-and-groups"
+  },
+  {
+    "id": "members-022",
+    "domain": "members",
+    "difficulty": 2,
+    "question": "Where would a Workspace Owner on a non-Enterprise plan go to see a list of guests who could be good candidates for upgrading to full membership?",
+    "questionJa": "Enterprise以外のプランを利用しているWorkspace Ownerが、フルメンバーへの昇格候補として適切なゲストの一覧を確認するには、どこを見ればよいですか？",
+    "choices": [
+      "The Audit Log's guest activity filter",
+      "Workspace Analytics' Search tab",
+      "The organization-level Data & Compliance tab",
+      "Settings → Members → Suggestions, which surfaces upgrade suggestions"
+    ],
+    "choicesJa": [
+      "監査ログのゲスト活動フィルター",
+      "Workspace AnalyticsのSearchタブ",
+      "組織レベルのData & Complianceタブ",
+      "設定 → メンバー → 提案(Suggestions)タブ。ここに昇格の提案が表示される"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: 非Enterpriseプランでは、Settings → Members → Suggestions(提案)の画面で、フルメンバーへの昇格候補となるゲストが表示される。\n誤答A(監査ログのゲスト活動フィルター)が誤りの理由: 類似機能の混同。監査ログはセキュリティ関連のイベント記録機能であり、メンバー昇格候補の提案機能ではない。\n誤答B(Workspace AnalyticsのSearchタブ)が誤りの理由: 類似機能の混同。Workspace AnalyticsのSearchタブは検索関連の分析情報を扱うものであり、ゲスト昇格候補の提案とは無関係。\n誤答C(組織レベルのData & Complianceタブ)が誤りの理由: スコープ違い。このタブはコンプライアンス関連の組織レベル設定を扱うものであり、個々のゲストの昇格候補提案とは異なるスコープ。\n出典: add-members-admins-guests-and-groups",
+    "tags": [
+      "members",
+      "guest-conversion",
+      "difficulty-2"
+    ],
+    "ref": "add-members-admins-guests-and-groups"
+  },
+  {
+    "id": "members-023",
+    "domain": "members",
+    "difficulty": 3,
+    "question": "Your Enterprise workspace owner enables both \"Allow members to invite guests to pages\" and \"Allow members to request adding guests.\" A regular Member wants to bring in an external consultant. What is the effective workflow?",
+    "questionJa": "あなたのEnterpriseワークスペースのオーナーが「メンバーによるページへのゲスト招待を許可」と「メンバーによるゲスト追加リクエストを許可」の両方を有効にしました。ある通常のMemberが外部コンサルタントを迎え入れたいと考えています。実際の運用フローはどうなりますか？",
+    "choices": [
+      "The Member can directly invite the guest to a page, since direct invitation is enabled alongside the request option",
+      "The Member must always submit a request for owner approval, since Enterprise disables direct guest invitation entirely by default",
+      "The Member cannot invite guests under any configuration in an Enterprise workspace",
+      "The Member must contact a Membership Admin, since only Membership Admins can invite guests in Enterprise workspaces"
+    ],
+    "choicesJa": [
+      "「ページへのゲスト招待を許可」が有効になっているため、Memberは直接ゲストをページに招待できる",
+      "Enterpriseではデフォルトで直接のゲスト招待がすべて無効化されているため、Memberは常にオーナー承認のリクエストを提出しなければならない",
+      "Enterpriseワークスペースでは、いかなる設定でもMemberはゲストを招待できない",
+      "EnterpriseワークスペースではMembership Adminしかゲストを招待できないため、MemberはMembership Adminに連絡する必要がある"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: 「Allow members to invite guests to pages」が有効になっている場合、通常のMemberは直接ゲストをページに招待できる。これはEnterpriseのゲスト招待制限機能の一部で、オーナーが個別にオン/オフを制御できる設定である。\n誤答B(常にオーナー承認が必要)が誤りの理由: スコープ違い/類似機能の混同。オーナー承認が必要になるのは「Allow members to invite guests to pages」が無効で「Allow members to request adding guests」のみが有効な場合であり、本問では直接招待も許可されているため、承認フロー必須という記述は誤り。\n誤答C(いかなる設定でも招待不可)が誤りの理由: ロール違い。Enterpriseでもオーナーが設定を有効化すれば、通常のMemberはゲストを招待できる。「メンバーはいかなる状況でも統合を追加できない」に類似した過度に厳しい誤解パターン。\n誤答D(Membership Adminのみ招待可能)が誤りの理由: ロール違い。ゲスト招待の可否はMembership Adminという特別ロールの有無ではなく、ワークスペースのゲスト招待設定(オーナーが制御)に基づく。\n出典: add-members-admins-guests-and-groups",
+    "tags": [
+      "members",
+      "guests",
+      "enterprise-only",
+      "difficulty-3"
+    ],
+    "ref": "add-members-admins-guests-and-groups"
+  },
+  {
+    "id": "members-024",
+    "domain": "members",
+    "difficulty": 2,
+    "question": "A Temporary Member's access was originally set to expire in 3 months, but the project has been extended. What can an admin do?",
+    "questionJa": "ある一時メンバー(Temporary Member)のアクセス期限は当初3か月に設定されていましたが、プロジェクトが延長されることになりました。管理者は何ができますか？",
+    "choices": [
+      "Nothing — once an expiration date is set for a Temporary Member, it cannot be changed",
+      "Extend the Temporary Member's access via Settings → Members at any time before or after expiration",
+      "The Temporary Member must be removed and re-invited as a completely new user with a new expiration date",
+      "The Temporary Member automatically converts to a regular paid Member once the original date passes"
+    ],
+    "choicesJa": [
+      "できない。一時メンバーの有効期限は一度設定すると変更できない",
+      "Settings → Membersからいつでも(期限前でも期限後でも)一時メンバーのアクセスを延長できる",
+      "一時メンバーを削除し、新しい期限で完全に新規ユーザーとして再招待する必要がある",
+      "元の期限が過ぎると、一時メンバーは自動的に通常の有料メンバーに変換される"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: 管理者はSettings → Membersからいつでも一時メンバーのアクセス期限を延長したり、アクセスを取り消したりできる。\n誤答A(変更できない)が誤りの理由: 類似機能の混同。一時メンバーの期限は固定ではなく、管理者による延長や取り消しが可能な柔軟な設定である。\n誤答C(削除して再招待が必要)が誤りの理由: 類似機能の混同。既存のアカウントのまま期限を延長する操作が可能であり、削除・再招待という手間のかかる手順は不要。\n誤答D(自動的に有料メンバーに変換)が誤りの理由: 類似機能の混同/プラン違い。期限が過ぎた一時メンバーはアクセスを失うのであって、自動的に課金対象の通常メンバーに変換される仕組みはない。\n出典: add-members-admins-guests-and-groups",
+    "tags": [
+      "members",
+      "temporary-member",
+      "difficulty-2"
+    ],
+    "ref": "add-members-admins-guests-and-groups"
+  },
+  {
+    "id": "members-025",
+    "domain": "members",
+    "difficulty": 2,
+    "question": "A Temporary Member's one-year access period has just expired and was not extended. What happens to their access?",
+    "questionJa": "ある一時メンバー(Temporary Member)の1年間のアクセス期間がちょうど満了し、延長もされませんでした。そのアクセス権はどうなりますか？",
+    "choices": [
+      "Their access continues indefinitely until a Workspace Owner manually removes them",
+      "Their access converts to Guest-level access on all previously shared pages",
+      "Their access automatically ends once the expiration date passes",
+      "Their access is paused for 30 days before automatically being fully removed"
+    ],
+    "choicesJa": [
+      "Workspace Ownerが手動で削除するまで、アクセス権は無期限に継続する",
+      "以前共有されていたすべてのページで、アクセス権がゲストレベルに自動変換される",
+      "有効期限を過ぎると、アクセス権は自動的に終了する",
+      "30日間アクセスが一時停止された後、自動的に完全に削除される"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: 一時メンバーには最大1年までの期限が設定されており、その期限(expiration date)を過ぎるとアクセスは自動的に終了する。これが一時メンバー機能の核心的な特徴である。\n誤答A(手動削除まで継続)が誤りの理由: 類似機能の混同。一時メンバーの価値は「自動的に失効する」点にあり、手動削除を前提とする通常のMember管理の運用と混同している。\n誤答B(ゲストレベルに自動変換)が誤りの理由: 類似機能の混同。期限満了時にロールが自動的にゲストへ変換される仕組みは存在せず、単純にアクセスが終了する。\n誤答D(30日間の一時停止を経て削除)が誤りの理由: 類似機能の混同。この「30日間」はメンバー・ゲストの削除後の再参加猶予期間の話であり、一時メンバーの期限満了時の挙動とは別の仕組みである。\n出典: add-members-admins-guests-and-groups",
+    "tags": [
+      "members",
+      "temporary-member",
+      "difficulty-2"
+    ],
+    "ref": "add-members-admins-guests-and-groups"
+  },
+  {
+    "id": "members-026",
+    "domain": "members",
+    "difficulty": 3,
+    "question": "Your workspace has a Guest who has been active for a year. Compare this to a Temporary Member who has also been active for a year in terms of billing. Which statement is accurate?",
+    "questionJa": "あなたのワークスペースには1年間活動している1人のゲストがいます。同じく1年間活動している一時メンバー(Temporary Member)と課金面で比較した場合、正しい記述はどれですか？",
+    "choices": [
+      "Guests always consume a paid seat, while Temporary Members never do",
+      "Both Guests and Temporary Members always consume a paid seat identical to a regular Member",
+      "Temporary Members always consume a paid seat, while Guests never do under any plan",
+      "Guests are typically unpaid, and Temporary Members also do not consume a paid seat, so neither directly adds to the per-seat bill"
+    ],
+    "choicesJa": [
+      "ゲストは常に有料シートを消費するが、一時メンバーは決して消費しない",
+      "ゲストと一時メンバーはどちらも常に通常メンバーと同じ有料シートを消費する",
+      "一時メンバーは常に有料シートを消費するが、ゲストはいかなるプランでも決して消費しない",
+      "ゲストは通常無料であり、一時メンバーも有料シートを消費しないため、どちらも直接的にはシート課金に加算されない"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: ゲストは通常無料(有料シートを消費しない)であり、一時メンバーも最大1年の期間中は有料シートを消費しない。この2つのロールは課金面で似た性質を持つ。\n誤答A(ゲストは常に有料)が誤りの理由: プラン違い/類似機能の混同。ゲストは通常課金対象外であり、「常に有料シートを消費する」という記述は誤り。\n誤答B(どちらも通常メンバーと同じ課金)が誤りの理由: 類似機能の混同。ゲストも一時メンバーも通常メンバーと同様の課金は発生せず、この点がこれらのロールを設ける主な目的の一つである。\n誤答C(一時メンバーは常に有料)が誤りの理由: 類似機能の混同。「一時メンバーも通常メンバーと同様に課金対象になる」という誤解に基づく誤り選択肢であり、実際には一時メンバーは有料シートを消費しない。\n出典: add-members-admins-guests-and-groups, whos-who-in-a-workspace",
+    "tags": [
+      "members",
+      "temporary-member",
+      "guests",
+      "billing",
+      "difficulty-3"
+    ],
+    "ref": "add-members-admins-guests-and-groups"
+  },
+  {
+    "id": "members-027",
+    "domain": "members",
+    "difficulty": 1,
+    "question": "As Workspace Owner, you need to remove a former employee's access to the workspace. Where do you perform this action?",
+    "questionJa": "Workspace Ownerとして、退職した元従業員のワークスペースへのアクセスを削除する必要があります。この操作はどこで行いますか？",
+    "choices": [
+      "The individual page's Share menu for every page they had access to",
+      "Settings → People (Members), then use the role dropdown or menu next to their name to remove them",
+      "The Audit Log, by filtering for that member's activity",
+      "The public-facing Notion Sites settings"
+    ],
+    "choicesJa": [
+      "その人がアクセスしていたすべてのページの共有メニューから個別に行う",
+      "設定 → People(メンバー)から、その人の名前の横にあるロールのドロップダウンやメニューを使って削除する",
+      "監査ログでそのメンバーの活動をフィルタリングして行う",
+      "公開向けのNotion Sites設定から行う"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: メンバーの削除はSettings → People(メンバー)画面で、対象ユーザーのロールドロップダウンやメニューから行う。この操作により、そのメンバーのワークスペースへのアクセスが即座に失われる。\n誤答A(ページごとに個別に行う)が誤りの理由: スコープ違い。メンバー全体の削除はワークスペースレベルの操作であり、ページ単位の共有メニューで個別に対応する必要はない。\n誤答C(監査ログから行う)が誤りの理由: 類似機能の混同。監査ログはイベントの記録・閲覧機能であり、メンバーの削除操作を行う画面ではない。\n誤答D(Notion Sites設定から行う)が誤りの理由: 類似機能の混同。Notion Sitesは外部への公開ページ機能であり、メンバー管理とは無関係。\n出典: add-members-admins-guests-and-groups",
+    "tags": [
+      "members",
+      "removal",
+      "free-tier",
+      "difficulty-1"
+    ],
+    "ref": "add-members-admins-guests-and-groups"
+  },
+  {
+    "id": "members-028",
+    "domain": "members",
+    "difficulty": 2,
+    "question": "You accidentally removed a member from your workspace, but they rejoin after 15 days using the same email address. What happens to their private pages, shared pages, group membership, and teamspace membership?",
+    "questionJa": "あなたは誤ってあるメンバーをワークスペースから削除してしまいましたが、そのメンバーは同じメールアドレスで15日後に再参加しました。この場合、その人の非公開ページ、共有ページ、グループメンバーシップ、チームスペースメンバーシップはどうなりますか？",
+    "choices": [
+      "Everything is permanently lost and must be manually re-created and re-shared",
+      "Only private pages are restored; group and teamspace membership must be manually re-added",
+      "They are all restored, since the rejoin happened within the 30-day grace period",
+      "Nothing is restored because the grace period only applies to Guests, not Members"
+    ],
+    "choicesJa": [
+      "すべて完全に失われ、手動で作り直し・再共有する必要がある",
+      "非公開ページのみ復元され、グループとチームスペースのメンバーシップは手動で再追加する必要がある",
+      "30日間の猶予期間内での再参加であるため、すべて復元される",
+      "猶予期間はゲストにのみ適用されメンバーには適用されないため、何も復元されない"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: 過去30日以内に退出・再参加したユーザーは、非公開ページ・共有ページ・グループメンバーシップ・チームスペースメンバーシップがすべて自動的に復元される。本問は15日後の再参加なので、この猶予期間内に該当する。\n誤答A(すべて失われる)が誤りの理由: 類似機能の混同。30日以内の再参加であれば自動復元される仕組みがあるため、「完全に失われる」は誤り。\n誤答B(非公開ページのみ復元)が誤りの理由: スコープ違い。30日以内の再参加では、非公開ページだけでなく共有ページ・グループ・チームスペースメンバーシップもまとめて復元される。\n誤答D(ゲストのみ対象)が誤りの理由: ロール違い。30日間の再参加猶予はメンバーにも適用される一般的な仕組みであり、「ゲスト限定」という記述は誤り。\n出典: add-members-admins-guests-and-groups",
+    "tags": [
+      "members",
+      "removal",
+      "rejoin-grace-period",
+      "free-tier",
+      "difficulty-2"
+    ],
+    "ref": "add-members-admins-guests-and-groups"
+  },
+  {
+    "id": "members-029",
+    "domain": "members",
+    "difficulty": 3,
+    "question": "A member left your workspace and rejoined after 45 days using the same email address. What happens to their previously shared pages and teamspace membership?",
+    "questionJa": "あるメンバーがワークスペースを退出し、同じメールアドレスで45日後に再参加しました。以前の共有ページとチームスペースメンバーシップはどうなりますか？",
+    "choices": [
+      "They are not automatically restored, because 45 days exceeds the 30-day grace period",
+      "They are automatically restored, because the grace period is actually 90 days for regular Members",
+      "They are automatically restored regardless of how much time has passed",
+      "They are restored only if the member was originally a Workspace Owner"
+    ],
+    "choicesJa": [
+      "45日は30日間の猶予期間を超えているため、自動的には復元されない",
+      "通常のメンバーの猶予期間は実際には90日であるため、自動的に復元される",
+      "経過期間に関わらず、自動的に復元される",
+      "そのメンバーが元々Workspace Ownerだった場合に限り復元される"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: 自動復元の対象となるのは、退出から30日以内に再参加した場合のみである。本問では45日が経過しているため、猶予期間を超えており、以前の非公開ページ・共有ページ・グループ・チームスペースメンバーシップは自動的には復元されない。\n誤答B(90日間の猶予)が誤りの理由: 数値の混同。再参加の猶予期間は30日であり、90日という数値はページ履歴保持期間(Businessプラン)など別の文脈の数値と混同したもの。\n誤答C(期間に関わらず常に復元)が誤りの理由: 類似機能の混同。猶予期間には明確な30日という上限があり、無期限に復元される仕組みではない。\n誤答D(Workspace Ownerのみ復元)が誤りの理由: ロール違い。復元の可否はロールではなく退出からの経過日数(30日以内かどうか)によって決まる。\n出典: add-members-admins-guests-and-groups",
+    "tags": [
+      "members",
+      "removal",
+      "rejoin-grace-period",
+      "free-tier",
+      "difficulty-3"
+    ],
+    "ref": "add-members-admins-guests-and-groups"
+  },
+  {
+    "id": "members-030",
+    "domain": "members",
+    "difficulty": 2,
+    "question": "You are a Membership Admin who needs to remove several members who left the company. Can you perform this task without involving a Workspace Owner?",
+    "questionJa": "あなたはMembership Adminで、退職したメンバーを複数人削除する必要があります。Workspace Ownerを介さずにこの作業を行えますか？",
+    "choices": [
+      "No, only Workspace Owners can remove members from a workspace",
+      "Yes, Membership Admins can add and remove regular members directly",
+      "No, member removal always requires Organization Owner approval",
+      "Yes, but only by first converting the members to Guests"
+    ],
+    "choicesJa": [
+      "できない。ワークスペースからメンバーを削除できるのはWorkspace Ownerのみである",
+      "できる。Membership Adminは通常のメンバーを直接追加・削除できる",
+      "できない。メンバーの削除には常にOrganization Ownerの承認が必要である",
+      "できる。ただし、まずそのメンバーをゲストに変換する必要がある"
+    ],
+    "answer": 1,
+    "explanation": "正解根拠: Membership Adminはメンバーの追加・削除を行う権限を持つロールであり、Workspace Ownerを介さずに退職者などの削除作業を行うことができる。\n誤答A(Workspace Ownerのみ)が誤りの理由: ロール違い。Membership Adminにも明確にメンバーの追加・削除権限が与えられており、「Workspace Ownerのみ」という記述は誤り。\n誤答C(Organization Owner承認が必須)が誤りの理由: スコープ違い。日常的なメンバー削除操作に、複数ワークスペースを統括するOrganization Ownerの承認は不要。\n誤答D(まずゲストに変換が必要)が誤りの理由: 類似機能の混同。メンバー削除にゲストへの変換という中間ステップは不要で、直接削除操作が可能。\n出典: enterprise-admins, add-members-admins-guests-and-groups",
+    "tags": [
+      "members",
+      "removal",
+      "membership-admin",
+      "enterprise-only",
+      "difficulty-2"
+    ],
+    "ref": "enterprise-admins"
+  },
+  {
+    "id": "members-031",
+    "domain": "members",
+    "difficulty": 1,
+    "question": "You want to let anyone with a copyable secret link automatically join your workspace as a paid Member without you reviewing each request individually. What should you use?",
+    "questionJa": "個別に審査することなく、コピー可能な秘密のリンクを持つ人なら誰でも自動的に有料メンバーとしてワークスペースに参加できるようにしたいです。何を使うべきですか？",
+    "choices": [
+      "An invite link generated from Settings → Members",
+      "The allowed email domain setting",
+      "A Guest sharing link on the home page",
+      "SCIM provisioning from the identity provider"
+    ],
+    "choicesJa": [
+      "設定 → メンバーから生成した招待リンク",
+      "許可済みメールドメイン設定",
+      "ホームページ上のゲスト共有リンク",
+      "IDプロバイダーからのSCIMプロビジョニング"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: Settings → Membersからコピーできる招待リンク(secret link)を共有すると、リンクを持つ人は個別審査なしに自動的に有料メンバーとしてワークスペースに参加できる。\n誤答B(許可済みメールドメイン)が誤りの理由: 類似機能の混同。許可済みドメインは特定ドメインのメールを持つ人に参加オプションを表示する仕組みであり、「リンクを持つ誰でも」参加できる仕組みとは異なる。\n誤答C(ゲスト共有リンク)が誤りの理由: ロール違い/スコープ違い。ゲスト共有はページ単位のアクセスを付与するものであり、ワークスペース全体のメンバーとして自動参加させる仕組みではない。\n誤答D(SCIMプロビジョニング)が誤りの理由: プラン違い/類似機能の混同。SCIMはEnterprise限定のIdP主導の自動ユーザー管理であり、「秘密リンクを共有して誰でも参加できる」という運用とは異なる仕組み。\n出典: add-members-admins-guests-and-groups",
+    "tags": ["members", "invitation", "invite-link", "free-tier", "difficulty-1"],
+    "ref": "add-members-admins-guests-and-groups"
+  },
+  {
+    "id": "members-032",
+    "domain": "members",
+    "difficulty": 1,
+    "question": "When adding a new member by email from Settings → Members, which of the following roles can you choose to assign during the invite (assume an Enterprise plan)?",
+    "questionJa": "設定 → メンバーからメールで新しいメンバーを追加する際、招待時に割り当てられるロールとして選べるのは次のうちどれですか（Enterpriseプランを前提とします）？",
+    "choices": [
+      "Workspace owner, Membership admin, or Member",
+      "Organization Owner only",
+      "Restricted Member only, since new invites always start restricted",
+      "Guest only, with a later manual upgrade required"
+    ],
+    "choicesJa": [
+      "Workspace owner、Membership admin、またはMemberのいずれか",
+      "Organization Ownerのみ",
+      "Restricted Memberのみ。新規招待は常に制限付きから始まるため",
+      "Guestのみ。後で手動でのアップグレードが必要"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: メールでメンバーを招待する際、Workspace owner・Membership admin・Memberのいずれかのロールを選んで招待を送ることができる。\n誤答B(Organization Ownerのみ)が誤りの理由: スコープ違い。Organization Ownerは複数ワークスペースを横断する組織レベルのロールであり、単一ワークスペースのメンバー招待画面から付与するロールの選択肢ではない。\n誤答C(Restricted Memberのみ)が誤りの理由: ロール違い。新規招待が常にRestricted Memberから始まるという制約はなく、通常のMemberなど他のロールも直接選択できる。\n誤答D(Guestのみ)が誤りの理由: スコープ違い。本問はワークスペース全体のメンバー招待の文脈であり、ページ単位のGuestロールに限定されるという記述は誤り。\n出典: add-members-admins-guests-and-groups",
+    "tags": ["members", "invitation", "roles", "enterprise-only", "difficulty-1"],
+    "ref": "add-members-admins-guests-and-groups"
+  },
+  {
+    "id": "members-033",
+    "domain": "members",
+    "difficulty": 2,
+    "question": "Your workspace has allowed email domains enabled for example.com. A person with a personal gmail.com address, who is not yet part of your workspace, tries to sign in. What happens regarding automatic workspace access?",
+    "questionJa": "あなたのワークスペースではexample.comの許可済みメールドメインが有効になっています。まだワークスペースに参加していない、個人のgmail.comアドレスを持つ人がサインインを試みました。ワークスペースへの自動アクセスに関してはどうなりますか？",
+    "choices": [
+      "They do not automatically see a join option, since their email domain does not match the allowed domain",
+      "They automatically join as a Member, since allowed domains apply to any email address",
+      "They automatically join as a Guest, since non-matching domains default to guest status",
+      "They automatically join as a Restricted Member, since unmatched domains are downgraded"
+    ],
+    "choicesJa": [
+      "メールドメインが許可済みドメインと一致しないため、自動的な参加オプションは表示されない",
+      "許可済みドメインはどのメールアドレスにも適用されるため、自動的にメンバーとして参加する",
+      "一致しないドメインはデフォルトでゲスト扱いになるため、自動的にゲストとして参加する",
+      "一致しないドメインは格下げされるため、自動的にRestricted Memberとして参加する"
+    ],
+    "answer": 0,
+    "explanation": "正解根拠: 許可済みメールドメインの設定は、指定したドメイン(この場合example.com)のメールアドレスを持つユーザーにのみ自動参加オプションを表示する仕組みである。gmail.comのような一致しないドメインには適用されない。\n誤答B(どのメールにも適用)が誤りの理由: スコープ違い。許可済みドメインは特定ドメインに限定される設定であり、「どのメールアドレスにも適用される」という記述は仕組みの範囲を誤解している。\n誤答C(自動的にゲストとして参加)が誤りの理由: 類似機能の混同。許可済みドメインの仕組みには、一致しない場合に自動的にゲストへフォールバックするような機能は存在しない。\n誤答D(自動的にRestricted Memberとして参加)が誤りの理由: 類似機能の混同/ロール違い。許可済みドメインの不一致によってRestricted Memberへ自動的に「格下げ」される仕組みはない。\n出典: add-members-admins-guests-and-groups",
+    "tags": ["members", "invitation", "allowed-domains", "business-plus", "difficulty-2"],
+    "ref": "add-members-admins-guests-and-groups"
+  },
+  {
+    "id": "members-034",
+    "domain": "members",
+    "difficulty": 2,
+    "question": "A Workspace Owner is auditing the member list and finds a former contractor who left 6 months ago still listed with active access. They remove this person immediately. If this person later tries to sign in again after 6 months, what should the owner expect regarding the 30-day rejoin grace period?",
+    "questionJa": "あるWorkspace Ownerがメンバー一覧を監査していたところ、6か月前に離れたはずの元契約社員がまだアクティブなアクセス権を持ったまま一覧に残っていることに気づき、直ちにこの人物を削除しました。もしこの人物が削除後に再びサインインを試みた場合、30日間の再参加猶予期間に関してオーナーは何を想定すべきですか？",
+    "choices": [
+      "The grace period has already expired because 6 months have passed since the person originally left",
+      "There is no grace period for former contractors, only for full-time employees",
+      "The grace period is measured from the removal date, not from when the person originally left 6 months ago, so a prompt rejoin could still qualify",
+      "The grace period only applies if the person rejoins with a different email address"
+    ],
+    "choicesJa": [
+      "本人が実際に離れてから6か月経過しているため、猶予期間はすでに終了している",
+      "元契約社員には猶予期間が適用されず、フルタイム従業員のみに適用される",
+      "猶予期間は6か月前に本人が実際に離れた時点からではなく、今回の削除日から起算されるため、削除後すぐの再参加であれば猶予期間の対象になり得る",
+      "別のメールアドレスで再参加した場合に限り、猶予期間が適用される"
+    ],
+    "answer": 2,
+    "explanation": "正解根拠: 30日間の再参加猶予期間は、実際にワークスペースからアクセスが削除(削除操作)された日から起算される。本問では削除操作が今行われたため、そこから30日以内に再参加すれば猶予期間の対象になり得る。\n誤答A(6か月経過で猶予終了)が誤りの理由: 類似機能の混同。猶予期間の起算点は「本人が実際に組織を離れた日」ではなく「Notionワークスペースから削除された日」であるため、6か月前の離職日を基準にする考え方は誤り。\n誤答B(元契約社員には適用外)が誤りの理由: ロール違い。猶予期間は雇用形態(契約社員か正社員か)に関わらず、削除されたメンバー・ゲスト全般に適用される一般的な仕組みである。\n誤答D(別のメールアドレスでのみ適用)が誤りの理由: 類似機能の混同。猶予期間による復元は同一のメールアドレスで再参加した場合に適用される仕組みであり、「別のメールアドレスの場合のみ」という記述は逆であり誤り。\n出典: add-members-admins-guests-and-groups",
+    "tags": ["members", "removal", "rejoin-grace-period", "free-tier", "difficulty-2"],
+    "ref": "add-members-admins-guests-and-groups"
+  },
+  {
+    "id": "members-035",
+    "domain": "members",
+    "difficulty": 2,
+    "question": "A Guest who had been shared on a Marketing page is removed from your workspace entirely (not just unshared from the page). Three weeks later, someone re-invites them to the same page using the same email. What should happen to their prior comment history and page access?",
+    "questionJa": "あるMarketingページで共有されていたゲストが、そのページの共有解除だけでなくワークスペース全体から完全に削除されました。3週間後、同じメールアドレスでそのページに再度招待されました。以前のコメント履歴やページアクセスはどうなりますか？",
+    "choices": [
+      "Their prior comment history is permanently deleted and cannot be linked back to them even if they rejoin",
+      "They must wait a mandatory 30-day cooldown before they can be re-invited at all",
+      "Guests are not covered by the 30-day rejoin grace period, so everything must be manually reconfigured",
+      "Because the re-invitation happens within 30 days of removal, their prior access and associations are restored as part of the grace period"
+    ],
+    "choicesJa": [
+      "以前のコメント履歴は完全に削除され、再参加してもその人物と紐づけることはできない",
+      "再招待が可能になるまで、必ず30日間のクールダウンを待つ必要がある",
+      "ゲストは30日間の再参加猶予期間の対象外であるため、すべて手動で再設定する必要がある",
+      "削除から30日以内の再招待であるため、猶予期間の一環として以前のアクセスや関連付けが復元される"
+    ],
+    "answer": 3,
+    "explanation": "正解根拠: 30日間の再参加猶予期間は、退出後に同じメールアドレスで再参加したユーザーの非公開ページ・共有ページ・グループ・チームスペースメンバーシップを復元する仕組みであり、ゲストであっても3週間(30日以内)での再招待であれば対象になり得る。\n誤答A(コメント履歴が完全削除され紐づけ不可)が誤りの理由: 類似機能の混同。30日以内の再参加では過去の関連付けが復元される仕組みがあるため、「紐づけ不可能」という断定は誤り。\n誤答B(30日間のクールダウンが必須)が誤りの理由: 類似機能の混同。30日はあくまで「復元されるかどうか」の猶予期間であり、再招待自体を禁止する待機期間ではない。いつでも再招待は可能。\n誤答C(ゲストは対象外)が誤りの理由: ロール違い。30日間の再参加猶予はゲストにも適用される一般的な仕組みであり、「ゲストは対象外」という記述は誤り。\n出典: add-members-admins-guests-and-groups",
+    "tags": ["members", "removal", "rejoin-grace-period", "guests", "difficulty-2"],
+    "ref": "add-members-admins-guests-and-groups"
+  }
+]

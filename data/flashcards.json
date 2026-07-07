@@ -1,1 +1,258 @@
-[]
+[
+  {
+    "id": "fc-sharing-001",
+    "domain": "sharing",
+    "term": "Full access",
+    "termJa": "フルアクセス",
+    "definition": "ページ内の全コンテンツを編集でき、さらに他者へそのページを共有する権限まで持つ、最も高い権限レベル。全プランで利用可能。",
+    "tags": ["sharing", "permission-levels", "free-tier", "difficulty-1"]
+  },
+  {
+    "id": "fc-sharing-002",
+    "domain": "sharing",
+    "term": "Can edit",
+    "termJa": "編集可能",
+    "definition": "ページ内容を編集できるが、他者へそのページを共有することはできない権限レベル。共有権限はフルアクセス保持者に限られる。全プランで利用可能。",
+    "tags": ["sharing", "permission-levels", "free-tier", "difficulty-1"]
+  },
+  {
+    "id": "fc-sharing-003",
+    "domain": "sharing",
+    "term": "Can edit content",
+    "termJa": "編集可能（内容のみ）",
+    "definition": "データベース専用の権限レベル。データベース内のページ作成・編集やプロパティ値の変更はできるが、データベース自体の構造（プロパティ列やビュー設定など）は変更できない。",
+    "tags": ["sharing", "permission-levels", "difficulty-2"]
+  },
+  {
+    "id": "fc-sharing-004",
+    "domain": "sharing",
+    "term": "Can create",
+    "termJa": "作成可能",
+    "definition": "データベース専用の権限レベルで、Business/Enterpriseプラン以上で提供される。データベース内に新規ページを作成できるが、個別に権限を付与されていない既存ページは閲覧・編集できない。",
+    "tags": ["sharing", "permission-levels", "business-plus", "difficulty-3"]
+  },
+  {
+    "id": "fc-sharing-005",
+    "domain": "sharing",
+    "term": "Can comment",
+    "termJa": "コメント可能",
+    "definition": "コンテンツの閲覧とコメント投稿のみができる権限レベル。編集や共有はできない。全プランで利用可能。",
+    "tags": ["sharing", "permission-levels", "free-tier", "difficulty-1"]
+  },
+  {
+    "id": "fc-sharing-006",
+    "domain": "sharing",
+    "term": "Can view",
+    "termJa": "閲覧可能",
+    "definition": "コンテンツの閲覧のみができる最も制限の強い権限レベル。コメント・編集・共有のいずれもできない。全プランで利用可能。",
+    "tags": ["sharing", "permission-levels", "free-tier", "difficulty-1"]
+  },
+  {
+    "id": "fc-sharing-007",
+    "domain": "sharing",
+    "term": "Permission inheritance",
+    "termJa": "権限の継承",
+    "definition": "サブページは特に変更しない限り親ページの権限を自動的に継承する。ただし「最も広いアクセスレベルが優先される」原則があり、たとえばワークスペース全体アクセス権を持つ人は、そのページ個別の制限があっても閲覧できてしまう場合がある。",
+    "tags": ["sharing", "permission-inheritance", "free-tier", "difficulty-2"]
+  },
+  {
+    "id": "fc-sharing-008",
+    "domain": "sharing",
+    "term": "Broadest access principle",
+    "termJa": "最も広いアクセスレベル優先の原則",
+    "definition": "あるユーザーが複数の経路（ワークスペース全体権限、チームスペース権限、ページ個別権限など）で異なるレベルのアクセス権を持つ場合、Notionはそのうち最も広い（強い）アクセスレベルを適用する。ページ単位で制限したつもりでも上位レベルの広い権限が優先される点に注意。",
+    "tags": ["sharing", "permission-inheritance", "free-tier", "difficulty-3"]
+  },
+  {
+    "id": "fc-sharing-009",
+    "domain": "sharing",
+    "term": "Move to (page relocation)",
+    "termJa": "ページの移動（Move to）",
+    "definition": "ページを別の親ページやチームスペースに移動する操作。移動先の権限体系を新たに継承するため、移動前にアクセスできていた人が移動後にアクセスできなくなる、またはその逆が起こり得る。サブページ自体に個別設定された権限は移動によって変わらない。",
+    "tags": ["sharing", "permission-inheritance", "teamspaces", "free-tier", "difficulty-2"]
+  },
+  {
+    "id": "fc-sharing-010",
+    "domain": "sharing",
+    "term": "Guest sharing (page-level only)",
+    "termJa": "ゲスト共有（ページ単位限定）",
+    "definition": "ゲストはワークスペース全体やチームスペース単位ではなく、必ずページ単位で個別に招待される。ゲストはワークスペース全体アクセス権を持てず、権限グループにも参加できない。無料プランのゲスト上限は10人、Plus以上は無制限。",
+    "tags": ["sharing", "members", "guest", "free-tier", "plus-tier", "difficulty-2"]
+  },
+  {
+    "id": "fc-sharing-011",
+    "domain": "sharing",
+    "term": "Web publish (public access) controls",
+    "termJa": "Web公開（公開リンク）の制御",
+    "definition": "個別ページを「Web上の全員がリンクを知っていれば閲覧可能」に設定するWeb公開自体は下位プランでも可能。しかし組織/ワークスペース単位で公開サイト・フォーム・公開リンクを一括で無効化する管理者設定はEnterpriseプラン限定の機能である。",
+    "tags": ["sharing", "workspace", "enterprise-only", "needs-verification", "difficulty-3"]
+  },
+  {
+    "id": "fc-sharing-012",
+    "domain": "sharing",
+    "term": "Database row-level permissions",
+    "termJa": "データベース行レベル権限",
+    "definition": "Business/Enterpriseプラン以上で提供される機能。person型プロパティを基準に、担当者として割り当てられた行（レコード）のみを閲覧・編集できるよう制限し、データベース全体へのアクセスを与えずに協働できる。",
+    "tags": ["sharing", "business-plus", "difficulty-2"]
+  },
+  {
+    "id": "fc-members-001",
+    "domain": "members",
+    "term": "Workspace Owner",
+    "termJa": "ワークスペースオーナー",
+    "definition": "ワークスペース設定全般、メンバーの追加・削除、他のオーナーの任命・削除、請求管理など最上位の管理権限を持つロール。全プランに存在し、1ワークスペースに最低1人は必要。",
+    "tags": ["members", "roles", "free-tier", "difficulty-1"]
+  },
+  {
+    "id": "fc-members-002",
+    "domain": "members",
+    "term": "Membership Admin",
+    "termJa": "メンバーシップ管理者",
+    "definition": "Enterpriseプラン限定のロール。メンバーやグループの追加・削除は行えるが、ワークスペース設定全般の変更や請求管理はできず、ワークスペースオーナーやメンバーシップ管理者自体を任命する権限も持たない。",
+    "tags": ["members", "roles", "enterprise-only", "difficulty-2"]
+  },
+  {
+    "id": "fc-members-003",
+    "domain": "members",
+    "term": "Member",
+    "termJa": "メンバー（通常メンバー）",
+    "definition": "組織内の一般ユーザーで、ワークスペース内のページの閲覧・編集・コメントができ、権限グループへの参加やNotion AI利用も可能。有料プランでは1シートとして課金対象になる。全プランに存在。",
+    "tags": ["members", "roles", "free-tier", "difficulty-1"]
+  },
+  {
+    "id": "fc-members-004",
+    "domain": "members",
+    "term": "Restricted Member",
+    "termJa": "制限付きメンバー",
+    "definition": "Enterpriseプラン限定のロール。通常メンバーと同様に課金対象だが、個別に追加されたチームスペースやページにしかアクセスできず、新規チームスペースの作成や、共有アクセスを持たない相手への@メンションもできない。ゲストとは異なり通常メンバー同様に課金される点に注意。",
+    "tags": ["members", "roles", "enterprise-only", "difficulty-3"]
+  },
+  {
+    "id": "fc-members-005",
+    "domain": "members",
+    "term": "Guest",
+    "termJa": "ゲスト",
+    "definition": "組織外の人物をページ単位で招待する形態。ワークスペース設定の閲覧、メンバー追加、連携（インテグレーション）の作成、権限グループへの参加はできない。有料シートを消費しないため課金対象外。全プランで利用可能（無料プランは上限10人）。",
+    "tags": ["members", "roles", "guest", "free-tier", "difficulty-1"]
+  },
+  {
+    "id": "fc-members-006",
+    "domain": "members",
+    "term": "Temporary Member",
+    "termJa": "一時メンバー",
+    "definition": "Notion認定コンサルタントなどに対し、管理者が設定した期限（最大1年間）付きでフルメンバー相当のアクセスを付与する形態。期限が来ると自動的にアクセスが失効する。有料シートを消費しないため課金対象外。",
+    "tags": ["members", "roles", "plans", "free-tier", "difficulty-2"]
+  },
+  {
+    "id": "fc-members-007",
+    "domain": "members",
+    "term": "Organization Owner",
+    "termJa": "組織オーナー",
+    "definition": "Enterpriseプランで複数ワークスペースを束ねる組織構造において、すべてのワークスペースとメンバーを一元的に閲覧・管理し、組織レベルの設定を適用できる最上位ロール。単一ワークスペースのWorkspace Ownerより広い管理範囲を持つ。",
+    "tags": ["members", "roles", "enterprise-only", "difficulty-3"]
+  },
+  {
+    "id": "fc-members-008",
+    "domain": "members",
+    "term": "Groups（権限グループ）",
+    "termJa": "権限グループ",
+    "definition": "役割や部署ごとにメンバーをまとめ、ページやチームスペースへのアクセス権をグループ単位でまとめて管理できる機能。Business/Enterpriseプラン以上で提供され、Free/Plusでは利用できない。ゲストはグループに参加できない。",
+    "tags": ["members", "business-plus", "difficulty-2"]
+  },
+  {
+    "id": "fc-members-009",
+    "domain": "members",
+    "term": "SCIM provisioning（メンバー追加手段）",
+    "termJa": "SCIMプロビジョニング（メンバー追加手段）",
+    "definition": "IdP（IDプロバイダー）と連携し、ユーザーの作成・更新・削除を自動化してメンバーを追加する仕組み。Enterpriseプラン限定。メール招待・招待リンク・許可済みドメインといった他の追加方法とは異なり、ゲストアカウントは対象外。",
+    "tags": ["members", "enterprise-only", "difficulty-2"]
+  },
+  {
+    "id": "fc-members-010",
+    "domain": "members",
+    "term": "Guest-to-member conversion",
+    "termJa": "ゲストからメンバーへの変換",
+    "definition": "組織の許可済みドメインと一致するメールアドレスを持つゲストを招待した場合、あるいはワークスペースのゲスト数上限を超えた場合に、そのゲストが自動的に（または管理者操作により）通常メンバーへ変換される仕組み。変換後は課金対象のシートを消費する。",
+    "tags": ["members", "guest", "free-tier", "difficulty-2"]
+  },
+  {
+    "id": "fc-teamspaces-001",
+    "domain": "teamspaces",
+    "term": "Open teamspace",
+    "termJa": "オープンチームスペース",
+    "definition": "ワークスペース内の誰でも自由に参加・閲覧できるチームスペース。招待は不要。全プランで利用可能な最も開放的な可視性設定。",
+    "tags": ["teamspaces", "free-tier", "difficulty-1"]
+  },
+  {
+    "id": "fc-teamspaces-002",
+    "domain": "teamspaces",
+    "term": "Closed teamspace",
+    "termJa": "クローズドチームスペース",
+    "definition": "存在自体はワークスペース内の全員に見えるが、参加するには招待が必要なチームスペース。「存在が非表示になる」という誤解が多いが、それはPrivateの説明であり、Closedは可視性はあるが参加のみ制限される。全プランで利用可能。",
+    "tags": ["teamspaces", "free-tier", "difficulty-2"]
+  },
+  {
+    "id": "fc-teamspaces-003",
+    "domain": "teamspaces",
+    "term": "Private teamspace",
+    "termJa": "非公開（プライベート）チームスペース",
+    "definition": "そのチームスペースのメンバー・オーナー以外には存在自体が見えない、最も制限の強い可視性設定。追加されていない人には検索にも表示されない。Business/Enterpriseプラン以上で提供され、Free/Plusでは利用できない。",
+    "tags": ["teamspaces", "business-plus", "difficulty-2"]
+  },
+  {
+    "id": "fc-teamspaces-004",
+    "domain": "teamspaces",
+    "term": "Default teamspace",
+    "termJa": "デフォルトチームスペース",
+    "definition": "設定すると、現在のワークスペースメンバー全員だけでなく将来新しく参加するメンバーも自動的にそのチームスペースへ追加される仕組み。複数設定可能だが、公式ガイダンスは大規模組織でも3つ以内に抑えることを推奨している。「1ワークスペースにつき1つまで」は誤り。",
+    "tags": ["teamspaces", "free-tier", "difficulty-2"]
+  },
+  {
+    "id": "fc-teamspaces-005",
+    "domain": "teamspaces",
+    "term": "Teamspace Owner",
+    "termJa": "チームスペースオーナー",
+    "definition": "そのチームスペース内の全ページへデフォルトでフルアクセスを持ち、チームスペース設定（General/Members/Permissions/Security）の変更やメンバーの追加・削除も行えるロール。",
+    "tags": ["teamspaces", "roles", "free-tier", "difficulty-1"]
+  },
+  {
+    "id": "fc-teamspaces-006",
+    "domain": "teamspaces",
+    "term": "Teamspace Member",
+    "termJa": "チームスペースメンバー",
+    "definition": "チームスペースオーナーが設定した範囲内でページへのアクセス権を持つロール。チームスペース設定自体を変更する権限は持たない。",
+    "tags": ["teamspaces", "roles", "free-tier", "difficulty-1"]
+  },
+  {
+    "id": "fc-teamspaces-007",
+    "domain": "teamspaces",
+    "term": "Teamspace settings: General",
+    "termJa": "チームスペース設定：General（一般）",
+    "definition": "チームスペースのアイコン・名前・説明文の編集や、チームスペースのアーカイブ（閉鎖）操作を行うカテゴリ。全プランで利用可能。",
+    "tags": ["teamspaces", "free-tier", "difficulty-1"]
+  },
+  {
+    "id": "fc-teamspaces-008",
+    "domain": "teamspaces",
+    "term": "Teamspace settings: Permissions",
+    "termJa": "チームスペース設定：Permissions（権限）",
+    "definition": "チームスペースの可視性（Open/Closed/Private）や、誰が他者を招待できるかといったアクセス権限の方針を管理するカテゴリ。Business/Enterpriseでは特定の人やグループに対して個別に権限を上書きする高度な設定も可能。",
+    "tags": ["teamspaces", "business-plus", "difficulty-2"]
+  },
+  {
+    "id": "fc-teamspaces-009",
+    "domain": "teamspaces",
+    "term": "Teamspace settings: Security",
+    "termJa": "チームスペース設定：Security（セキュリティ）",
+    "definition": "チームスペース単位でのWeb公開・ゲスト招待・エクスポートの制限などを扱うカテゴリ。保守的な前提としてEnterpriseプランの機能として扱うべきであり（一次情報間に矛盾がある要確認事項）、Businessプラン限定と断定しないこと。",
+    "tags": ["teamspaces", "enterprise-only", "needs-verification", "difficulty-3"]
+  },
+  {
+    "id": "fc-teamspaces-010",
+    "domain": "teamspaces",
+    "term": "Advanced teamspace permissions（高度なチームスペース権限）",
+    "termJa": "高度なチームスペース権限",
+    "definition": "チームスペース全体の既定権限に対して、特定の人物やグループ単位で例外的にアクセスレベルを上書きできる機能。Business/Enterpriseプラン以上で提供され、Free/Plusでは利用できない。",
+    "tags": ["teamspaces", "business-plus", "difficulty-2"]
+  }
+]
