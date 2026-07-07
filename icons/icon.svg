@@ -3,17 +3,10 @@
   <rect width="512" height="512" fill="#FFFFFF"/>
 
   <!-- Central 80% safe zone: 51.2px margin all sides -> content within [51.2, 460.8] -->
-  <g transform="translate(256,196)">
-    <!-- Graduation cap: board (diamond), monoline outline -->
-    <polygon points="0,-70 150,-8 0,54 -150,-8" fill="none" stroke="#37352F" stroke-width="14" stroke-linejoin="round"/>
-    <!-- Tassel button: accent color -->
-    <circle cx="0" cy="-8" r="13" fill="#2383E2"/>
-    <!-- Tassel cord: accent color -->
-    <path d="M 96 -40 L 114 42 L 96 76" fill="none" stroke="#2383E2" stroke-width="10" stroke-linecap="round"/>
-    <!-- Cap base band, monoline outline -->
-    <path d="M -104 24 L -104 74 Q -104 106 0 116 Q 104 106 104 74 L 104 24 L 0 70 Z" fill="none" stroke="#37352F" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
-  </g>
 
-  <!-- Bold monogram, kept inside safe zone -->
-  <text x="256" y="400" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="80" font-weight="600" fill="#37352F" letter-spacing="1">ADMIN</text>
+  <!-- Bold serif "N" monogram, sized to ~68% of canvas height, centered -->
+  <text x="256" y="414" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="500" font-weight="bold" fill="#37352F">N</text>
+
+  <!-- Subtle blue accent: thin underline -->
+  <rect x="176" y="428" width="160" height="10" rx="5" fill="#2383E2"/>
 </svg>
