@@ -156,14 +156,14 @@ function renderCurrentCard(slot) {
   const flipInner = el("div", { class: "flip-card__inner" });
 
   const front = el("div", { class: "flip-card__face flip-card__face--front" }, [
-    el("span", { class: "badge badge-neutral flip-card__badge" }, domainMeta ? domainMeta.nameJa : card.domain),
+    el("span", { class: `badge badge-neutral flip-card__badge badge--${card.domain}` }, domainMeta ? domainMeta.nameJa : card.domain),
     el("p", { class: "flip-card__term" }, card.termJa || card.term),
     card.termJa && card.term ? el("p", { class: "text-muted flip-card__term-ja" }, card.term) : null,
     el("p", { class: "text-muted flip-card__hint" }, "タップして解説を見る"),
   ]);
 
   const back = el("div", { class: "flip-card__face flip-card__face--back" }, [
-    el("span", { class: "badge badge-neutral flip-card__badge" }, domainMeta ? domainMeta.nameJa : card.domain),
+    el("span", { class: `badge badge-neutral flip-card__badge badge--${card.domain}` }, domainMeta ? domainMeta.nameJa : card.domain),
     el("p", { class: "flip-card__definition" }, card.definition),
   ]);
 

@@ -55,7 +55,7 @@ export function renderQuestionCard(container, question, opts) {
 
   // Header: domain badge + difficulty dots
   const header = el("div", { class: "row-between question-card__header" }, [
-    el("span", { class: "badge badge-neutral" }, domainMeta ? domainMeta.nameJa : question.domain),
+    el("span", { class: `badge badge-neutral badge--${question.domain}` }, domainMeta ? domainMeta.nameJa : question.domain),
     renderDifficultyDots(question.difficulty),
   ]);
   card.appendChild(header);

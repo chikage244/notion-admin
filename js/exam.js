@@ -382,7 +382,7 @@ function renderQuestionAt(active, index, refs) {
   const domainMeta = DOMAIN_BY_ID.get(question.domain);
   card.appendChild(
     el("div", { class: "row-between question-card__header" }, [
-      el("span", { class: "badge badge-neutral" }, domainMeta ? domainMeta.nameJa : question.domain),
+      el("span", { class: `badge badge-neutral badge--${question.domain}` }, domainMeta ? domainMeta.nameJa : question.domain),
     ])
   );
   if (question.questionJa) {
